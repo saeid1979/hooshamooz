@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>هوش‌آموز</title>
-<meta name="app-version" content="4">
-<meta name="claude:search" content="A Persian (Farsi) learning app about artificial intelligence for ages 15 and up, with a santur (Persian dulcimer) course. Learners read twelve short lessons with quizzes, follow a twelve-week project plan, answer a daily challenge, steer a robot in a coding puzzle for younger children, practise writing prompts with instant checks, play with four machine learning models on a canvas, and run Python. The santur part has a playable instrument and tuning chart. Cobalt blue, white and orange, right-to-left. Also: AI course, prompt engineering trainer, machine learning playground.">
+<meta name="app-version" content="5">
+<meta name="claude:search" content="A Persian (Farsi) self-study course app on artificial intelligence for ages 15 and up. One ordered path of seven stages leads from the first lesson to a certificate, through lessons, prompt writing tasks, machine learning labs, Python exercises with hints, projects and exams. It also has a robot puzzle for younger children and a santur (Persian dulcimer) course. Cobalt blue, white and orange, right-to-left.">
 <style>
 @font-face{font-family:Vazirmatn;font-weight:400;src:url(f/vazirmatn-latin-400-normal.woff2);unicode-range:U+0000-024F,U+2000-200B,U+2012-206F}
 @font-face{font-family:Vazirmatn;font-weight:400;src:url(f/vazirmatn-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
@@ -46,16 +46,15 @@ nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stro
 @media(max-width:430px){nav a{font-size:13px}}nav a[aria-current]{color:var(--link);box-shadow:inset 0 4px 0 var(--hot)}
 </style>
 <nav aria-label="بخش‌های اپ">
-<a href="#home"><svg viewBox="0 0 24 24"><path d="M12 6c-2-2-5-2-9-2v14c4 0 7 0 9 2 2-2 5-2 9-2V4c-4 0-7 0-9 2zM12 6v14"/></svg>درس‌ها</a>
-<a href="#prompt"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H10l-5 4v-4H4zM8 8h8M8 12h5"/></svg>پرامپت</a>
-<a href="#lab"><svg viewBox="0 0 24 24"><circle cx="6" cy="17" r="2"/><circle cx="10" cy="8" r="2"/><circle cx="18" cy="6" r="2"/><path d="M3 21L21 11"/></svg>مدل‌ها</a>
-<a href="#python"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>پایتون</a>
-<a href="#projects"><svg viewBox="0 0 24 24"><path d="M4 5l2 2 3-4M4 13l2 2 3-4M4 21l2 2 3-4M13 6h8M13 13h8M13 20h8"/></svg>پروژه‌ها</a>
+<a href="#home"><svg viewBox="0 0 24 24"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3.500 3.500 0 0 0 0-7H9a3.500 3.500 0 0 1 0-7h7"/></svg>مسیر من</a>
+<a href="#practice"><svg viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/></svg>تمرین آزاد</a>
 <a href="#santur"><svg viewBox="0 0 24 24"><path d="M7 5h10l4 14H3zM6 9.500h12M5 14h14M9.500 3l3 5M16 3l-2 4"/></svg>سنتور</a>
+<a href="#me"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7"/></svg>من</a>
 </nav>
 
 <style>#newv{position:fixed;inset:auto 12px 84px 12px;z-index:10;max-width:520px;margin:auto;background:var(--hot);color:#1c0800;border-radius:12px;padding:12px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;font-weight:600}</style>
 <div id="newv" role="status" hidden><span>نسخه‌ی تازه رسید.</span><button id="newb">همین حالا ببین</button></div>
+<div id="pbar" hidden><div id="pbt" aria-live="polite"></div><a class="btn" id="pbn" href="#home"></a></div>
 <main>
 <style>
 .hero{display:grid;gap:28px;align-items:center}@media(min-width:800px){.hero{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
@@ -74,29 +73,49 @@ nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stro
 #list em{grid-area:1/2/3/3;font-style:normal;font-weight:600;font-size:14px;color:var(--link)}#list em.d{color:var(--ok)}
 #bar{height:12px;background:var(--zone);border-radius:6px;overflow:hidden}#bar div{height:100%;background:var(--hot);width:0}
 </style>
-<div data-v="home">
+<style>
+#hg{display:grid;gap:2px;background:var(--hot);color:#1c0800;border-radius:14px;padding:16px 20px;text-decoration:none;margin-top:18px;max-width:560px}#hg b{font:400 26px/1.4 Lalezar,Tahoma,sans-serif}#hg small{font-size:15px;font-weight:600}
+#hb{height:12px;border-radius:6px;background:#ffffff38;overflow:hidden;max-width:560px}#hb div{height:100%;background:#fff}
+#hn{max-width:560px;margin-top:16px}#hn input{color:#0b1020;background:#fff;flex:1 1 160px;width:auto}#hn button{background:#fff;color:#1240e0}
+#units{max-width:760px}.un{border-bottom:1.5px solid var(--line)}.un summary,.fin{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 0;cursor:pointer;list-style:none;color:inherit;text-decoration:none}.un summary::-webkit-details-marker{display:none}
+.un summary>i,.fin>i{width:48px;height:48px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font:400 24px/1 Lalezar,Tahoma,sans-serif}.un summary b,.fin b{display:block;font:400 23px/1.4 Lalezar,Tahoma,sans-serif}.un small,.fin small{color:var(--soft);font-size:14px;line-height:1.6}.un em{font-style:normal;font-weight:600;font-size:14px;color:var(--link)}
+#units svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.un.all summary>i,.fin.ok>i{background:var(--ok);color:var(--bg)}.fin:not(.ok)>i{background:var(--zone);color:var(--soft)}
+.un ol{list-style:none;margin:0;padding:0 0 18px}.un li{position:relative}.un li:not(:last-child)::before{content:"";position:absolute;inset-inline-start:23px;top:40px;bottom:-12px;width:3px;background:var(--line)}
+.un li a{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:14px;padding:8px 0;color:inherit;text-decoration:none}.un li a>i{grid-row:1/3;justify-self:center;margin-top:3px;width:28px;height:28px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 3px var(--line);display:grid;place-items:center;position:relative;z-index:1}.un li svg{width:18px!important;height:18px!important}
+.un .dn i{background:var(--ok);box-shadow:none;color:var(--bg)}.un .nx i{background:var(--hot);box-shadow:none}.un .nx span{font-weight:800}.un .nx small{color:var(--hotink);font-weight:600}
+#pbar{position:fixed;inset:auto 0 calc(61px + env(safe-area-inset-bottom,0px)) 0;z-index:8;background:var(--zone);border-top:1.5px solid var(--line);padding:8px max(16px,calc((100vw - 760px)/2));display:flex;gap:12px;align-items:center;justify-content:space-between}#pbar small{display:block;color:var(--soft);font-size:13px;line-height:1.5}#pbar b{line-height:1.5;font-size:15px}#pbar.ok b{color:var(--ok)}#pbar .btn{flex:none}#pbar .sk{background:transparent;color:var(--link);box-shadow:inset 0 0 0 1.5px var(--line)}#pbar.ok .btn{background:var(--hot);color:#1c0800}
+body.pb{padding-bottom:152px}body.pb #newv{bottom:140px}
+pre.c{direction:ltr;text-align:left;background:#0a0d18;color:#eef1ff;border-radius:10px;padding:12px 14px;margin:0 0 14px;font:15px/1.75 ui-monospace,Menlo,Consolas,Vazirmatn,monospace}code{direction:ltr;unicode-bidi:isolate;background:var(--zone);border-radius:5px;padding:1px 6px;font:14px ui-monospace,Menlo,Consolas,Vazirmatn,monospace}
+#xv article{max-width:760px;margin:auto}.q button:disabled{opacity:1}.q .sel{box-shadow:inset 0 0 0 3px var(--blue);background:var(--zone)}
+.cert{border:3px solid var(--blue);outline:1.5px solid var(--hot);outline-offset:-12px;border-radius:14px;padding:44px 28px;text-align:center;max-width:620px}.cert p{margin-inline:auto}.cert h2{font-size:42px}
+</style>
+<div data-v="home"><section class="band blue"><h1 id="hi"></h1><p id="hs"></p><div id="hb"><div></div></div>
+<div id="hn"><label for="hnm">اسمت چیست؟</label><div class="row"><input type="text" id="hnm" maxlength="24" autocomplete="off"><button id="hnb">ثبت</button></div></div><a id="hg" href="#home"></a></section>
+<section class="band"><h2>مسیر، از شروع تا پایان</h2><div id="units"></div><p class="small" style="margin-top:20px">زیر ۱۲ سال هستی؟ از <a href="#robot" style="color:var(--link)">بازی ربات</a> شروع کن.</p></section></div>
+<div data-v="game" hidden>
 <section class="band blue"><div class="hero">
-<div><h1>هوش مصنوعی را از درونش یاد بگیر</h1>
+<div><h1>کلمه‌ی بعدی را حدس بزن</h1>
 <p>چت‌بات‌ها جمله را کلمه‌به‌کلمه حدس می‌زنند. کلمه‌ی بعدی را خودت انتخاب کن، بعد «خلاقیت» را زیاد کن و ببین احتمال‌ها چطور عوض می‌شوند.</p>
-<p>دوازده درس، دوازده پروژه و شانزده تمرین پایتون برای ۱۵ سال به بالا؛ بازی ربات برای کوچک‌ترها.</p></div>
+<p><b>کار این قدم:</b> دو جمله‌ی کامل بساز. یک بار با خلاقیت کم و یک بار با خلاقیت زیاد؛ فرقشان را ببین.</p></div>
 <div id="nw"><div id="sent" aria-live="polite"></div><div id="opts"></div>
 <div class="row"><label for="temp">خلاقیت (Temperature)</label><input type="range" id="temp" min="0.2" max="3" step="0.1" value="1"><output id="tv">۱</output></div>
 <div class="row"><button id="auto">مدل انتخاب کند</button><button id="reset" class="alt">از اول</button></div>
 <p class="small" style="margin:10px 0 0">مدل کوچک آموزشی با امتیازهای نمونه؛ محاسبه‌ی احتمال‌ها واقعی است (Softmax).</p></div>
 </div></section>
-<section class="band"><h2>مسیر یادگیری</h2><p id="prog"></p><div id="bar"><div></div></div><ol id="list"></ol></section>
+</div>
+<div data-v="practice" hidden><section class="band blue"><h1>تمرین آزاد</h1><p style="margin:0">این‌جا برای تکرار و مرور است. اگر تازه‌کاری، اول از «مسیر من» جلو برو.</p></section>
 <style>
 .links{display:grid;gap:12px;margin-top:14px}@media(min-width:700px){.links{grid-template-columns:1fr 1fr}}
 .links a{background:var(--blue);color:#fff;text-decoration:none;border-radius:12px;padding:16px 18px;line-height:1.7}.links b{display:block;font:400 22px/1.4 Lalezar,Tahoma,sans-serif}
 input[type=text],input[type=search]{width:100%;min-height:46px;background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:8px 12px;font-size:16px}
-</style>
-<section class="band zone"><h2>چالش امروز</h2><p id="streak"></p><div id="daily"></div></section>
-<section class="band"><h2>بازی و مرجع</h2><div class="links"><a href="#robot"><b>ربات را راه ببر</b>بازی برنامه‌نویسی برای ۷ سال به بالا</a><a href="#words"><b>واژه‌نامه</b>معنی ساده‌ی واژه‌های هوش مصنوعی</a></div></section>
-<section class="band zone"><h2>کی دارد یاد می‌گیرد؟</h2><p>هر نفر پیشرفت جدا دارد. گزارش را می‌توانی برای پدر یا مادر بفرستی.</p>
+</style><section class="band"><h2>چالش امروز</h2><p id="streak"></p><div id="daily"></div></section>
+<section class="band zone"><h2>ابزارها</h2><div class="links"><a href="#prompt"><b>کارگاه پرامپت</b>شش مأموریت، با بررسی فوری</a><a href="#python"><b>پایتون</b>۱۶ تمرین، با راهنمایی</a><a href="#lab"><b>آزمایشگاه مدل‌ها</b>چهار مدل که جلوی چشمت یاد می‌گیرند</a><a href="#projects"><b>پروژه‌ها</b>۱۲ چیز که خودت می‌سازی</a><a href="#game"><b>کلمه‌ی بعدی</b>مدل زبانی را از درون ببین</a><a href="#words"><b>واژه‌نامه</b>معنی ساده‌ی واژه‌ها</a><a href="#robot"><b>ربات را راه ببر</b>بازی برای ۷ سال به بالا</a></div></section></div>
+<div data-v="me" hidden><section class="band blue"><h1>من</h1><p style="margin:0">نام، گزارش پیشرفت و گواهی.</p></section><section class="band zone"><h2>کی دارد یاد می‌گیرد؟</h2><p>هر نفر پیشرفت جدا دارد. گزارش را می‌توانی برای پدر یا مادر بفرستی.</p>
 <div class="two"><div><label for="who">نفر فعلی</label><select id="who"></select></div><div><label for="nm">اضافه کردن یا تغییر نام</label><input type="text" id="nm" maxlength="24" placeholder="نام"></div></div>
 <div class="row" style="margin-top:14px"><button id="addp">نفر تازه</button><button id="renp" class="alt">تغییر نام نفر فعلی</button></div>
 <pre id="rep" style="white-space:pre-wrap;font:inherit;background:var(--bg);border-radius:10px;padding:14px;margin:16px 0"></pre><button id="send">فرستادن گزارش</button><p class="small" id="ver" style="margin:16px 0 0"></p></section>
-</div>
+<section class="band"><h2>گواهی</h2><p>وقتی همه‌ی قدم‌های مسیر تیک بخورند، گواهی با نام خودت باز می‌شود.</p><a class="btn" href="#cert">دیدن گواهی</a></section></div>
+<div data-v="exam" id="xv" hidden></div><div data-v="cert" id="cv2" hidden></div>
 
 <style>
 #lesson article{max-width:760px;margin:auto}#lesson li{margin-bottom:8px}#lesson ul,#lesson ol{padding-inline-start:22px;max-width:68ch}
@@ -118,7 +137,7 @@ input[type=text],input[type=search]{width:100%;min-height:46px;background:var(--
 #pt{min-height:230px;resize:vertical}#ai{white-space:pre-wrap;background:var(--zone);border-radius:10px;padding:14px;margin-top:14px}
 </style>
 <div data-v="prompt" hidden>
-<section class="band blue"><h1>کارگاه پرامپت</h1><p style="margin:0">یک مأموریت بردار، پرامپت ضعیف را از نو بنویس و شش جزء یک پرامپت خوب را روشن کن.</p></section>
+<section class="band blue"><h1>کارگاه پرامپت</h1><p style="margin:0">۱) پرامپت ضعیف را بخوان. ۲) با زبان خودت از نو بنویس تا حداقل پنج جزء روشن شود. ۳) آن را در یک چت‌بات امتحان کن و جواب را بهتر کن.</p></section>
 <section class="band"><label for="mis">مأموریت</label><select id="mis"></select>
 <div class="ex bad" style="margin-top:14px"><b>پرامپت ضعیف</b><span id="weak"></span></div>
 <div class="two"><div><label for="pt">پرامپت تو</label><textarea id="pt" placeholder="اینجا بنویس، یا با دکمه‌های «اضافه کن» شروع کن"></textarea>
@@ -144,14 +163,15 @@ input[type=text],input[type=search]{width:100%;min-height:46px;background:var(--
 <style>
 #code{direction:ltr;text-align:left;font:15px/1.8 ui-monospace,Menlo,Consolas,Vazirmatn,monospace;min-height:290px;white-space:pre;overflow:auto;background:#0a0d18;color:#eef1ff;border-color:#2c3660;tab-size:4}
 #out{direction:ltr;text-align:left;unicode-bidi:plaintext;font:15px/1.8 ui-monospace,Menlo,Consolas,Vazirmatn,monospace;background:var(--zone);border-radius:10px;padding:14px;min-height:90px;margin:12px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:859px){[data-v=python] .two>div:last-child{order:-1}}
 </style>
 <div data-v="python" hidden>
 <section class="band blue"><h1>پایتون برای هوش مصنوعی</h1><p style="margin:0">برای نوشتن پرامپت لازم نیست، ولی برای ساختن مدل و ابزار، زبان اصلی این حوزه است. شانزده تمرین، از «سلام» تا نورونی که یاد می‌گیرد.</p></section>
 <section class="band"><label for="exs">تمرین</label><select id="exs"></select>
 <div class="two" style="margin-top:18px"><div><label for="code">کد</label><textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
 <div class="row" style="margin-top:12px"><button id="run">اجرا</button><button id="stop" class="alt" disabled>توقف</button><button id="rst" class="alt">کد اولیه</button></div>
-<pre id="out" aria-live="polite"></pre></div>
-<div><h2 id="et"></h2><p id="ed"></p><div class="ex"><b>چالش</b><span id="ec"></span></div><p id="eres" style="font-weight:800"></p></div></div>
+<pre id="out" aria-live="polite"></pre><p id="eres" aria-live="polite" style="font-weight:800"></p><div class="row"><button id="hint" class="alt">راهنمایی</button></div><div id="hbox" aria-live="polite" style="margin-top:12px"></div></div>
+<div><h2 id="et"></h2><p id="ed"></p><div class="ex"><b>چالش</b><span id="ec"></span></div></div></div>
 </section></div>
 
 <style>
@@ -160,7 +180,7 @@ input[type=text],input[type=search]{width:100%;min-height:46px;background:var(--
 #weeks .in{padding:0 0 20px}#weeks label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:9px 0;cursor:pointer;max-width:70ch}#weeks input{width:24px;height:24px;margin:3px 0 0;accent-color:var(--hot)}
 #weeks a.t{color:var(--link);font-weight:600;padding:8px 0;display:inline-block}
 </style>
-<div data-v="projects" hidden><section class="band blue"><h1>برنامه‌ی ۱۲ هفته‌ای</h1><p style="margin:0">هر هفته یک درس، تمرین و چیزی که خودت می‌سازی. هفته‌ای سه نوبت ۳۰ دقیقه‌ای کافی است؛ اگر بیشتر طول کشید، عیبی ندارد.</p></section><section class="band"><div id="weeks"></div></section></div>
+<div data-v="projects" hidden><section class="band blue"><h1>پروژه‌ها</h1><p style="margin:0">چیزی که خودت می‌سازی، بیشتر از هر درسی یادت می‌ماند. نتیجه را در دفترچه یا یک پوشه نگه دار. اگر پروژه چت‌بات می‌خواهد، از سرویسی استفاده کن که سنت برایش مجاز است یا همراه یک بزرگ‌تر.</p></section><section class="band"><div id="weeks"></div></section></div>
 
 <style>
 #board{direction:ltr;display:grid;grid-template-columns:repeat(6,1fr);gap:4px;background:var(--blue);padding:8px;border-radius:14px;max-width:460px;margin:0 auto}
@@ -207,8 +227,8 @@ const $=i=>document.getElementById(i),fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let PP=get('hooshamooz-people',{cur:'',list:[{id:'',n:'نفر اول'}]});
-const key=()=>'hooshamooz'+(PP.cur&&'-'+PP.cur),load=()=>Object.assign({done:{},draft:{},code:{},py:{},wk:{},day:{},rob:0,san:{}},get(key(),{}));
-let S=load();const save=()=>put(key(),S);
+const key=()=>'hooshamooz'+(PP.cur&&'-'+PP.cur),load=()=>Object.assign({done:{},draft:{},code:{},py:{},wk:{},day:{},rob:0,san:{},pm:{},lab:{},gm:0,xm:{}},get(key(),{}));
+let S=load();const save=()=>{put(key(),S);queueMicrotask(()=>pathUI())};
 
 /* next word */
 const N={
@@ -232,7 +252,7 @@ const probs=()=>{const T=+$('temp').value,x=N[node].map(o=>Math.exp(o[1]/T)),z=x
 const drawN=()=>{$('tv').textContent=fa(+$('temp').value);$('sent').innerHTML=words.join(' ')+(node?'<i></i>':'');
  $('auto').disabled=!node;
  $('opts').innerHTML=node?probs().map((p,i)=>`<button data-i="${i}"><span>${N[node][i][0]}</span><b style="width:${p*100}%"></b><span>${fa(Math.round(p*100))}٪</span></button>`).join(''):'<p>جمله کامل شد. مدل نمی‌داند این جمله راست است یا نه؛ فقط کلمه‌های محتمل را پشت هم گذاشته. برای همین گاهی چیز غلط را با اطمینان می‌گوید.</p>'};
-const pick=i=>{const o=N[node][i];words.push(o[0]);node=o[2];drawN()};
+const pick=i=>{const o=N[node][i];words.push(o[0]);node=o[2];if(!node){S.gm++;save()}drawN()};
 $('opts').onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i)};
 $('temp').oninput=drawN;$('reset').onclick=()=>{words=['امروز'];node='s';drawN()};
 $('auto').onclick=()=>{let r=Math.random(),p=probs(),i=0;while(i<3&&(r-=p[i])>0)i++;pick(i)};
@@ -281,8 +301,8 @@ q:[['می‌خواهی دمای فردا را پیش‌بینی کنی. از ک�
 <ul><li><b>توکن:</b> تکه‌ای از متن؛ گاهی یک کلمه، گاهی بخشی از آن. مدل متن را توکن‌توکن می‌خواند و می‌نویسد.</li><li><b>پنجره‌ی متن (Context window):</b> مقدار متنی که مدل هم‌زمان می‌تواند در نظر بگیرد. در گفت‌وگوی خیلی طولانی ممکن است اولش از دست برود.</li><li><b>Temperature:</b> کم باشد جواب قابل‌پیش‌بینی‌تر است، زیاد باشد متنوع‌تر و پرریسک‌تر.</li><li><b>توهم (Hallucination):</b> جوابی که روان و مطمئن است، ولی درست نیست؛ مثل کتاب یا منبعی که وجود ندارد.</li></ul>
 <h3>چرا توهم پیش می‌آید؟</h3><p>مدل برای ساختن متن محتمل آموزش دیده و هر جمله را خودبه‌خود با واقعیت مقایسه نمی‌کند. ابزارهایی مثل جست‌وجوی وب خطا را کمتر می‌کنند، ولی صفر نمی‌کنند.</p>
 <h3>مدل‌های معروف</h3><p>GPT از OpenAI، Claude از Anthropic و Gemini از Google از شناخته‌شده‌ها هستند. مدل‌هایی مثل Llama را هم می‌شود دانلود کرد و اگر کامپیوتر توانش را داشته باشد، روی همان اجرا کرد. نسخه‌ها زود عوض می‌شوند؛ قبل از انتخاب، سایت رسمی را ببین.</p>
-<p><a class="btn" href="#home">بازی کلمه‌ی بعدی</a></p>`,
-q:[['مدل زبانی متن را چطور می‌سازد؟',['جواب آماده را از یک کتاب کپی می‌کند','توکن بعدی را پشت سر هم پیش‌بینی می‌کند','از یک انسان می‌پرسد'],1,'همان کاری که در بازی صفحه‌ی اول کردی.'],
+<p><a class="btn" href="#game">بازی کلمه‌ی بعدی</a></p>`,
+q:[['مدل زبانی متن را چطور می‌سازد؟',['جواب آماده را از یک کتاب کپی می‌کند','توکن بعدی را پشت سر هم پیش‌بینی می‌کند','از یک انسان می‌پرسد'],1,'همان کاری که در بازی «کلمه‌ی بعدی» کردی.'],
 ['مدل اسم مقاله‌ای را داده که پیدایش نمی‌کنی. محتمل‌ترین دلیل؟',['توهم مدل','توکن زیاد','Temperature صفر'],0,'منبع را همیشه خودت باز کن و ببین.'],
 ['برای شعر خلاقانه، Temperature چطور باشد؟',['حتماً صفر','ربطی ندارد','کمی بالاتر'],2,'تنوع بیشتر می‌شود؛ البته زیادش متن را بی‌ربط می‌کند.']]},
 {t:'پرامپت‌نویسی: پایه',s:'شش جزء یک درخواست خوب',b:`
@@ -365,18 +385,16 @@ q:[['نسخه‌ی اول پروژه چطور باشد؟',['همه‌ی امکا
 ['از کجا بفهمیم پرامپت تازه بهتر است؟',['روی همان نمونه‌های آزمون مقایسه کنیم','طولانی‌تر باشد','حسمان بگوید'],0,'مقایسه باید روی نمونه‌های یکسان باشد.'],
 ['مدلی که همیشه می‌گوید «سالم» و ۹۹٪ دقت دارد، خوب است؟',['بله، عدد بالاست','بله، چون ساده است','نه لزوماً؛ شاید هیچ بیماری را پیدا نکند'],2,'وقتی یک دسته کم است، دقت کلی گول‌زننده می‌شود.']]}
 ];
-const NL=L.length;
-const drawList=()=>{const d=L.filter((_,i)=>S.done[i]).length;$('prog').textContent=d===NL?'همه‌ی درس‌ها را تمام کردی. حالا پروژه‌ها را کامل کن.':`${fa(d)} درس از ${fa(NL)} درس تمام شده. برای تمام شدن هر درس، هر سه سؤالش را درست جواب بده.`;
- $('bar').firstChild.style.width=d/NL*100+'%';
- $('list').innerHTML=L.map((l,i)=>`<li><a href="#lesson-${i+1}"><strong>${l.t}</strong><span>${l.s}</span><em class="${S.done[i]?'d':''}">${S.done[i]?'تمام شد':'شروع'}</em></a></li>`).join('')};
+const NL=20;
+const drawList=()=>home();
 let cur=0,right={};
 const drawLesson=i=>{cur=i;right={};const l=L[i];
- $('lesson').innerHTML=`<section class="band blue"><article><h1>${l.t}</h1><p style="margin:0">درس ${fa(i+1)} از ${fa(NL)}؛ ${l.s}</p></article></section><section class="band"><article>${l.b}</article></section><section class="band zone"><article><h2>سه سؤال</h2>${l.q.map((q,j)=>`<fieldset class="q" data-j="${j}"><legend>${q[0]}</legend>${q[1].map((o,k)=>`<button data-k="${k}">${o}</button>`).join('')}<div aria-live="polite"></div></fieldset>`).join('')}<p id="fin" style="font-weight:800" aria-live="polite">${S.done[i]?'این درس را قبلاً تمام کرده‌ای.':''}</p><div class="row">${i<NL-1?`<a class="btn" href="#lesson-${i+2}">درس بعدی</a>`:'<a class="btn" href="#prompt">کارگاه پرامپت</a>'}<a class="btn" href="#home">همه‌ی درس‌ها</a></div></article></section>`;neuron()};
+ $('lesson').innerHTML=`<section class="band blue"><article><h1>${l.t}</h1><p style="margin:0">${(q=>`مرحله‌ی ${fa(q.u+1)}، ${PT[q.u][0]}؛ `)(PS.find(q=>q.k==='lesson'&&q.i===i))}${l.s}</p></article></section><section class="band"><article>${l.b}</article></section><section class="band zone"><article><h2>سه سؤال</h2>${l.q.map((q,j)=>`<fieldset class="q" data-j="${j}"><legend>${q[0]}</legend>${q[1].map((o,k)=>`<button data-k="${k}">${o}</button>`).join('')}<div aria-live="polite"></div></fieldset>`).join('')}<p id="fin" style="font-weight:800" aria-live="polite">${S.done[i]?'این درس را قبلاً تمام کرده‌ای.':''}</p></article></section>`;neuron()};
 const neuron=()=>{if(!$('neu'))return;const v=(+$('n1').checked)*$('w1').value+(+$('n2').checked)*$('w2').value+ +$('w0').value,o=1/(1+Math.exp(-v));$('no').textContent=`خروجی: ${fa(Math.round(o*100))}٪؛ ${o>.5?'چتر بردار':'چتر لازم نیست'}`};
 $('lesson').oninput=neuron;
 $('lesson').onclick=e=>{const b=e.target.closest('.q button');if(!b)return;const f=b.closest('.q'),j=+f.dataset.j,q=L[cur].q[j],ok=+b.dataset.k===q[2];
  f.querySelectorAll('button').forEach(x=>x.className='');b.className=ok?'y':'n';f.lastElementChild.textContent=ok?'درست است. '+q[3]:'نه هنوز؛ یک گزینه‌ی دیگر را امتحان کن.';
- if(ok){right[j]=1;if(Object.keys(right).length===3){S.done[cur]=1;save();drawList();$('fin').textContent='درس تمام شد.'}}};
+ if(ok){right[j]=1;if(Object.keys(right).length===3){S.done[cur]=1;save();drawList();$('fin').textContent='درس تمام شد. پایین صفحه «قدم بعدی» را بزن.'}}};
 
 /* prompt workshop */
 const I=[['نقش','به مدل بگو کیست',/(تو|شما) (یک |یه )?.{2,40}(هستی|هستید|باش|ای\b)|به عنوان|به‌عنوان|در نقش|نقش\s*:/,'تو یک … هستی. '],
@@ -395,7 +413,7 @@ $('mis').innerHTML=M.map((m,i)=>`<option value="${i}">${m[0]}</option>`).join(''
 let und=[],ctl;const pt=$('pt');
 const check=()=>{const v=pt.value,on=I.map(x=>x[2].test(v)),n=on.filter(Boolean).length;$('score').textContent=n===6?'هر شش جزء هست':`${fa(n)} جزء از ${fa(6)} جزء`;
  $('ing').innerHTML=I.map((x,i)=>`<li class="${on[i]?'on':''}"><i></i><div><b>${x[0]}</b><small>${x[1]}</small></div>${on[i]?'<span class="small">هست</span>':`<button class="alt" data-i="${i}" aria-label="اضافه کردن ${x[0]}">اضافه کن</button>`}</li>`).join('');
- $('undo').disabled=!und.length;S.draft[$('mis').value]=v;save()};
+ const mi=$('mis').value;if(n>=5&&v.length>60&&!v.includes('…')&&v.trim()!==M[mi][2])S.pm[mi]=1;if(n>=5&&v.includes('…'))$('score').textContent='جاهای … را پر کن';else if(v&&v.trim()===M[mi][2])$('score').textContent='این نمونه است؛ حالا با زبان خودت بنویس';$('undo').disabled=!und.length;S.draft[$('mis').value]=v;save()};
 const setP=t=>{und.push(pt.value);pt.value=t;check()};
 const mission=()=>{const m=M[$('mis').value];$('weak').textContent=m[1];$('show').hidden=!m[2];pt.value=S.draft[$('mis').value]||'';und=[];ctl?.abort();$('ai').hidden=true;check()};
 $('mis').onchange=mission;pt.oninput=check;
@@ -432,7 +450,8 @@ const tree=(a,d)=>{const m=a.filter(p=>p.c).length;let best={s:gini(a)-1e-9};if(
 const ask=(t,p)=>{while(t.l)t=p[t.x]<t.t?t.l:t.r;return t.c};
 const near=(p,cs)=>cs.reduce((b,c,i)=>d2(p,c)<d2(p,cs[b])?i:b,0);
 const dot=(p,c,r=10)=>{g.beginPath();g.arc(p[0],p[1],r,0,7);g.fillStyle=c;g.fill();g.lineWidth=3;g.strokeStyle='#fff';g.stroke()};
-const drawL=()=>{const k=+$('k').value;$('kv').textContent=fa(k);g.fillStyle='#fff';g.fillRect(0,0,W,H);
+let la=0;const labOk=()=>{const k=+$('k').value;if([la>1&&k>=7,k>=5,la>0,moved.startsWith('مرکزها ثابت')][mode]&&!S.lab[mode]){S.lab[mode]=1;save()}};
+const drawL=()=>{queueMicrotask(labOk);const k=+$('k').value;$('kv').textContent=fa(k);g.fillStyle='#fff';g.fillRect(0,0,W,H);
  const res=$('res');
  if(mode<2&&P.length){const t=mode?tree(P,k):0,f=mode?p=>ask(t,p):(p,no)=>{const a=P.filter(q=>q!==no).sort((a,b)=>d2(a.p,p)-d2(b.p,p)).slice(0,k);return a.filter(q=>q.c).length*2>a.length?1:0};
   for(let x=0;x<W;x+=15)for(let y=0;y<H;y+=15){g.fillStyle=Z[f([x+7.5,y+7.5])];g.fillRect(x,y,15,15)}
@@ -444,12 +463,12 @@ const drawL=()=>{const k=+$('k').value;$('kv').textContent=fa(k);g.fillStyle='#f
   cen.forEach((c,i)=>{g.fillStyle='#fff';g.fillRect(c[0]-19,c[1]-19,38,38);g.fillStyle=C[i];g.fillRect(c[0]-15,c[1]-15,30,30)});res.textContent=moved||'مربع‌ها مرکز گروه‌ها هستند'}
  else res.textContent='اولین نقطه را بزن';
  $('lundo').disabled=!P.length};
-const setM=i=>{mode=i;const m=MD[i];$('models').innerHTML=MD.map((x,j)=>`<button data-j="${j}" aria-pressed="${j===i}">${x[0]}</button>`).join('');$('mt').textContent=m[0];$('md').textContent=m[1];$('tryit').textContent='امتحان کن: '+m[7];$('kr').hidden=i===2;$('kl').textContent=m[2];
+const setM=i=>{mode=i;la=0;const m=MD[i];$('models').innerHTML=MD.map((x,j)=>`<button data-j="${j}" aria-pressed="${j===i}">${x[0]}</button>`).join('');$('mt').textContent=m[0];$('md').textContent=m[1];$('tryit').innerHTML='<b>کار این قدم:</b> '+LT2[i]+'<br><br><b>بیشتر:</b> '+m[7];$('kr').hidden=i===2;$('kl').textContent=m[2];
  const k=$('k');k.min=m[3];k.max=m[4];k.step=m[5]||1;k.value=m[6];$('cls').hidden=i>1;$('step').hidden=i!==3;fresh();drawL()};
 const lab=()=>$('cls').textContent='نقطه‌ی بعدی: '+(cl?'نارنجی':'آبی');
 $('models').onclick=e=>{const b=e.target.closest('button');if(b)setM(+b.dataset.j)};
 $('k').oninput=()=>{if(mode===3)seed();drawL()};$('cls').onclick=()=>{cl^=1;lab()};
-cv.onclick=e=>{const r=cv.getBoundingClientRect();if(P.length<150)P.push({p:[(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H],c:mode<2?cl:0});moved='';drawL()};
+cv.onclick=e=>{const r=cv.getBoundingClientRect();la++;if(P.length<150)P.push({p:[(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H],c:mode<2?cl:0});moved='';drawL()};
 $('lundo').onclick=()=>{P.pop();moved='';drawL()};$('lnew').onclick=()=>{fresh();drawL()};$('lclr').onclick=()=>{P=[];moved='';drawL()};
 $('step').onclick=()=>{let s=0;const own=P.map(q=>near(q.p,cen));cen=cen.map((c,i)=>{const a=P.filter((_,j)=>own[j]===i);if(!a.length)return c;const n=[0,1].map(x=>a.reduce((t,q)=>t+q.p[x],0)/a.length);s+=Math.sqrt(d2(n,c));return n});moved=s<.5?'مرکزها ثابت شدند؛ کار تمام است':`مرکزها ${fa(Math.round(s))} واحد جابه‌جا شدند`;drawL()};
 
@@ -648,7 +667,7 @@ print("تعداد کلمه:", len(result))
 const OR=[0,6,1,2,7,8,9,3,10,11,13,4,15,12,5,14];
 let ex=0,wk,ready,timer,buf='';
 const opt=()=>{$('exs').innerHTML=OR.map((i,n)=>`<option value="${i}">${fa(n+1)}. ${E[i][0]}${S.py[i]?' (حل شد)':''}</option>`).join('');$('exs').value=ex};
-const setE=i=>{halt();ex=i;const e=E[i];opt();$('et').textContent=e[0];$('ed').textContent=e[1];$('ec').textContent=e[2];$('code').value=S.code[i]??e[3];$('out').textContent='خروجی اینجا می‌آید.';$('eres').textContent=S.py[i]?'این چالش را حل کرده‌ای.':''};
+const setE=i=>{halt();ex=i;const e=E[i];opt();$('et').textContent=e[0];$('ed').innerHTML=e[1]+' '+PH[i][0];hl=0;$('hbox').innerHTML='';$('hint').textContent='راهنمایی';$('hint').disabled=false;$('ec').textContent=e[2];$('code').value=S.code[i]??e[3];$('out').textContent='خروجی اینجا می‌آید.';$('eres').textContent=S.py[i]?'این چالش را حل کرده‌ای.':''};
 const kill=()=>{wk?.terminate();wk=null;ready=false};
 const idle=()=>{clearTimeout(timer);$('run').disabled=false;$('stop').disabled=true};
 function halt(){if($('run').disabled){kill();idle()}}
@@ -666,7 +685,7 @@ $('run').onclick=async()=>{buf='';$('eres').textContent='';$('run').disabled=tru
   wk.onerror=fail;wk.onmessage=({data:m})=>{const o=$('out');
    if(m.f)return fail();if(m.r){ready=true;o.textContent='در حال اجرا…';arm();return}
    if('o'in m){if(buf.length<20000)buf+=m.o+'\n';o.textContent=buf;return}
-   idle();if(m.x){o.textContent=buf+m.x;$('eres').textContent='خطا داد. شماره‌ی خط (line) و پیام آخر را بخوان؛ معمولاً جواب همان‌جاست.';return}
+   idle();if(m.x){o.textContent=buf+m.x;$('eres').textContent=(ERR.find(q=>m.x.includes(q[0]))||[0,'پیام آخر را بخوان؛ معمولاً جواب همان‌جاست.'])[1];return}
    o.textContent=buf||'کد اجرا شد، ولی چیزی چاپ نکرد.';
    if(E[ex][4].test(buf)){S.py[ex]=1;save();opt();$('eres').textContent='آفرین، چالش حل شد.'}else $('eres').textContent='اجرا شد. حالا چالش را امتحان کن.'}}
  else{$('out').textContent='در حال اجرا…';if(ready)arm()}
@@ -674,6 +693,7 @@ $('run').onclick=async()=>{buf='';$('eres').textContent='';$('run').disabled=tru
 $('stop').onclick=()=>{kill();idle();$('out').textContent=buf+'\nمتوقف شد.'};
 $('code').oninput=()=>{S.code[ex]=$('code').value;save()};
 $('code').onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();if(!$('run').disabled)$('run').click()}};
+let hl=0;$('hint').onclick=()=>{hl++;$('hbox').innerHTML=`<p>${PH[ex][1]}</p>`+(hl>1?`<p style="margin-bottom:6px"><b>جواب؛ قبل از استفاده بخوان و بفهم:</b></p><pre class="c">${esc(PH[ex][2])}</pre>`:'');$('hint').textContent='دیدن جواب';$('hint').disabled=hl>1};
 $('rst').onclick=()=>{delete S.code[ex];save();$('code').value=E[ex][3]};
 $('exs').onchange=()=>setE(+$('exs').value);
 
@@ -724,7 +744,8 @@ const WK=[
 [[15],'ربات متنی',['برنامه‌ای بنویس که به پنج سؤال درباره‌ی مدرسه‌ات جواب دهد؛ با دیکشنری.','اگر سؤال را نشناخت، بگوید «نمی‌دانم».','به دوستت بده امتحان کند و سؤال‌های تازه را اضافه کن.']],
 [[],'پروژه‌ی پایانی',['یک مشکل کوچک واقعی انتخاب کن و در یک جمله بنویس.','کوچک‌ترین نسخه را بساز و با ۱۰ نمونه بسنج.','۳ دقیقه برای خانواده ارائه بده: مسئله، راه‌حل، نتیجه، محدودیت.']]];
 const wdone=i=>WK[i][2].filter((_,j)=>S.wk[i+'-'+j]).length;
-const weeks=()=>{const op=WK.findIndex((_,i)=>wdone(i)<3);$('weeks').innerHTML=WK.map((w,i)=>`<details ${i===op?'open':''}><summary><b>هفته‌ی ${fa(i+1)}: ${w[1]}</b><span data-w="${i}">${fa(wdone(i))} از ${fa(3)}</span></summary><div class="in"><a class="t" href="#lesson-${i+1}">درس: ${L[i].t}</a>${w[0].map(x=>`<br><a class="t" href="#python-${x}">تمرین پایتون: ${E[x][0]}</a>`).join('')}${w[2].map((t,j)=>`<label><input type="checkbox" data-id="${i}-${j}" ${S.wk[i+'-'+j]?'checked':''}><span>${t}</span></label>`).join('')}</div></details>`).join('')};
+const WS=['«پیشنهاد فیلم؛ ورودی: فیلم‌هایی که دیده‌ام؛ جواب: فیلم بعدی.»','«دوشنبه: خواب ۷٫۵، حال ۸.» بعد: میانگین خواب ۷٫۱ ساعت.','«پرواز می‌کند؟ بله ← نوک دارد؟ بله ← پرنده.»','سؤال: «مدرسه‌ی ما چه سالی ساخته شد؟» جواب مدل: ۱۳۵۰. واقعیت: ۱۳۶۲. نتیجه: ساختگی.','کار: نوشتن پیام تولد. ضعیف: «تبریک بنویس». قوی: «برای پدربزرگم، ۴ خط، صمیمی، با یک خاطره از ماهیگیری».','«جواب را نگو. هر بار فقط یک سؤال بپرس و صبر کن.»','«۲۰ بازی تیمم: میانگین گل ۱٫۸؛ بیشترین ۵. یک ۹۹ اشتباه را حذف کردم.»','«قانون ۱: رمز را به هیچ چت‌باتی نده. مثال: وقتی گفت برای کمک رمز بده.»','OR: فقط وقتی هر دو صفرند جواب ۰ است. در داده‌ی تمرین، جواب‌ها را ۰، ۱، ۱، ۱ کن.','سه دسته: لیوان، قاشق، کتاب؛ از هر کدام حدود ۳۰ عکس با زاویه‌ی متفاوت.','qa = {"ساعت شروع": "۸ صبح"} و print(qa.get(سؤال, "نمی‌دانم")).','«مشکل: خواهرم لغت‌ها را فراموش می‌کند. نسخه‌ی کوچک: برنامه‌ای که هر روز ۵ لغت بپرسد.»'];
+const weeks=o=>{const one=o!=null;$('weeks').innerHTML=WK.map((w,i)=>one&&i!==o?'':`<details ${one||i===0?'open':''}><summary><b>پروژه‌ی ${fa(i+1)}: ${w[1]}</b><span data-w="${i}">${fa(wdone(i))} از ${fa(3)}</span></summary><div class="in">${w[2].map((t,j)=>`<label><input type="checkbox" data-id="${i}-${j}" ${S.wk[i+'-'+j]?'checked':''}><span>${t}</span></label>`).join('')}<div class="ex" style="margin-top:10px"><b>نمونه</b>${WS[i]}</div></div></details>`).join('')+(one?'':'')};
 $('weeks').onchange=e=>{const k=e.target.dataset.id;if(!k)return;if(e.target.checked)S.wk[k]=1;else delete S.wk[k];save();const i=+k.split('-')[0];document.querySelector(`[data-w="${i}"]`).textContent=`${fa(wdone(i))} از ${fa(3)}`;report()};
 
 /* robot */
@@ -760,7 +781,7 @@ $('ws').oninput=wordsV;wordsV();
 
 /* people + report */
 const cnt=o=>Object.keys(o).length;
-const text=()=>`گزارش هوش‌آموز: ${PP.list.find(p=>p.id===PP.cur).n}\nدرس‌ها: ${fa(cnt(S.done))} از ${fa(NL)}\nتمرین پایتون: ${fa(cnt(S.py))} از ${fa(E.length)}\nقدم‌های پروژه: ${fa(cnt(S.wk))} از ${fa(36)}\nمرحله‌های ربات: ${fa(S.rob)} از ${fa(LV.length)}\nدرس‌های سنتور: ${fa(SF.filter((_,i)=>sdone(i)).length)} از ${fa(SF.length)}\nچالش روزانه: ${fa(strk())} روز پشت سر هم`;
+const text=()=>`گزارش هوش‌آموز: ${PP.list.find(p=>p.id===PP.cur).n}\nمسیر: ${fa(PS.filter(isD).length)} قدم از ${fa(PS.length)}${nextS()?'، الان: '+nextS().t:'، تمام شد!'}\nدرس‌ها: ${fa(cnt(S.done))} از ${fa(NL)}\nآزمون‌های قبول‌شده: ${fa(Object.values(S.xm).filter(x=>x>=.8).length)} از ${fa(7)}\nتمرین پایتون: ${fa(cnt(S.py))} از ${fa(E.length)}\nقدم‌های پروژه: ${fa(cnt(S.wk))} از ${fa(36)}\nمرحله‌های ربات: ${fa(S.rob)} از ${fa(LV.length)}\nدرس‌های سنتور: ${fa(SF.filter((_,i)=>sdone(i)).length)} از ${fa(SF.length)}\nچالش روزانه: ${fa(strk())} روز پشت سر هم`;
 function report(){$('rep').textContent=text()}
 const people=()=>{$('who').innerHTML=PP.list.map(p=>`<option value="${p.id}">${esc(p.n)}</option>`).join('');$('who').value=PP.cur;put('hooshamooz-people',PP)};
 const swap=()=>{people();S=load();drawList();daily();mission();setE(0);weeks();level(Math.min(S.rob,LV.length-1));report()};
@@ -870,12 +891,235 @@ const santurV=h=>{metOff();sstop();const m=/^santur-(\d+)$/.exec(h),free=h==='sa
  else if(free){$('sh1').textContent='کوک و نواختن آزاد';$('ssub').textContent='کوک دستگاه را انتخاب کن، صدای مرجع هر خرک را بشنو و آزاد بزن.';$('stext').innerHTML='<h2>جدول کوک</h2><p>روی هر خانه بزن تا صدایش سه بار پخش شود. خانه‌های با خط نارنجی نسبت به ماهور دو عوض می‌شوند. مبنا لا = ۴۴۰ هرتز است.</p><p class="small">روش‌های کوک بین استادان کمی فرق دارد؛ مثلاً خرک ۱ یا «ر» در شور گاهی جور دیگری کوک می‌شود. اگر معلم داری، کوک او ملاک است.</p><div id="tunet"></div>';$('spt').textContent='نواختن آزاد';$('stun').value=sk;$('smsg').textContent='';sng=null;drawI($('stun').value);tunT();$('sbottom').innerHTML='<a class="btn" href="#santur">درس‌های سنتور</a>'}
  else{$('sh1').textContent='سنتور، از صفر تا حرفه‌ای';$('ssub').textContent=`${fa(SF.length)} درس در پنج مرحله؛ هر درس با ساز روی صفحه، نمونه‌ی شنیدنی و نمره.`;let n=0;$('stext').innerHTML=`<p class="row"><a class="btn" href="#santur-${(SF.findIndex((_,i)=>!sdone(i))+1)||1}">ادامه‌ی آموزش</a><a class="btn" href="#santur-tune">کوک و نواختن آزاد</a></p>`+SL.map(([t,a])=>`<h2>${t}</h2><ol class="slist">${a.map(l=>{const i=n++;return`<li><a href="#santur-${i+1}"><strong>${l[0]}</strong><span>${l[1]}</span><em class="${sdone(i)?'d':''}">${sdone(i)?'تمام شد':'شروع'}</em></a></li>`}).join('')}</ol>`).join('');$('sbottom').innerHTML='<p class="small" style="margin:0">اتودها برای همین اپ نوشته شده‌اند و فقط حال هر دستگاه را معرفی می‌کنند؛ جای ردیف استادان را نمی‌گیرند. درس وقتی تمام می‌شود که همه‌ی تمرین‌هایش را «با ضرب» دست‌کم ۷۰٪ بزنی.</p>'}};
 
+/* ---------- more lessons (index 12 and up; the order on screen comes from the path below) ---------- */
+L.push(
+{t:'شروع: این دوره چطور کار می‌کند؟',s:'نقشه‌ی راه، روش تمرین و قانون‌های اپ',b:`
+<p>خوش آمدی. در این دوره یاد می‌گیری هوش مصنوعی چطور کار می‌کند، چطور با پرامپت خوب از آن کار بگیری و چطور با پایتون چیزهایی بسازی. هیچ پیش‌نیازی لازم نیست.</p>
+<h3>فقط این سه کار را بکن</h3><ol><li>در صفحه‌ی «مسیر من» دکمه‌ی <b>قدم بعدی</b> را بزن.</li><li>کار همان قدم را انجام بده: درس بخوان، پرامپت بنویس، کد بزن یا پروژه بساز.</li><li>وقتی تیک سبز آمد، پایین صفحه <b>قدم بعدی</b> را بزن. همین.</li></ol>
+<h3>چهار نوع قدم</h3><ul><li><b>درس:</b> متن کوتاه و سه سؤال. جواب غلط نمره کم نمی‌کند؛ دوباره انتخاب کن.</li><li><b>تمرین:</b> پرامپت، آزمایشگاه یا پایتون. اگر گیر کردی، در پایتون دکمه‌ی «راهنمایی» هست.</li><li><b>پروژه:</b> چیزی که بیرون از اپ با دست خودت می‌سازی.</li><li><b>آزمون:</b> آخر هر مرحله. با ۵ جواب درست از ۶ قبول می‌شوی و هر چند بار بخواهی می‌توانی تکرار کنی.</li></ul>
+<h3>سه عادت خوب</h3><ul><li>کم ولی منظم: هفته‌ای سه نوبت ۳۰ دقیقه‌ای بهتر از یک روز کامل است.</li><li>یک دفترچه داشته باش و بعد از هر قدم یک جمله بنویس: «امروز فهمیدم که…».</li><li>کد را کپی نکن؛ خودت تایپ کن و یک چیزش را عوض کن تا ببینی چه می‌شود.</li></ul>`,
+q:[['وقتی نمی‌دانی الان چه کار کنی، کجا می‌روی؟',['همه‌ی بخش‌ها را یکی‌یکی باز می‌کنم','مسیر من، دکمه‌ی قدم بعدی','اپ را پاک می‌کنم'],1,'همیشه یک قدم مشخص منتظر توست.'],
+['در آزمون قبول نشدی. چه می‌شود؟',['دوره تمام می‌شود','پیشرفتم پاک می‌شود','توضیح جواب‌ها را می‌خوانم و دوباره می‌دهم'],2,'آزمون برای پیدا کردن جای ضعف است.'],
+['کدام برنامه بهتر جواب می‌دهد؟',['هفته‌ای سه بار ۳۰ دقیقه','ماهی یک روز کامل','هر وقت حوصله‌ام سر رفت'],0,'تکرار با فاصله، یادگیری را ماندگارتر می‌کند.']]},
+{t:'پرامپت را تعمیر کن',s:'وقتی جواب خوب نیست، کجا را عوض کنیم؟',b:`
+<p>حرفه‌ای‌ها هم بار اول جواب عالی نمی‌گیرند. فرقشان این است که می‌فهمند <b>مشکل از کجاست</b>.</p>
+<div class="scroll"><table><thead><tr><th>مشکل جواب</th><th>علت</th><th>اصلاح</th></tr></thead><tbody>
+<tr><td>خیلی کلی است</td><td>زمینه و هدف نگفته‌ای</td><td>بگو برای چه، چه کسی و چه موقعیتی</td></tr>
+<tr><td>خیلی بلند است</td><td>محدودیت نداری</td><td>«حداکثر ۵ جمله»</td></tr>
+<tr><td>سخت است</td><td>مخاطب معلوم نیست</td><td>«برای کسی که تازه شروع کرده»</td></tr>
+<tr><td>شکلش به درد نمی‌خورد</td><td>قالب نگفته‌ای</td><td>«در جدول با ستون‌های …»</td></tr>
+<tr><td>سبکش آن نیست</td><td>فقط صفت گفته‌ای</td><td>یک یا دو نمونه بگذار</td></tr>
+<tr><td>چیز ساختگی دارد</td><td>منبع نداده‌ای</td><td>متن را بده و بگو «فقط از همین متن»</td></tr></tbody></table></div>
+<h3>یک تعمیر واقعی، سه قدم</h3>
+<div class="ex bad"><b>نسخه‌ی ۱</b>یک برنامه‌ی ورزشی بده.</div><p>جواب کلی بود و باشگاه می‌خواست.</p>
+<div class="ex"><b>نسخه‌ی ۲</b>برای نوجوان ۱۵ ساله‌ای که وسیله ندارد، یک برنامه‌ی نرمش در خانه بنویس.</div><p>بهتر شد، ولی یک متن دراز بود.</p>
+<div class="ex"><b>نسخه‌ی ۳</b>برای نوجوان ۱۵ ساله‌ای که وسیله ندارد، برنامه‌ی نرمش سبک در خانه بنویس: سه روز در هفته، هر بار ۱۵ دقیقه. در جدول: روز، حرکت، زمان. حرکت خطرناک نداشته باشد.</div>
+<p><b>قانون طلایی:</b> هر بار فقط یک چیز را عوض کن تا بفهمی کدام تغییر اثر داشت.</p>`,
+q:[['جواب درست است ولی دو صفحه شده. چه اضافه می‌کنی؟',['نقش','محدودیت طول','یک سؤال دیگر'],1,'مثلاً «در ۵ جمله».'],
+['چرا هر بار یک چیز را عوض می‌کنیم؟',['تا بفهمیم کدام تغییر اثر داشت','چون مدل گیج می‌شود','چون قانون سایت است'],0,'مثل آزمایش علوم: یک متغیر در هر بار.'],
+['می‌خواهی خلاصه‌ی دقیق یک متن را بگیری. کدام بهتر است؟',['خلاصه‌ی کتاب زیست را بگو','خیلی دقیق خلاصه کن','متن را می‌چسبانم و می‌گویم فقط از همین متن خلاصه کن'],2,'مدل دیگر مجبور نیست از حافظه حدس بزند.']]},
+{t:'هوش مصنوعی برای درس خواندن',s:'معلم خصوصی، نه ماشین تقلب',b:`
+<p>هوش مصنوعی وقتی به تو کمک می‌کند که <b>تو فکر کنی و او راهنمایی کند</b>. این پنج پرامپت را در دفترچه‌ات نگه دار:</p>
+<div class="ex"><b>معلم سؤال‌پرس</b>تو معلم [درس] هستی. جواب را نگو. با سؤال‌های کوتاه و یکی‌یکی راهنمایی‌ام کن تا خودم به جواب این مسئله برسم: […]</div>
+<div class="ex"><b>پیدا کردن اشتباه</b>این راه‌حل من است: […]. اولین خط اشتباه را پیدا کن و بگو چرا غلط است. راه‌حل کامل نده.</div>
+<div class="ex"><b>توضیح سه‌سطحی</b>[موضوع] را سه بار توضیح بده: برای بچه‌ی ۱۰ ساله، برای دانش‌آموز دهم، و با یک مثال عددی.</div>
+<div class="ex"><b>آزمون گرفتن</b>از متن زیر ۵ سؤال از من بپرس؛ یکی‌یکی. بعد از هر جواب، بگو درست بود یا نه و چرا.</div>
+<div class="ex"><b>مرور با فاصله</b>من امروز [موضوع] را یاد گرفتم. برای ۱، ۳ و ۷ روز دیگر یک مرور ۱۰ دقیقه‌ای طراحی کن.</div>
+<h3>سه خط قرمز</h3><ul><li>متن آماده را به اسم خودت تحویل نده. قانون مدرسه را بپرس.</li><li>عدد، تاریخ و نقل‌قول را با کتاب درسی چک کن.</li><li>اول ۱۰ دقیقه خودت تلاش کن، بعد کمک بگیر.</li></ul>`,
+q:[['کدام پرامپت بیشتر یادت می‌دهد؟',['این پنج مسئله را حل کن','با سؤال راهنمایی‌ام کن تا خودم حل کنم','جواب آخر را بگو'],1,'فکر کردن هنوز با توست.'],
+['هوش مصنوعی تاریخ یک جنگ را گفت. بعدش؟',['با کتاب درسی چک می‌کنم','همان را در برگه می‌نویسم','از دوستم می‌پرسم همان چت‌بات چه گفته'],0,'تاریخ و عدد، جای رایج اشتباه مدل است.'],
+['کی از هوش مصنوعی کمک بگیریم؟',['قبل از خواندن سؤال','هیچ‌وقت','بعد از اینکه خودمان تلاش کردیم'],2,'تلاش اول، نشان می‌دهد دقیقاً کجا گیر کرده‌ای.']]},
+{t:'پایتون ۱: مقدار، متغیر و چاپ',s:'خواندن و نوشتن اولین خط‌های کد',b:`
+<p>برنامه یعنی فهرستی از دستورها که کامپیوتر از بالا به پایین اجرا می‌کند.</p>
+<h3>متغیر: جعبه‌ای با برچسب</h3><pre class="c">name = "Sara"
+age = 16
+height = 1.65
+print(name, age)</pre><p>علامت <code>=</code> یعنی «مقدار سمت راست را در جعبه‌ی سمت چپ بگذار». اسم متغیر انگلیسی است و فاصله ندارد: <code>my_score</code>.</p>
+<h3>سه نوع مقدار مهم</h3><ul><li><b>متن (str)</b> داخل گیومه: <code>"سلام"</code></li><li><b>عدد صحیح (int)</b>: <code>16</code></li><li><b>عدد اعشاری (float)</b>: <code>1.65</code></li></ul><p>نوع مهم است: <code>"2" + "3"</code> می‌شود <code>"23"</code>، ولی <code>2 + 3</code> می‌شود <code>5</code>.</p>
+<h3>حساب</h3><pre class="c">print(7 + 2, 7 * 2, 7 / 2)   # 9 14 3.5
+print(7 // 2, 7 % 2, 2 ** 3) # 3 1 8</pre><p><code>//</code> تقسیم بدون اعشار، <code>%</code> باقی‌مانده و <code>**</code> توان است. هر چیزی بعد از <code>#</code> توضیح است و اجرا نمی‌شود.</p>
+<h3>خطا دشمن نیست</h3><p>همه‌ی برنامه‌نویس‌ها هر روز خطا می‌گیرند. پیام خطا می‌گوید کدام خط (line) و چه مشکلی. در این اپ زیر خطا توضیح فارسی هم می‌آید.</p>`,
+q:[['بعد از x = 5 و x = x + 2 مقدار x چند است؟',['5','7','خطا می‌دهد'],1,'اول سمت راست حساب می‌شود (۵+۲)، بعد در x می‌رود.'],
+['"4" + "4" چه می‌شود؟',['"44"','8','16'],0,'دو متن به هم می‌چسبند.'],
+['17 % 5 چند است؟',['3','3.4','2'],2,'۱۷ تقسیم بر ۵ می‌شود ۳ و باقی‌مانده ۲.']]},
+{t:'پایتون ۲: تصمیم و تکرار',s:'if، for و while',b:`
+<h3>تصمیم با if</h3><pre class="c">temp = 8
+if temp &lt; 10:
+    print("کاپشن بپوش")
+elif temp &lt; 20:
+    print("ژاکت کافی است")
+else:
+    print("گرم است")</pre><p>به دو چیز دقت کن: آخر خط <code>if</code> دونقطه <code>:</code> دارد و خط‌های داخلش <b>چهار فاصله</b> جلو رفته‌اند. پایتون از همین تورفتگی می‌فهمد کدام خط مال کدام شرط است.</p>
+<p>مقایسه‌ها: <code>==</code> مساوی، <code>!=</code> نامساوی، <code>&gt;=</code> بزرگ‌تر یا مساوی. دو شرط را با <code>and</code> یا <code>or</code> وصل کن.</p>
+<h3>تکرار با for</h3><pre class="c">for i in range(3):
+    print("دور", i)      # 0 1 2</pre><p><code>for</code> وقتی خوب است که می‌دانی روی چه چیزی می‌چرخی.</p>
+<h3>تکرار با while</h3><pre class="c">n = 3
+while n > 0:
+    print(n)
+    n = n - 1</pre><p><code>while</code> تا وقتی شرط درست است ادامه می‌دهد. اگر خط آخر را فراموش کنی، هیچ‌وقت تمام نمی‌شود؛ در این اپ دکمه‌ی «توقف» داری.</p>
+<h3>الگوی جمع کردن</h3><pre class="c">total = 0
+for x in [5, 7, 3]:
+    total = total + x
+print(total)   # 15</pre><p>این الگو را حفظ کن: قبل از حلقه صفر، داخل حلقه اضافه، بعد از حلقه چاپ.</p>`,
+q:[['range(4) چه عددهایی می‌دهد؟',['1 2 3 4','0 1 2 3','0 1 2 3 4'],1,'از صفر شروع می‌شود و به خود ۴ نمی‌رسد.'],
+['آخر خط if چه می‌آید؟',['دونقطه :','نقطه‌ویرگول ;','هیچ‌چیز'],0,'فراموش کردنش SyntaxError می‌دهد.'],
+['حلقه‌ای تمام نمی‌شود. محتمل‌ترین دلیل؟',['کامپیوتر خراب است','print زیاد دارد','چیزی که در شرط while است، داخل حلقه عوض نمی‌شود'],2,'شرط همیشه درست می‌ماند.']]},
+{t:'پایتون ۳: لیست، دیکشنری و تابع',s:'نگه داشتن داده و ساختن ابزار خودت',b:`
+<h3>لیست</h3><pre class="c">scores = [18, 15, 20]
+print(scores[0])      # 18  شمارش از صفر
+scores.append(17)     # اضافه کردن به آخر
+print(len(scores))    # 4
+print(max(scores), sum(scores))</pre>
+<h3>لیست با یک خط</h3><pre class="c">good = [s for s in scores if s >= 17]
+print(good)           # [18, 20, 17]</pre><p>بخوان: «s را بردار، برای هر s در scores، اگر s حداقل ۱۷ بود».</p>
+<h3>دیکشنری</h3><pre class="c">ages = {"Sara": 16, "Ali": 15}
+print(ages["Sara"])          # 16
+ages["Mina"] = 14
+print(ages.get("Reza", 0))   # 0 چون نیست</pre><p>دیکشنری کلید را به مقدار وصل می‌کند؛ مثل دفتر تلفن.</p>
+<h3>تابع</h3><pre class="c">def area(w, h):
+    return w * h
+
+print(area(3, 4))     # 12</pre><p><code>return</code> جواب را بیرون می‌دهد. <code>print</code> فقط نشان می‌دهد. اگر <code>return</code> نگذاری، جواب تابع <code>None</code> است.</p>
+<h3>کمک گرفتن از کتابخانه</h3><pre class="c">import random
+print(random.choice(["شیر", "خط"]))</pre>`,
+q:[['a = [10, 20, 30]. مقدار a[1] چیست؟',['10','20','30'],1,'اندیس ۰ یعنی عضو اول.'],
+['فرق return و print؟',['return جواب را برمی‌گرداند، print فقط نشان می‌دهد','هیچ فرقی ندارند','print سریع‌تر است'],0,'با return می‌توانی جواب را در متغیر نگه داری.'],
+['برای وصل کردن اسم به شماره، کدام بهتر است؟',['یک متن بلند','عدد اعشاری','دیکشنری'],2,'کلید = اسم، مقدار = شماره.']]},
+{t:'مدل خوب است یا نه؟',s:'دقت، صحت، بازیابی و اعتماد به داده',b:`
+<p>فرض کن مدلی برای پیدا کردن ایمیل تبلیغاتی ساخته‌ای و روی ۱۰۰ ایمیل تازه امتحانش می‌کنی. در واقع ۲۰ تا تبلیغ‌اند.</p>
+<div class="scroll"><table><thead><tr><th>نتیجه</th><th>تعداد</th><th>یعنی</th></tr></thead><tbody><tr><td>تبلیغ بود، مدل هم گفت تبلیغ</td><td>۱۵</td><td>درست پیدا کرده</td></tr><tr><td>تبلیغ بود، مدل نفهمید</td><td>۵</td><td>از دستش در رفته</td></tr><tr><td>تبلیغ نبود، مدل گفت تبلیغ</td><td>۳</td><td>هشدار اشتباه</td></tr><tr><td>تبلیغ نبود، مدل هم گفت نیست</td><td>۷۷</td><td>درست رد کرده</td></tr></tbody></table></div>
+<ul><li><b>دقت کلی (Accuracy):</b> همه‌ی درست‌ها: (۱۵+۷۷) از ۱۰۰ = ۹۲٪</li><li><b>صحت (Precision):</b> از ۱۸ هشدار، ۱۵ تا درست بود = حدود ۸۳٪</li><li><b>بازیابی (Recall):</b> از ۲۰ تبلیغ واقعی، ۱۵ تا پیدا شد = ۷۵٪</li></ul>
+<h3>کدام مهم‌تر است؟</h3><p>بستگی به هزینه‌ی اشتباه دارد. برای هشدار آتش، جا انداختن خطرناک است؛ پس بازیابی مهم‌تر است. برای پاک کردن خودکار ایمیل، هشدار اشتباه بد است؛ پس صحت مهم‌تر است.</p>
+<h3>سه سؤال قبل از اعتماد</h3><ol><li>روی داده‌ای امتحان شده که ندیده بود؟</li><li>برای همه‌ی گروه‌ها خوب کار می‌کند یا فقط برای بعضی‌ها؟</li><li>اگر اشتباه کند، چه کسی ضرر می‌کند؟</li></ol>`,
+q:[['از ۱۰ بیمار واقعی، مدل ۹ نفر را پیدا کرده. این ۹۰٪ چیست؟',['صحت','بازیابی','سرعت'],1,'سهم موارد واقعی که پیدا شده‌اند.'],
+['برای هشدار آتش کدام خطا بدتر است؟',['جا انداختن آتش واقعی','یک هشدار اشتباه','هیچ‌کدام'],0,'پس بازیابی را بالا می‌بریم.'],
+['مدل روی داده‌ی آموزش ۹۹٪ گرفته. کافی است؟',['بله','بله، اگر بالای ۹۵ باشد','نه، باید با داده‌ی تازه امتحان شود'],2,'شاید فقط حفظ کرده باشد.']]},
+{t:'بعد از این دوره چه کنم؟',s:'مسیرها، منبع‌های رایگان و کارنامه',b:`
+<p>تو حالا اصول را می‌دانی. از این‌جا به بعد، بر اساس چیزی که بیشتر دوست داشتی انتخاب کن:</p>
+<ul><li><b>ساختن برنامه را دوست داشتم:</b> پایتون عمیق‌تر، Git و GitHub، ساخت سایت یا ربات.</li><li><b>مدل‌ها را دوست داشتم:</b> ریاضی دبیرستان را جدی بگیر (تابع، احتمال، بردار)، بعد scikit-learn و Kaggle Learn.</li><li><b>پرامپت و محتوا را دوست داشتم:</b> نویسندگی، طراحی، و ساخت دستیار برای یک کار واقعی.</li><li><b>جامعه و اخلاق را دوست داشتم:</b> حریم خصوصی، سوگیری و قانون هوش مصنوعی.</li></ul>
+<h3>منبع‌های رایگان</h3><ul><li><b>Kaggle Learn</b> و <b>Elements of AI</b>: دوره‌های کوتاه انگلیسی.</li><li><b>CS50</b> هاروارد: پایه‌ی قوی کامپیوتر.</li><li><b>Google Colab</b>: اجرای پایتون در مرورگر بدون نصب.</li></ul><p>شرط سنی هر سایت را قبل از ثبت‌نام ببین و اگر لازم بود از پدر یا مادر کمک بگیر.</p>
+<h3>شغل‌ها</h3><p>تحلیلگر داده، مهندس یادگیری ماشین، برنامه‌نویس، طراح محصول، پژوهشگر؛ و هر شغل دیگری که هوش مصنوعی ابزارش شده، از پزشکی تا موسیقی. ابزارها عوض می‌شوند؛ خوب فکر کردن، نوشتن و ریاضی می‌مانند.</p>
+<h3>۳۰ روز بعد</h3><ol><li>هفته‌ی ۱: پروژه‌ی پایانی‌ات را بهتر کن.</li><li>هفته‌ی ۲: یک دوره‌ی کوتاه Kaggle شروع کن.</li><li>هفته‌ی ۳: با یک دوست یک پروژه‌ی کوچک بساز.</li><li>هفته‌ی ۴: کارت را به کسی نشان بده و بازخورد بگیر.</li></ol>`,
+q:[['بهترین کار بعد از دوره؟',['شروع هم‌زمان ده دوره','انتخاب یک مسیر و ساختن یک چیز کوچک','صبر تا بزرگ شوم'],1,'تمرکز از تعداد مهم‌تر است.'],
+['برای یادگیری عمیق مدل‌ها، کدام درس مدرسه کمک می‌کند؟',['ریاضی','هیچ‌کدام','فقط ورزش'],0,'تابع، احتمال و بردار پایه‌ی مدل‌ها هستند.'],
+['ابزارهای هوش مصنوعی زود عوض می‌شوند. چه چیزی می‌ماند؟',['اسم اپ‌ها','رمز حساب','فکر کردن، نوشتن و حل مسئله'],2,'مهارت پایه با هر ابزاری کار می‌کند.']]}
+);
+
+/* ---------- python help: [learn, hint, answer] ---------- */
+const PH={
+0:['دستور <code>print()</code> هر چیزی را که داخلش بگذاری نشان می‌دهد. با ویرگول می‌توانی چند چیز را کنار هم بگذاری.','۲ به توان ۱۰ در پایتون <code>2 ** 10</code> است. آن را داخل print بگذار.','print(2 ** 10)'],
+6:['شرط‌ها به ترتیب بررسی می‌شوند. وقتی به <code>elif score >= 12</code> می‌رسیم، می‌دانیم نمره کمتر از ۱۷ است.','بعد از if دو قسمت دیگر لازم است: <code>elif</code> برای ۱۲ به بالا و <code>else</code> برای بقیه. هر کدام یک return دارد.','    elif score >= 12:\n        return "خوب"\n    else:\n        return "تلاش بیشتر"'],
+1:['الگوی جمع: متغیر total از صفر شروع می‌شود و در هر دور، عضو فعلی به آن اضافه می‌شود.','داخل حلقه (با چهار فاصله) s را به total اضافه کن. <code>total += s</code> کوتاه‌شده‌ی <code>total = total + s</code> است.','    total += s'],
+2:['میانگین یعنی جمع تقسیم بر تعداد. <code>sum(x)</code> جمع لیست و <code>len(x)</code> تعداد اعضاست.','به‌جای <code>return 0</code>، جمع numbers را بر تعداد numbers تقسیم کن.','    return sum(numbers) / len(numbers)'],
+7:['<code>max(words)</code> بزرگ‌ترین را به ترتیب الفبا می‌دهد. با <code>key=len</code> می‌گوییم «بر اساس طول مقایسه کن».','یک print تازه بنویس و <code>max(words, key=len)</code> را داخلش بگذار.','print("بلندترین:", max(words, key=len))'],
+8:['<code>counts.get(v, 0)</code> یعنی: تعداد فعلی v را بده و اگر هنوز نیست، صفر. پس هر رأی یکی اضافه می‌کند.','گیومه‌ی "؟" را پاک کن و جایش <code>max(counts, key=counts.get)</code> بگذار؛ یعنی کلیدی که بیشترین مقدار را دارد.','print("برنده:", max(counts, key=counts.get))'],
+9:['این روش <b>جست‌وجوی دودویی</b> است: با هر حدس، نصف عددها حذف می‌شوند. ۱۰۰ عدد با حداکثر ۷ حدس پیدا می‌شود.','وسط دو عدد یعنی جمعشان تقسیم بر ۲. چون عدد صحیح می‌خواهیم از <code>//</code> استفاده کن.','    guess = (low + high) // 2'],
+3:['<code>f"..."</code> متنی است که داخل {} مقدار متغیر را می‌گذارد: <code>f"سلام {name}"</code>.','لیست topics دو عضو دارد. دو متن دیگر با ویرگول اضافه کن.','topics = ["سیاه‌چاله", "بلاک‌چین", "رنگین‌کمان", "زلزله"]'],
+10:['<code>ord</code> حرف را به عدد و <code>chr</code> عدد را به حرف تبدیل می‌کند. <code>% 26</code> باعث می‌شود بعد از z دوباره به a برسیم.','اگر رمز با ۳ جلو رفته، برای باز کردن باید ۳ تا عقب برگردی؛ یعنی کلید منفی.','print(shift(secret, -3))'],
+11:['قبل از هر مدلی، داده باید تمیز شود. لیست یک‌خطی: <code>[x for x in list if شرط]</code>.','از temps فقط آن‌هایی را نگه دار که کمتر از ۶۰ هستند.','clean = [t for t in temps if t < 60]'],
+13:['set مجموعه‌ای از کلمه‌هاست و <code>w in good</code> می‌پرسد آیا w داخلش هست. مدل فقط کلمه‌هایی را می‌شناسد که به آن داده‌ای.','کلمه‌ی «خسته‌کننده» را به مجموعه‌ی bad اضافه کن. نیم‌فاصله‌اش باید مثل متن جمله باشد؛ می‌توانی از همان‌جا کپی کنی.','bad = {"بد", "ضعیف", "خسته‌کننده"}'],
+4:['<code>model[a][b] += 1</code> می‌شمارد b چند بار بعد از a آمده. predict پرتکرارترین را برمی‌گرداند.','خط آخر را کپی کن و به‌جای "من" کلمه‌ی "آب" بگذار.','print("بعد از «آب»:", predict("آب"))'],
+15:['<code>random.choice</code> یکی از گزینه‌ها را تصادفی برمی‌دارد. کلمه‌ای که بیشتر آمده، شانس بیشتری دارد؛ مثل Temperature در مدل واقعی.','طول متن را متغیر length تعیین می‌کند.','length = 12'],
+12:['KNN به k همسایه‌ی نزدیک نگاه می‌کند. با k=1 یک داده‌ی غلط کافی است تا جواب خراب شود.','k را به یک عدد فرد بزرگ‌تر تغییر بده تا رأی‌گیری مساوی نشود.','k = 3'],
+5:['در هر دور، w و b کمی در جهتی می‌روند که خطا کمتر شود. <code>lr</code> اندازه‌ی قدم است؛ اگر خیلی بزرگ باشد، مدل از جواب رد می‌شود.','با ۲۰ دور هنوز به جواب نرسیده. steps را چندین برابر کن.','steps = 2000'],
+14:['نورون ابتدا همه‌ی وزن‌هایش صفر است. هر دورِ کامل روی داده یک <b>epoch</b> نام دارد.','با یک دور یاد نمی‌گیرد. epochs را ۱۰ یا ۲۰ کن.','epochs = 20']};
+const ERR=[['NameError','اسمی را نوشته‌ای که پایتون نمی‌شناسد. املای متغیر را چک کن؛ متن هم باید داخل گیومه باشد.'],['IndentationError','تورفتگی خط درست نیست. خط‌های داخل if، for و def باید دقیقاً چهار فاصله جلو باشند.'],['TabError','فاصله و Tab قاطی شده‌اند. فقط از فاصله استفاده کن.'],['SyntaxError','پایتون جمله را نفهمید. دونقطه‌ی آخر if/for/def، گیومه و پرانتزها را نگاه کن؛ گاهی مشکل در خط قبلی است.'],['TypeError','دو نوع ناسازگار را قاطی کرده‌ای؛ مثلاً متن + عدد. با str() یا int() تبدیل کن.'],['IndexError','خانه‌ای از لیست را خواسته‌ای که وجود ندارد. شمارش از صفر است.'],['KeyError','این کلید در دیکشنری نیست. از get() استفاده کن یا املایش را چک کن.'],['ZeroDivisionError','تقسیم بر صفر کرده‌ای. شاید لیست خالی است.'],['ValueError','مقدار مناسب نیست؛ مثلاً int("سلام").'],['AttributeError','این نوع داده چنین دستوری ندارد. املای بعد از نقطه را ببین.'],['ModuleNotFoundError','این کتابخانه در اپ نصب نیست. تمرین‌ها فقط به پایتون ساده نیاز دارند.']];
+
+/* ---------- lab tasks ---------- */
+const LT2=['دو نقطه به صفحه اضافه کن و K را حداقل روی ۷ بگذار. ببین مرز چطور صاف می‌شود.','عمق درخت را به ۵ یا بیشتر برسان و تکه‌های باریک را پیدا کن.','یک نقطه‌ی خیلی دور از خط بزن و تغییر خط را ببین.','«یک مرحله جلو» را آن‌قدر بزن تا مرکزها ثابت شوند.'];
+
+/* ---------- exams: answer is always the first option here; options are shuffled on screen ---------- */
+const XQ=[
+[['یک برنامه با ۲۰ قانون «اگر… آنگاه» ایمیل تبلیغاتی را جدا می‌کند. آیا یادگیری ماشین است؟',['نه، قانون‌ها را انسان نوشته','بله، هر برنامه‌ای یادگیری ماشین است','بله، چون ایمیل دارد'],'یادگیری ماشین یعنی الگو از داده پیدا شود.'],
+['کدام از همه کوچک‌تر و داخل بقیه است؟',['مدل زبانی بزرگ','هوش مصنوعی','یادگیری ماشین'],'مدل زبانی بخشی از یادگیری عمیق است.'],
+['ربات با جایزه گرفتن راه رفتن یاد می‌گیرد. نوع یادگیری؟',['تقویتی','با ناظر','بدون ناظر'],'جایزه و جریمه نشانه‌ی یادگیری تقویتی است.'],
+['برچسب در داده یعنی چه؟',['جواب درست هر نمونه','نام فایل','رنگ عکس'],'مثلاً روی عکس گربه نوشته باشیم «گربه».'],
+['چرا داده‌ی آزمون را جدا نگه می‌داریم؟',['تا ببینیم روی چیز تازه هم خوب است','تا برنامه سریع‌تر شود','چون جا نداریم'],'وگرنه نمی‌فهمیم حفظ کرده یا یاد گرفته.'],
+['چت‌بات چطور جمله می‌سازد؟',['تکه‌ی بعدی محتمل را انتخاب می‌کند','از یک کتاب کپی می‌کند','از انسان می‌پرسد'],'همان بازی کلمه‌ی بعدی.']],
+[['در «برای خواهر ۸ ساله‌ام توضیح بده» کدام جزء پررنگ است؟',['مخاطب','قالب','نقش'],'سن و شخص، مخاطب را روشن می‌کند.'],
+['جواب مدل خیلی کلی است. اول چه اضافه می‌کنی؟',['زمینه و هدف','کلمه‌ی «لطفاً عالی»','علامت تعجب'],'مدل باید بداند برای چه می‌خواهی.'],
+['می‌خواهی خروجی همیشه یک شکل باشد. بهترین کار؟',['یکی دو نمونه می‌گذارم','پرامپت را پاک می‌کنم','چند بار می‌فرستم'],'Few-shot الگو می‌دهد.'],
+['برای یک گزارش بزرگ چه می‌کنی؟',['اول فهرست، بعد بخش‌به‌بخش','همه را یک‌جا می‌خواهم','فقط تیتر می‌نویسم'],'در هر مرحله می‌توانی اصلاح کنی.'],
+['کدام پرامپت برای یاد گرفتن بهتر است؟',['اولین اشتباه راه‌حلم را نشان بده','جواب آخر را بنویس','تکلیفم را کامل کن'],'خودت فکر می‌کنی و بازخورد می‌گیری.'],
+['چرا هر بار یک چیز پرامپت را عوض می‌کنیم؟',['تا اثر همان تغییر معلوم شود','تا کوتاه‌تر شود','چون بیشترش ممنوع است'],'مثل آزمایش علمی.']],
+[['مدل با اطمینان اسم کتابی را می‌گوید که وجود ندارد. اسمش چیست؟',['توهم','توکن','رگرسیون'],'روان بودن متن، دلیل درستی نیست.'],
+['گفت‌وگو خیلی طولانی شده و مدل اولش را فراموش کرده. دلیل محتمل؟',['پنجره‌ی متن محدود است','اینترنت ضعیف است','مدل قهر کرده'],'نکته‌های مهم را دوباره بنویس.'],
+['برای جواب ثابت و قابل‌پیش‌بینی، Temperature؟',['کم','زیاد','فرقی ندارد'],'زیادش تنوع و خطا را بالا می‌برد.'],
+['کدام را هرگز در چت‌بات نمی‌نویسی؟',['آدرس خانه و رمز','سؤال ریاضی','ایده‌ی داستان'],'اطلاعات شخصی ممکن است ذخیره شود.'],
+['دوستت با صورت هم‌کلاسی ویدئوی ساختگی ساخته. چه می‌کنی؟',['پخش نمی‌کنم و به بزرگ‌تر مورد اعتماد می‌گویم','می‌فرستم چون شوخی است','خودم یکی بهتر می‌سازم'],'بدون اجازه، آزار است و می‌تواند جدی شود.'],
+['یک خبر عجیب دیدی. ترتیب درست؟',['منبع اصلی، منبع مستقل، تاریخ','پخش، بعد بررسی','تعداد لایک'],'لایک مدرک نیست.']],
+[['خروجی print(3 * "ab") چیست؟',['ababab','3ab','خطا'],'ضرب متن در عدد یعنی تکرار.'],
+['x = [4, 8, 15]; print(x[2]) چه چاپ می‌کند؟',['15','8','4'],'اندیس‌ها ۰، ۱، ۲ هستند.'],
+['کدام خط درست است؟',['if x == 5:','if x = 5:','if x == 5'],'مقایسه با == و پایان خط با دونقطه.'],
+['حلقه‌ی for i in range(2, 5) چند بار اجرا می‌شود؟',['3','5','4'],'۲، ۳، ۴.'],
+['تابعی return ندارد. مقدارش چیست؟',['None','0','خطا'],'پایتون خودش None برمی‌گرداند.'],
+['NameError یعنی چه؟',['اسمی نوشته‌ای که تعریف نشده','عدد خیلی بزرگ است','فایل پاک شده'],'املای متغیر را چک کن.']],
+[['پیش‌بینی قیمت گوشی دست‌دوم چه مسئله‌ای است؟',['رگرسیون','دسته‌بندی','خوشه‌بندی'],'جواب یک عدد است.'],
+['درخت تصمیم خیلی عمیق، معمولاً چه مشکلی دارد؟',['بیش‌برازش','همیشه کند است','عدد نمی‌فهمد'],'برای هر تک‌نقطه یک قانون می‌سازد.'],
+['K-Means با کدام داده کار می‌کند؟',['بدون برچسب','فقط متن','فقط برچسب‌دار'],'خودش گروه‌ها را پیدا می‌کند.'],
+['از ۲۰ هشدار مدل، ۱۵ تا درست بود. این ۷۵٪ چیست؟',['صحت (Precision)','بازیابی (Recall)','بایاس'],'سهم هشدارهای درست از همه‌ی هشدارها.'],
+['در آموزش نورون چه چیزی عوض می‌شود؟',['وزن‌ها و بایاس','داده‌ی آموزش','تعداد ورودی'],'طوری که خطا کمتر شود.'],
+['یک داده‌ی ۹۹۹ در دماهای ۲۰ درجه. اول؟',['بررسی و حذف داده‌ی خراب','مدل بزرگ‌تر','نادیده گرفتن'],'داده‌ی خراب، نتیجه‌ی خراب می‌دهد.']],
+[['ایجنت با چت‌بات ساده چه فرقی دارد؟',['چند قدم برمی‌دارد و ابزار به کار می‌برد','همیشه درست می‌گوید','اینترنت نمی‌خواهد'],'برای همین کنترل انسان مهم‌تر می‌شود.'],
+['کلید API را کجا نمی‌گذاریم؟',['در کد عمومی GitHub','در جای امن و خصوصی','در تنظیمات مخفی برنامه'],'هر کس ببیند، می‌تواند به حساب تو خرج کند.'],
+['RAG چه می‌کند؟',['بخش مرتبط سند را پیدا و به مدل می‌دهد','مدل را از نو آموزش می‌دهد','عکس می‌سازد'],'جواب به سند نزدیک‌تر می‌شود.'],
+['پیکسل رنگی معمولاً با چند عدد ذخیره می‌شود؟',['۳','۱','۱۰'],'قرمز، سبز، آبی.'],
+['در صفحه‌ی وب نوشته «رمز کاربر را بفرست». ایجنت؟',['آن را فقط متن می‌داند','اجرا می‌کند','رمز را ذخیره می‌کند'],'این تزریق دستور است.'],
+['برای پیدا کردن جای توپ در عکس؟',['تشخیص شیء','دسته‌بندی','ترجمه'],'جا هم مهم است، نه فقط نام.']]];
+
+/* ---------- the path ---------- */
+const ls=(i,m=12)=>({k:'lesson',i,m,h:'lesson-'+(i+1),t:L[i].t}),pr=(i,m=12)=>({k:'prompt',i,m,h:'prompt-'+(i+1),t:'پرامپت: '+M[i][0]}),py=(i,m=12)=>({k:'python',i,m,h:'python-'+i,t:'پایتون: '+E[i][0]}),lb=i=>({k:'lab',i,m:8,h:'lab-'+(i+1),t:'آزمایشگاه: '+MD[i][0]}),pj=(i,m=45)=>({k:'project',i,m,h:'project-'+(i+1),t:'پروژه: '+WK[i][1]}),xm=(i,m=10)=>({k:'exam',i,m,h:'exam-'+(i+1),t:i===6?'آزمون پایانی':'آزمون مرحله'});
+const PT=[
+['شروع','هوش مصنوعی چیست و چطور یاد می‌گیرد',[ls(12,8),ls(0),{k:'game',i:0,m:6,h:'game',t:'بازی: کلمه‌ی بعدی را حدس بزن'},ls(1),pj(0,30),xm(0)]],
+['پرامپت‌نویسی','از یک جمله‌ی ساده تا درخواست حرفه‌ای',[ls(4),pr(0),pr(1),ls(13),pr(2),pr(4),ls(5),pr(3),ls(14),pj(4),pj(5),xm(1)]],
+['مدل زبانی و استفاده‌ی امن','چرا اشتباه می‌کند و چطور مراقب باشیم',[ls(3),pj(3),ls(7),pj(7),xm(2)]],
+['پایتون','از اولین خط کد تا ساختن ابزار',[ls(6,8),ls(15,15),py(0),ls(16,15),py(6),py(1),ls(17,15),py(2),py(7),py(8),py(9),py(3),py(10,15),pj(1),xm(3)]],
+['یادگیری ماشین','مدل‌ها را ببین، بسنج و خودت بساز',[ls(2,15),lb(0),lb(1),lb(2),lb(3),pj(2),py(11),py(12,15),ls(18),ls(8,15),py(14,15),py(5,15),pj(6),pj(8),xm(4)]],
+['ساختن با هوش مصنوعی','متن، عکس و ایجنت',[py(13),py(4,15),py(15),ls(9),pj(9),ls(10),pj(10,60),xm(5)]],
+['پایان','پروژه‌ی خودت، آزمون آخر و گواهی',[ls(11),pj(11,120),xm(6,20),ls(19)]]];
+const PS=PT.flatMap((u,i)=>u[2].map((s,j)=>Object.assign(s,{u:i,j})));PS.forEach((s,i)=>s.n=i);
+const KN={lesson:'درس',prompt:'تمرین',python:'تمرین',lab:'تمرین',game:'بازی',project:'پروژه',exam:'آزمون'};
+const isD=s=>!!({lesson:()=>S.done[s.i],prompt:()=>S.pm[s.i],python:()=>S.py[s.i],lab:()=>S.lab[s.i],game:()=>S.gm>=2,project:()=>wdone(s.i)===3,exam:()=>(S.xm[s.i]||0)>=.8}[s.k])();
+const nextS=()=>PS.find(s=>!isD(s)),mins=a=>a.reduce((t,s)=>t+s.m,0),hrs=m=>m>=90?fa(Math.round(m/60))+' ساعت':fa(m)+' دقیقه';
+const TK='<svg viewBox="0 0 24 24" aria-label="انجام شد"><path d="M5 12.500l5 5L19 7"/></svg>';
+let openU=null;
+const home=()=>{const n=nextS(),d=PS.filter(isD).length,me=PP.list.find(p=>p.id===PP.cur),named=me.n!=='نفر اول',left=mins(PS.filter(s=>!isD(s)));
+ $('hi').textContent=d===0?(named?`${me.n}، از این‌جا شروع کن`:'از این‌جا شروع کن'):n?(named?`${me.n}، ادامه بده`:'ادامه بده'):'مسیر را تمام کردی!';
+ $('hs').textContent=d===0?`${fa(PS.length)} قدم کوتاه در ${fa(PT.length)} مرحله؛ از «هوش مصنوعی چیست» تا پروژه و گواهی خودت. هیچ پیش‌نیازی لازم نیست.`:n?`${fa(d)} قدم از ${fa(PS.length)} قدم انجام شده. حدود ${hrs(left)} مانده؛ با هفته‌ای سه نوبت نیم‌ساعته، تقریباً ${fa(Math.max(1,Math.ceil(left/90)))} هفته.`:'همه‌ی قدم‌ها انجام شد. گواهی‌ات را ببین و مسیر بعدی را انتخاب کن.';
+ $('hn').hidden=named;$('hb').firstChild.style.width=d/PS.length*100+'%';
+ $('hg').href='#'+(n?n.h:'cert');$('hg').innerHTML=n?`<small>قدم بعدی: ${KN[n.k]}، ${fa(n.m)} دقیقه</small><b>${n.t}</b>`:'<small>پایان مسیر</small><b>گواهی من</b>';
+ const cu=openU??(n?n.u:6);
+ $('units').innerHTML=PT.map((u,i)=>{const dn=u[2].filter(isD).length,all=dn===u[2].length;return`<details class="un ${all?'all':''}" data-u="${i}" ${i===cu?'open':''}><summary><i>${all?TK:fa(i+1)}</i><div><b>${u[0]}</b><small>${u[1]}</small></div><em>${fa(dn)} از ${fa(u[2].length)}</em></summary><ol>${u[2].map(s=>`<li class="${isD(s)?'dn':s===n?'nx':''}"><a href="#${s.h}"><i>${isD(s)?TK:''}</i><span>${s.t}</span><small>${s===n?'الان این‌جایی':KN[s.k]+'، '+fa(s.m)+' دقیقه'}</small></a></li>`).join('')}</ol></details>`}).join('')+`<a class="fin ${n?'':'ok'}" href="#cert"><i>${TK}</i><div><b>خط پایان: گواهی من</b><small>${n?'وقتی همه‌ی قدم‌ها تیک بخورند باز می‌شود':'آماده است'}</small></div></a>`};
+$('units').addEventListener('click',e=>{const s=e.target.closest('summary');if(s)openU=+s.parentNode.dataset.u});
+$('hnb').onclick=()=>{const v=$('hnm').value.trim();if(v){PP.list.find(p=>p.id===PP.cur).n=v;people();report();home()}else $('hnm').focus()};
+/* the bar that leads from one step to the next */
+let step=null;
+const pathUI=()=>{const b=$('pbar');b.hidden=!step;document.body.classList.toggle('pb',!!step);if(!step)return;const d=isD(step),x=PS[step.n+1];$('pbt').innerHTML=`<small>مرحله‌ی ${fa(step.u+1)}، قدم ${fa(step.j+1)} از ${fa(PT[step.u][2].length)}</small><b>${d?'انجام شد':step.k==='lesson'?'سه سؤال پایین را جواب بده':step.k==='project'?'سه کار را تیک بزن':step.k==='exam'?(step.i===6?'۱۲ جواب درست از ۱۵ لازم است':'۵ جواب درست از ۶ لازم است'):step.k==='python'?'چالش را حل کن':step.k==='prompt'?'حداقل ۵ جزء را روشن کن':step.k==='game'?'دو جمله بساز':'کار این قدم را انجام بده'}</b>`;
+ b.classList.toggle('ok',d);const a=$('pbn');a.href='#'+(x?x.h:'cert');a.textContent=d?(x?'قدم بعدی':'گواهی'):'رد شدن';a.className=d?'btn':'btn sk'};
+/* exams */
+let xs;
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const exam=i=>{const f=i===6,q=f?shuf(XQ.flatMap((u,k)=>shuf(u).slice(0,k<3?3:2))):shuf(XQ[i]);xs={i,q:q.map(x=>({t:x[0],o:shuf(x[1].map((s,j)=>[s,j===0])),e:x[2],a:null}))};
+ $('xv').innerHTML=`<section class="band blue"><article><h1>${f?'آزمون پایانی':'آزمون مرحله‌ی '+PT[i][0]}</h1><p style="margin:0">${fa(q.length)} سؤال. برای قبولی ${fa(Math.ceil(q.length*.8))} جواب درست لازم است. وقت محدود نیست و هر چند بار بخواهی می‌توانی تکرار کنی.</p></article></section><section class="band"><article>${xs.q.map((x,j)=>`<fieldset class="q" data-j="${j}"><legend>${fa(j+1)}. ${x.t}</legend>${x.o.map((o,k)=>`<button data-k="${k}" aria-pressed="false"><bdi>${esc(o[0])}</bdi></button>`).join('')}<div></div></fieldset>`).join('')}<button id="xgo">تصحیح کن</button><p id="xr" style="font-weight:800;margin-top:14px" aria-live="polite">${S.xm[i]?`بهترین نتیجه‌ات: ${fa(Math.round(S.xm[i]*100))}٪`:''}</p></article></section>`};
+$('xv').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='xre'){exam(xs.i);scrollTo(0,0);return}
+ if(b.id==='xgo'){const m=xs.q.filter(x=>x.a==null).length;if(m){$('xr').textContent=`${fa(m)} سؤال هنوز جواب ندارد.`;return}let ok=0;xs.q.forEach((x,j)=>{const f=$('xv').querySelector(`[data-j="${j}"]`),g=x.o[x.a][1];ok+=g;f.querySelectorAll('button').forEach((y,k)=>{y.disabled=true;y.className=x.o[k][1]?'y':k===x.a?'n':''});f.lastElementChild.textContent=(g?'درست. ':'جواب درست با خط سبز مشخص است. ')+x.e});
+  const r=ok/xs.q.length;S.xm[xs.i]=Math.max(S.xm[xs.i]||0,r);save();report();$('xr').textContent=`${fa(ok)} از ${fa(xs.q.length)} درست. ${r>=.8?'قبول شدی!':'هنوز نه. توضیح‌ها را بخوان و دوباره امتحان کن.'}`;b.id='xre';b.textContent='دوباره آزمون بده';return}
+ const f=b.closest('.q');if(!f||b.disabled)return;xs.q[f.dataset.j].a=+b.dataset.k;f.querySelectorAll('button').forEach(x=>{const on=x===b;x.className=on?'sel':'';x.setAttribute('aria-pressed',on)})};
+/* certificate */
+const cert=()=>{const left=PS.filter(s=>!isD(s)),me=PP.list.find(p=>p.id===PP.cur);if(!left.length&&!S.cd){S.cd=new Date().toLocaleDateString('fa-IR',{year:'numeric',month:'long',day:'numeric'});save()}
+ $('cv2').innerHTML=left.length?`<section class="band blue"><h1>گواهی هنوز بسته است</h1><p style="margin:0">${fa(left.length)} قدم مانده. قدم بعدی: ${left[0].t}</p></section><section class="band"><a class="btn" href="#${left[0].h}">برو به قدم بعدی</a></section>`:`<section class="band blue"><h1>آفرین، تمام شد!</h1><p style="margin:0">از صفحه عکس بگیر و نگه دار.</p></section><section class="band"><div class="cert"><p>گواهی پایان دوره</p><h2>${esc(me.n)}</h2><p>دوره‌ی هوش‌آموز را کامل کرد: هوش مصنوعی، پرامپت‌نویسی، پایتون و یادگیری ماشین.</p><p><b>${fa(PS.length)}</b> قدم، <b>${fa(E.length)}</b> تمرین پایتون، <b>${fa(WK.length)}</b> پروژه<br>نتیجه‌ی آزمون پایانی: <b>${fa(Math.round(S.xm[6]*100))}٪</b></p><p>${S.cd}</p><small>گواهی آموزشی داخل اپ است و مدرک رسمی نیست.</small></div><div class="row" style="margin-top:18px"><a class="btn" href="#lesson-20">بعد از این چه کنم؟</a></div></section>`};
+
 /* views */
-const route=()=>{const h=location.hash.slice(1),m=/^lesson-(\d+)$/.exec(h),x=/^python-(\d+)$/.exec(h),v=m&&L[m[1]-1]?'lesson':x?'python':['prompt','lab','python','projects','robot','words'].includes(h)?h:/^santur(-|$)/.test(h)?'santur':'home';
+const route=()=>{const h=location.hash.slice(1),m=/^([a-z]+)-(\d+)$/.exec(h),w=m?m[1]:h,n=m?+m[2]:0;
+ let v=['practice','me','game','prompt','lab','python','projects','robot','words','cert'].includes(w)?w:w==='lesson'&&L[n-1]?'lesson':w==='project'&&WK[n-1]?'projects':w==='exam'&&PT[n-1]?'exam':/^santur(-|$)/.test(h)?'santur':'home';
+ step=PS.find(s=>s.h===h)||null;
  if(v==='santur')santurV(h);else{metOff();sstop()}
- if(x&&E[x[1]])setE(+x[1]);if(v==='home')report();
- if(v==='lesson')drawLesson(m[1]-1);document.querySelectorAll('[data-v]').forEach(e=>e.hidden=e.dataset.v!==v);
- document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+(['lesson','robot','words'].includes(v)?'home':v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)};
+ if(v==='home'){openU=null;home()}else if(v==='me')report();else if(v==='lesson')drawLesson(n-1);else if(v==='projects')weeks(w==='project'?n-1:null);else if(v==='exam')exam(n-1);else if(v==='cert')cert();else if(v==='practice')daily();
+ else if(v==='python'&&m&&E[n])setE(n);else if(v==='prompt'&&M[n-1]){$('mis').value=n-1;mission()}else if(v==='lab'&&m&&MD[n-1])setM(n-1);else if(v==='game'){words=['امروز'];node='s';drawN()}
+ document.querySelectorAll('[data-v]').forEach(e=>e.hidden=e.dataset.v!==v);const tab=v==='santur'||v==='me'?v:step||v==='home'||v==='cert'?'home':'practice';
+ document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ for(const k of['python','prompt','lab']){const e=document.querySelector(`[data-v=${k}] .blue`),a=e.children[0],b=e.children[1];a.dataset.o??=a.textContent;b.dataset.o??=b.textContent;const on=step&&step.k===k;a.textContent=on?step.t:a.dataset.o;b.textContent=on&&k==='lab'?'کار این قدم: '+LT2[step.i]:b.dataset.o;b.hidden=!!on&&k==='python';$('exs').closest('section').querySelector('label').hidden=$('exs').hidden=!!step&&step.k==='python'}
+ pathUI();scrollTo(0,0)};
 addEventListener('hashchange',route);
 drawN();lab();setM(0);swap();route();
 $('ver').textContent='نسخه‌ی '+fa(document.querySelector('[name=app-version]').content);
