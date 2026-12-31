@@ -1,0 +1,63 @@
+sdk 13 webview Current WebView Update Service state
+  Current WebView package (name, version): (com.google.android.webview, 109.0.5414.123)
+old 1.5: Performing Streamed Install
+Success
+upgrade 1.6: Performing Streamed Install
+Success
+remove: Success
+fresh 1.6: Performing Streamed Install
+Success
+pm install: Success
+test/Hooshamooz.apk: 1 file pushed, 0 skipped. 111.9 MB/s (6227695 bytes in 0.053s)
+start: Starting: Intent { cmp=ir.saeid.hooshamooz/com.javid.hooshamooz.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: ir.saeid.hooshamooz/com.javid.hooshamooz.MainActivity
+TotalTime: 2827
+WaitTime: 2836
+Complete
+tapped تمرین آزاد
+tapped پایتون
+tapped اجرا
+texts: ['هوش\u200cآموز', 'بخش\u200cهای اپ', 'مسیر من', 'مسیر من', 'تمرین آزاد', 'تمرین آزاد', 'سنتور', 'سنتور', 'من', 'من', 'پایتون برای هوش مصنوعی', 'برای نوشتن پرامپت لازم نیست، ولی برای ساختن مدل و ابزار، زبان اصلی این حوزه است. پنجاه تمرین، از «سلام» تا ساختن مدل؛ مسیر اصلی، آسان، متوسط و سخت.', '۰ از ۵۰ تمرین حل شده', 'تمرین', 'تمرین', 'کد', 'اجرا', 'اجرای آهسته', 'توقف', 'کد اولیه', 'سلام Sara\nسال بعد: 17\n', 'اجرا شد. حالا چالش را امتحان کن.', 'راهنمایی', 'سلام پایتون', 'print چیزی را نشان می\u200cدهد و متغیر مقداری را با یک اسم نگه می\u200cدارد. دستور print() هر چیزی را که داخلش بگذاری نشان می\u200cدهد. با ویرگول می\u200cتوانی چند چیز را کنار هم بگذاری.', 'چالش', 'یک خط اضافه کن که ۲ به توان ۱۰ را چاپ کند. توان با ** نوشته می\u200cشود.']
+running: 5013
+log: 12-31 11:16:02.090  6028  6028 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 11:16:02.159  6045  6045 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 11:16:02.240  6062  6062 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 11:16:02.307  6079  6079 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 11:16:02.384  6096  6096 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 11:16:02.455  6113  6113 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 11:16:02.526  6131  6131 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 11:16:02.599  6149  6149 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 11:16:02.669  6167  6167 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 11:16:02.725  6184  6184 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 11:16:08.296  6389  6389 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 11:16:08.366  6406  6406 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 11:16:08.424  6423  6423 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 11:16:08.488  6440  6440 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 11:16:09.723  6464  6464 I AndroidRuntime: Using default boot image
+12-31 11:16:09.723  6464  6464 I AndroidRuntime: Leaving lock profiling enabled
+12-31 11:16:11.454  6492  6492 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 11:16:11.513  6509  6509 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 11:16:11.588  6526  6526 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 11:16:11.672  6544  6544 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 11:16:13.836  6570  6570 I AndroidRuntime: Using default boot image
+12-31 11:16:13.836  6570  6570 I AndroidRuntime: Leaving lock profiling enabled
+12-31 11:16:17.672  6646  6646 I AndroidRuntime: Using default boot image
+12-31 11:16:17.672  6646  6646 I AndroidRuntime: Leaving lock profiling enabled
+12-31 11:16:21.441  6964  6964 I AndroidRuntime: Using default boot image
+12-31 11:16:21.441  6964  6964 I AndroidRuntime: Leaving lock profiling enabled
+12-31 11:16:25.077  7033  7033 I AndroidRuntime: Using default boot image
+12-31 11:16:25.077  7033  7033 I AndroidRuntime: Leaving lock profiling enabled
+12-31 11:16:39.136  7230  7230 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 11:16:39.284  7258  7258 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 11:16:39.442  7276  7276 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 11:16:39.516  7293  7293 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 11:16:45.822  7424  7424 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 11:16:45.931  7445  7445 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 11:16:46.014  7462  7462 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 11:16:56.565  7500  7500 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 11:16:56.630  7517  7517 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 11:16:56.692  7534  7534 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 11:17:01.291  7613  7613 I AndroidRuntime: Using default boot image
+12-31 11:17:01.291  7613  7613 I AndroidRuntime: Leaving lock profiling enabled
