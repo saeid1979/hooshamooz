@@ -1,0 +1,8 @@
+// keeps the app working offline; the page itself is always refreshed when there is a connection
+const C='hooshamooz-1',CORE=["./", "manifest.webmanifest", "icon-192.png", "f/lalezar-arabic-400-normal.woff2", "f/lalezar-latin-400-normal.woff2", "f/vazirmatn-arabic-400-normal.woff2", "f/vazirmatn-arabic-600-normal.woff2", "f/vazirmatn-arabic-800-normal.woff2", "f/vazirmatn-latin-400-normal.woff2", "f/vazirmatn-latin-600-normal.woff2", "f/vazirmatn-latin-800-normal.woff2"],PY=["pyodide/pyodide-lock.json", "pyodide/pyodide.asm.js", "pyodide/pyodide.asm.wasm", "pyodide/pyodide.js", "pyodide/python_stdlib.zip"];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('hooshamooz-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()));caches.open(C).then(async c=>{for(const p of PY)if(!await c.match(p))await c.add(p).catch(()=>{})})});
+const save=(q,r)=>{if(r.ok){const k=r.clone();caches.open(C).then(c=>c.put(q,k))}return r};
+self.addEventListener('fetch',e=>{const q=e.request;if(q.method!=='GET'||new URL(q.url).origin!==location.origin)return;
+ if(q.mode==='navigate'){e.respondWith(new Promise(ok=>{let d=0;const old=()=>caches.match('./').then(r=>{if(r&&!d){d=1;ok(r)}return r});const t=setTimeout(old,6000);fetch(q,{cache:'no-cache'}).then(r=>{clearTimeout(t);save('./',r);if(!d){d=1;ok(r)}}).catch(()=>{clearTimeout(t);old().then(r=>{if(!r&&!d)ok(Response.error())})})}));return}
+ e.respondWith(caches.match(q).then(r=>r||fetch(q).then(x=>save(q,x))))});

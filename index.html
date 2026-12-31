@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>هوش‌آموز</title>
-<meta name="app-version" content="8">
+<meta name="app-version" content="9">
 <meta name="claude:search" content="A Persian (Farsi) self-study course app on artificial intelligence for ages 15 and up. One ordered path of seven stages leads from the first lesson to a certificate, through lessons, prompt writing tasks, machine learning labs, Python exercises with hints, projects and exams, with fifty Python exercises, spaced review of missed questions, and points and levels that unlock clothes for the robot. It also has a robot puzzle for younger children and a santur (Persian dulcimer) course. Every lesson has an animated 3D scene with a friendly robot guide, and the course map is a 3D chain of islands. Cobalt blue, white and orange, right-to-left.">
 <style>@font-face {
   font-family: Vazirmatn;
@@ -260,6 +260,8 @@ input[type=range] {
   }
 }
 </style>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#1240e0">
+<script>if(!window.Phone&&/(\.github\.io|^127\.0\.0\.1)$/.test(location.hostname)){window.PYBASE=new URL('pyodide/',location.href).href;if('serviceWorker'in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 </head>
 <body>
 <div id="old" style="display:none;background:#ffc53d;color:#2b1900;padding:16px;line-height:1.9;font-weight:600">موتور وب این گوشی قدیمی است و اپ کامل کار نمی‌کند. در Play Store برنامه‌ی «Android System WebView» و «Google Chrome» را به‌روز کن و اپ را دوباره باز کن.</div>
@@ -2664,7 +2666,7 @@ print("تعداد کلمه:", len(result))
     idle();
     $("out").textContent = "پایتون در این مرورگر بارگذاری نشد. اینترنت را بررسی کن و دوباره بزن. اگر نشد، همین کد را در Google Colab (رایگان) اجرا کن: colab.research.google.com";
   };
-  const VU = "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/";
+  const VU = window.PYBASE || "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/";
   let LF;
   const local = () => LF || (LF = Promise.all(["pyodide.js", "pyodide.asm.js", "pyodide.asm.wasm", "python_stdlib.zip", "pyodide-lock.json"].map(async (f) => {
     const q = await fetch("pyodide/" + f);
