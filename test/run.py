@@ -9,8 +9,10 @@ def shot(n):os.system(f'adb exec-out screencap -p > {out}/{n}.png')
 say('sdk',sh('adb shell getprop ro.build.version.release'),'webview',sh("adb shell dumpsys webviewupdate | grep -i 'current webview'"))
 say('old 1.5:',sh('adb install test/old.apk',300));say('upgrade 1.6:',sh('adb install -r test/Hooshamooz.apk',300));say('remove:',sh('adb uninstall com.javid.hooshamooz'));say('fresh 1.6:',sh('adb install test/Hooshamooz.apk',300))
 say('pm install:',sh('adb push test/Hooshamooz.apk /data/local/tmp/h.apk && adb shell pm install -r /data/local/tmp/h.apk',300))
-sh('adb logcat -c');say('start:',sh('adb shell am start -W -n com.javid.hooshamooz/.MainActivity'))
-time.sleep(25);shot('1-home')
+sh('adb shell settings put global hide_error_dialogs 1');time.sleep(20);sh('adb logcat -c');say('start:',sh('adb shell am start -W -n com.javid.hooshamooz/.MainActivity'))
+time.sleep(25)
+if not sh('adb shell pidof com.javid.hooshamooz'):say('restart',sh('adb shell am start -W -n com.javid.hooshamooz/.MainActivity'));time.sleep(20)
+shot('1-home')
 def nodes():
     sh('adb shell uiautomator dump /sdcard/u.xml',60);x=sh('adb shell cat /sdcard/u.xml')
     r=[]
