@@ -1,0 +1,63 @@
+sdk 14 webview Current WebView Update Service state
+  Current WebView package (name, version): (com.google.android.webview, 113.0.5672.136)
+old 1.5: Performing Streamed Install
+Success
+upgrade 1.6: Performing Streamed Install
+Success
+remove: Success
+fresh 1.6: Performing Streamed Install
+Success
+pm install: Success
+test/Hooshamooz.apk: 1 file pushed, 0 skipped. 71.7 MB/s (6227695 bytes in 0.083s)
+start: Starting: Intent { cmp=ir.saeid.hooshamooz/com.javid.hooshamooz.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: ir.saeid.hooshamooz/com.javid.hooshamooz.MainActivity
+TotalTime: 1968
+WaitTime: 1988
+Complete
+tapped تمرین آزاد
+tapped پایتون
+tapped اجرا
+texts: ['هوش\u200cآموز', 'بخش\u200cهای اپ', 'مسیر من', 'مسیر من', 'تمرین آزاد', 'تمرین آزاد', 'سنتور', 'سنتور', 'من', 'من', 'پایتون برای هوش مصنوعی', 'برای نوشتن پرامپت لازم نیست، ولی برای ساختن مدل و ابزار، زبان اصلی این حوزه است. پنجاه تمرین، از «سلام» تا ساختن مدل؛ مسیر اصلی، آسان، متوسط و سخت.', '۰ از ۵۰ تمرین حل شده', 'تمرین', 'تمرین', 'کد', 'اجرا', 'اجرای آهسته', 'توقف', 'کد اولیه', 'سلام Sara\nسال بعد: 17\n', 'اجرا شد. حالا چالش را امتحان کن.', 'راهنمایی', 'سلام پایتون', 'print چیزی را نشان می\u200cدهد و متغیر مقداری را با یک اسم نگه می\u200cدارد. دستور print() هر چیزی را که داخلش بگذاری نشان می\u200cدهد. با ویرگول می\u200cتوانی چند چیز را کنار هم بگذاری.', 'چالش', 'یک خط اضافه کن که ۲ به توان ۱۰ را چاپ کند. توان با ** نوشته می\u200cشود.']
+running: 4597
+log: 12-31 11:14:08.926  4597  4608 I aeid.hooshamooz: Background concurrent copying GC freed 45308(2375KB) AllocSpace objects, 30(12MB) LOS objects, 49% free, 3851KB/7702KB, paused 40us,11us total 345.744ms
+12-31 11:14:14.508  1617  2492 D MediaProvider: Deleted 0 Android/media items belonging to ir.saeid.hooshamooz on /data/user/0/com.google.android.providers.media.module/databases/external.db
+12-31 11:14:14.509  1617  2492 D MediaGrants: Removed 0 media_grants for 0 user for ir.saeid.hooshamooz. Reason: Package orphaned
+12-31 11:14:23.773  5011  5011 I AndroidRuntime: Using default boot image
+12-31 11:14:23.773  5011  5011 I AndroidRuntime: Leaving lock profiling enabled
+12-31 11:14:24.351  5011  5011 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libme
+12-31 11:14:28.910  1442  3432 I BlockstoreStorage: Clearing Blockstore Data for package ir.saeid.hooshamooz [CONTEXT service_id=258 ]
+12-31 11:14:29.103  1442  3424 W SQLiteLog: (28) double-quoted string literal: "ir.saeid.hooshamooz"
+12-31 11:14:29.170  5075  5075 I AndroidRuntime: Using default boot image
+12-31 11:14:29.170  5075  5075 I AndroidRuntime: Leaving lock profiling enabled
+12-31 11:14:29.642  5075  5075 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libme
+12-31 11:14:30.858  1442  5035 I BlockstoreStorage: Clearing Blockstore Data for package ir.saeid.hooshamooz [CONTEXT service_id=258 ]
+12-31 11:14:34.791  1538  1538 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 
+12-31 11:14:39.087  5214  5214 I AndroidRuntime: Using default boot image
+12-31 11:14:39.088  5214  5214 I AndroidRuntime: Leaving lock profiling enabled
+12-31 11:14:39.252  5214  5214 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libme
+12-31 11:14:43.150  5312  5312 I AndroidRuntime: Using default boot image
+12-31 11:14:43.151  5312  5312 I AndroidRuntime: Leaving lock profiling enabled
+12-31 11:14:43.257  5312  5312 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libme
+12-31 11:14:47.098  5379  5379 I AndroidRuntime: Using default boot image
+12-31 11:14:47.098  5379  5379 I AndroidRuntime: Leaving lock profiling enabled
+12-31 11:14:47.171  5379  5379 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libme
+12-31 11:14:55.083  5806  5806 I AndroidRuntime: Using default boot image
+12-31 11:14:55.083  5806  5806 I AndroidRuntime: Leaving lock profiling enabled
+12-31 11:14:55.312  5806  5806 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libme
+12-31 11:14:59.497  5923  5923 I AndroidRuntime: Using default boot image
+12-31 11:14:59.497  5923  5923 I AndroidRuntime: Leaving lock profiling enabled
+12-31 11:14:59.712  5923  5923 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libme
+12-31 11:15:03.691  5970  5970 I AndroidRuntime: Using default boot image
+12-31 11:15:03.691  5970  5970 I AndroidRuntime: Leaving lock profiling enabled
+12-31 11:15:03.871  5970  5970 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libme
+12-31 11:15:07.546  6069  6069 I AndroidRuntime: Using default boot image
+12-31 11:15:07.547  6069  6069 I AndroidRuntime: Leaving lock profiling enabled
+12-31 11:15:07.679  6069  6069 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libme
+12-31 11:15:11.328  6136  6136 I AndroidRuntime: Using default boot image
+12-31 11:15:11.329  6136  6136 I AndroidRuntime: Leaving lock profiling enabled
+12-31 11:15:11.393  6136  6136 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libme
+12-31 11:15:47.379  6299  6299 I AndroidRuntime: Using default boot image
+12-31 11:15:47.379  6299  6299 I AndroidRuntime: Leaving lock profiling enabled
+12-31 11:15:47.478  6299  6299 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libme
