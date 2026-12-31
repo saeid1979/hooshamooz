@@ -1,0 +1,61 @@
+sdk 12 webview Current WebView Update Service state
+  Current WebView package (name, version): (com.google.android.webview, 91.0.4472.114)
+old 1.5: Performing Streamed Install
+Success
+upgrade 1.6: Performing Streamed Install
+Success
+remove: Success
+fresh 1.6: Performing Streamed Install
+Success
+pm install: Success
+test/Hooshamooz.apk: 1 file pushed, 0 skipped. 287.3 MB/s (6227695 bytes in 0.021s)
+start: Starting: Intent { cmp=ir.saeid.hooshamooz/com.javid.hooshamooz.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: ir.saeid.hooshamooz/com.javid.hooshamooz.MainActivity
+TotalTime: 1279
+WaitTime: 1313
+Complete
+tapped تمرین آزاد
+tapped پایتون
+tapped اجرا
+texts: ['هوش\u200cآموز', 'بخش\u200cهای اپ', 'سنتور', 'سنتور', 'من', 'من', 'پایتون برای هوش مصنوعی', 'برای نوشتن پرامپت لازم نیست، ولی برای ساختن مدل و ابزار، زبان اصلی این حوزه است. پنجاه تمرین، از «سلام» تا ساختن مدل؛ مسیر اصلی، آسان، متوسط و سخت.', '۰ از ۵۰ تمرین حل شده', 'تمرین', '۱. سلام پایتون', 'کد', 'اجرای آهسته', 'توقف', 'کد اولیه', 'راهنمایی', 'سلام پایتون', 'print چیزی را نشان می\u200cدهد و متغیر مقداری را با یک اسم نگه می\u200cدارد. دستور print() هر چیزی را که داخلش بگذاری نشان می\u200cدهد. با ویرگول می\u200cتوانی چند چیز را کنار هم بگذاری.', 'چالش', 'یک خط اضافه کن که ۲ به توان ۱۰ را چاپ کند. توان با ** نوشته می\u200cشود.']
+running: 4513
+log: 12-31 11:14:05.326   519  2031 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=ir.saeid.hooshamooz/com.javid.hooshamooz.MainActivity} from uid 2000
+12-31 11:14:05.415   761   807 D StartingSurfaceDrawer: addSplashScreen ir.saeid.hooshamooz theme=7f050000 task=13 suggestType=3
+12-31 11:14:05.456   519   565 I ActivityManager: Start proc 4513:ir.saeid.hooshamooz/u0a147 for pre-top-activity {ir.saeid.hooshamooz/com.javid.hooshamooz.MainActivity}
+12-31 11:14:05.639  4513  4513 V GraphicsEnvironment: ANGLE Developer option for 'ir.saeid.hooshamooz' set to: 'default'
+12-31 11:14:05.926  4513  4537 I cr_VariationsUtils: Failed reading seed file "/data/user/0/ir.saeid.hooshamooz/app_webview/variations_seed_new"
+12-31 11:14:05.926  4513  4537 I cr_VariationsUtils: Failed reading seed file "/data/user/0/ir.saeid.hooshamooz/app_webview/variations_seed"
+12-31 11:14:05.939   519   565 I ActivityManager: Start proc 4540:com.google.android.webview:webview_service/u0a108 for service {com.google.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+12-31 11:14:05.996   519   565 I ActivityManager: Start proc 4561:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {ir.saeid.hooshamooz/org.chromium.content.app.SandboxedProcessService0:0}
+12-31 11:14:06.000  4513  4548 W chromium: [WARNING:dns_config_service_android.cc(153)] Failed to read DnsConfig.
+12-31 11:14:06.677   519   553 I ActivityTaskManager: Displayed ir.saeid.hooshamooz/com.javid.hooshamooz.MainActivity: +1s279ms
+12-31 11:14:06.696   519  2023 W InputManager-JNI: Input channel object 'c76edee Splash Screen ir.saeid.hooshamooz (client)' was disposed without first being removed with the input manager!
+12-31 11:14:16.209  5080  5102 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 11:14:24.112  5303  5319 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 11:14:33.787  5451  5451 I AndroidRuntime: Using default boot image
+12-31 11:14:33.787  5451  5451 I AndroidRuntime: Leaving lock profiling enabled
+12-31 11:14:38.571  5576  5576 I AndroidRuntime: Using default boot image
+12-31 11:14:38.571  5576  5576 I AndroidRuntime: Leaving lock profiling enabled
+12-31 11:14:45.332  6106  6106 I AndroidRuntime: Using default boot image
+12-31 11:14:45.332  6106  6106 I AndroidRuntime: Leaving lock profiling enabled
+12-31 11:14:48.925  6173  6173 I AndroidRuntime: Using default boot image
+12-31 11:14:48.925  6173  6173 I AndroidRuntime: Leaving lock profiling enabled
+12-31 11:14:52.531  6246  6246 I AndroidRuntime: Using default boot image
+12-31 11:14:52.531  6246  6246 I AndroidRuntime: Leaving lock profiling enabled
+12-31 11:14:56.155  6326  6326 I AndroidRuntime: Using default boot image
+12-31 11:14:56.155  6326  6326 I AndroidRuntime: Leaving lock profiling enabled
+12-31 11:15:03.461  6400  6400 I AndroidRuntime: Using default boot image
+12-31 11:15:03.461  6400  6400 I AndroidRuntime: Leaving lock profiling enabled
+12-31 11:15:06.986  6426  6426 I AndroidRuntime: Using default boot image
+12-31 11:15:06.986  6426  6426 I AndroidRuntime: Leaving lock profiling enabled
+12-31 11:15:10.528  6449  6449 I AndroidRuntime: Using default boot image
+12-31 11:15:10.528  6449  6449 I AndroidRuntime: Leaving lock profiling enabled
+12-31 11:15:14.058  6500  6500 I AndroidRuntime: Using default boot image
+12-31 11:15:14.058  6500  6500 I AndroidRuntime: Leaving lock profiling enabled
+12-31 11:15:16.287   519   565 I ActivityManager: Start proc 6550:com.google.android.webview:webview_service/u0a108 for service {com.google.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+12-31 11:15:17.684  6584  6584 I AndroidRuntime: Using default boot image
+12-31 11:15:17.684  6584  6584 I AndroidRuntime: Leaving lock profiling enabled
+12-31 11:15:53.195  6630  6630 I AndroidRuntime: Using default boot image
+12-31 11:15:53.195  6630  6630 I AndroidRuntime: Leaving lock profiling enabled
