@@ -1,0 +1,62 @@
+sdk 9 webview Current WebView Update Service state
+  Current WebView package (name, version): (com.android.chrome, 69.0.3497.100)
+old 1.5: Performing Streamed Install
+Success
+upgrade 1.6: Performing Streamed Install
+Success
+remove: Success
+fresh 1.6: Performing Streamed Install
+Success
+pm install: Success
+test/Hooshamooz.apk: 1 file pushed, 0 skipped. 315.8 MB/s (6227695 bytes in 0.019s)
+start: Starting: Intent { cmp=ir.saeid.hooshamooz/com.javid.hooshamooz.MainActivity }
+Status: ok
+Activity: ir.saeid.hooshamooz/com.javid.hooshamooz.MainActivity
+ThisTime: 705
+TotalTime: 705
+WaitTime: 749
+Complete
+tapped تمرین آزاد
+tapped پایتون
+NOT FOUND اجرا ['', '', '', '', 'هوش\u200cآموز', 'موتور وب این گوشی قدیمی است و اپ کامل کار نمی\u200cکند. در Play Store برنامه\u200cی «Android System WebView» و «Google Chrome» را به\u200cروز کن و اپ را دوباره باز کن.', 'بخش\u200cهای اپ', 'مسیر من', 'تمرین آزاد', 'سنتور', 'من', '', '', 'سنتور، از صفر تا حرفه\u200cای', '۲۸ درس در پنج مرحله؛ هر درس با ساز روی صفحه، نمونه\u200cی شنیدنی و نمره.', '', 'ادامه\u200cی آموزش', 'کوک و نواختن آزاد', 'پایه', '', '', 'آشنایی با سنتور سه ناحیه، نُه خرک و ۲۷ صدا شروع', '', 'نشستن و گرفتن مضراب بدن آزاد، مچ نرم شروع', '', 'راست و چپ یکی\u200cدرمیان و هم\u200cاندازه شروع', '', 'ریتم و مترونوم سیاه، سفید، چنگ و سکوت شروع', '', 'اولین آهنگ\u200cها جمله، نفس و ملودی کامل شروع', 'تسلط بر ساز', '', '', 'سیم\u200cهای زرد صدای بم و جابه\u200cجایی چشم شروع', '', 'اکتاو یک نت، دو ناحیه شروع', '', 'پشت خرک صدای زیر و سؤال و جواب شروع', '', 'پرش و دقت رسیدن سالم به خرک دور شروع']
+running: 5434
+log: 12-31 11:14:36.510  5434  5508 I chatty  : uid=10088(ir.saeid.hooshamooz) Chrome_InProcGp expire 502 lines
+12-31 11:14:36.693  5434  5511 I chatty  : uid=10088(ir.saeid.hooshamooz) RenderThread expire 8 lines
+12-31 11:14:36.778  5434  5508 I chatty  : uid=10088(ir.saeid.hooshamooz) Chrome_InProcGp expire 502 lines
+12-31 11:14:36.972  5434  5511 I chatty  : uid=10088(ir.saeid.hooshamooz) RenderThread expire 8 lines
+12-31 11:14:37.062  5434  5508 I chatty  : uid=10088(ir.saeid.hooshamooz) Chrome_InProcGp expire 502 lines
+12-31 11:14:37.219  5434  5511 I chatty  : uid=10088(ir.saeid.hooshamooz) RenderThread expire 10 lines
+12-31 11:14:37.301  5434  5508 I chatty  : uid=10088(ir.saeid.hooshamooz) Chrome_InProcGp expire 500 lines
+12-31 11:14:37.523  5434  5511 I chatty  : uid=10088(ir.saeid.hooshamooz) RenderThread expire 9 lines
+12-31 11:14:37.609  5434  5508 I chatty  : uid=10088(ir.saeid.hooshamooz) Chrome_InProcGp expire 500 lines
+12-31 11:14:37.823  5434  5511 I chatty  : uid=10088(ir.saeid.hooshamooz) RenderThread expire 8 lines
+12-31 11:14:38.011  5434  5508 I chatty  : uid=10088(ir.saeid.hooshamooz) Chrome_InProcGp expire 502 lines
+12-31 11:14:38.159  5434  5511 I chatty  : uid=10088(ir.saeid.hooshamooz) RenderThread expire 10 lines
+12-31 11:14:38.305  5434  5508 I chatty  : uid=10088(ir.saeid.hooshamooz) Chrome_InProcGp expire 502 lines
+12-31 11:14:38.483  5434  5511 I chatty  : uid=10088(ir.saeid.hooshamooz) RenderThread expire 9 lines
+12-31 11:14:38.556  5434  5508 I chatty  : uid=10088(ir.saeid.hooshamooz) Chrome_InProcGp expire 498 lines
+12-31 11:14:38.760  5434  5511 I chatty  : uid=10088(ir.saeid.hooshamooz) RenderThread expire 6 lines
+12-31 11:14:40.614  5846  5846 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-31 11:14:46.486  5874  5874 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-31 11:14:51.088  5935  5935 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-31 11:14:55.251  5961  5961 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-31 11:14:58.019  5987  5987 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-31 11:15:00.873  6012  6012 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-31 11:15:03.700  6038  6038 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-31 11:15:06.516  6063  6063 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-31 11:15:09.370  6089  6089 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-31 11:15:12.231  6114  6114 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-31 11:15:18.662  6187  6187 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-31 11:15:21.432  6212  6212 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-31 11:15:24.229  6237  6237 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-31 11:15:26.993  6263  6263 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-31 11:15:29.762  6291  6291 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-31 11:15:32.534  6316  6316 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-31 11:15:35.325  6342  6342 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-31 11:15:38.119  6367  6367 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-31 11:15:40.915  6391  6391 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-31 11:15:43.691  6416  6416 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-31 11:15:46.443  6440  6440 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-31 11:15:49.208  6466  6466 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-31 11:15:51.990  6491  6491 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-31 11:15:54.771  6516  6516 D AndroidRuntime: Calling main entry com.android.commands.input.Input
