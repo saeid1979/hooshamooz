@@ -7,11 +7,11 @@ def sh(c,t=120):
 def say(*a):print(*a,flush=True);print(*a,file=log,flush=True)
 def shot(n):os.system(f'adb exec-out screencap -p > {out}/{n}.png')
 say('sdk',sh('adb shell getprop ro.build.version.release'),'webview',sh("adb shell dumpsys webviewupdate | grep -i 'current webview'"))
-say('old 1.5:',sh('adb install test/old.apk',300));say('upgrade 1.6:',sh('adb install -r test/Hooshamooz.apk',300));say('remove:',sh('adb uninstall com.javid.hooshamooz'));say('fresh 1.6:',sh('adb install test/Hooshamooz.apk',300))
+say('old 1.5:',sh('adb install test/old.apk',300));say('upgrade 1.6:',sh('adb install -r test/Hooshamooz.apk',300));say('remove:',sh('adb uninstall ir.saeid.hooshamooz'));say('fresh 1.6:',sh('adb install test/Hooshamooz.apk',300))
 say('pm install:',sh('adb push test/Hooshamooz.apk /data/local/tmp/h.apk && adb shell pm install -r /data/local/tmp/h.apk',300))
-sh('adb shell settings put global hide_error_dialogs 1');time.sleep(20);sh('adb logcat -c');say('start:',sh('adb shell am start -W -n com.javid.hooshamooz/.MainActivity'))
+sh('adb shell settings put global hide_error_dialogs 1');time.sleep(20);sh('adb logcat -c');say('start:',sh('adb shell am start -W -n ir.saeid.hooshamooz/com.javid.hooshamooz.MainActivity'))
 time.sleep(25)
-if not sh('adb shell pidof com.javid.hooshamooz'):say('restart',sh('adb shell am start -W -n com.javid.hooshamooz/.MainActivity'));time.sleep(20)
+if not sh('adb shell pidof ir.saeid.hooshamooz'):say('restart',sh('adb shell am start -W -n ir.saeid.hooshamooz/com.javid.hooshamooz.MainActivity'));time.sleep(20)
 shot('1-home')
 def nodes():
     sh('adb shell uiautomator dump /sdcard/u.xml',60);x=sh('adb shell cat /sdcard/u.xml')
@@ -34,5 +34,5 @@ def tap(t,exact=True,lo=.03,hi=1):
 tap('تمرین آزاد');shot('2-practice');tap('پایتون',False,.1,.8);time.sleep(2);shot('3-python')
 if tap('اجرا',True,.15,.75):
     shot('4-run');time.sleep(30);shot('5-done');say('texts:',[n for n,_ in nodes() if n][:60])
-say('running:',sh('adb shell pidof com.javid.hooshamooz'))
+say('running:',sh('adb shell pidof ir.saeid.hooshamooz'))
 say('log:',sh("adb logcat -d | grep -iE 'hooshamooz|chromium|AndroidRuntime|FATAL' | grep -v -E 'AccessibilityNode|RuntimeInit|uiautomator|Shutting' | cut -c1-300 | tail -40"))
