@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>هوش‌آموز</title>
-<meta name="app-version" content="10">
+<meta name="app-version" content="11">
 <meta name="claude:search" content="A Persian (Farsi) self-study course app on artificial intelligence for ages 15 and up. One ordered path of seven stages leads from the first lesson to a certificate, through lessons, prompt writing tasks, machine learning labs, Python exercises with hints, projects and exams, with 62 Python exercises, spaced review of missed questions, and points and levels that unlock clothes for the robot. A professional section adds 18 lessons (files, classes, debugging, data analysis, vectors, matrices, probability, gradient descent, chatbots, RAG, agents, deepfakes, privacy, bias), a live 3D neural network, a walk through a language model, a model trained with the camera or drawings, five projects on real data with a portfolio, a weekly family challenge and a library of free resources. It also has a robot puzzle for younger children and a santur (Persian dulcimer) course. Every lesson has an animated 3D scene with a friendly robot guide, and the course map is a 3D chain of islands. Cobalt blue, white and orange, right-to-left.">
 <style>@font-face {
   font-family: Vazirmatn;
@@ -261,7 +261,7 @@ input[type=range] {
 }
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#1240e0">
-<script>if(!window.Phone&&/(\.github\.io|^127\.0\.0\.1)$/.test(location.hostname)){window.PYBASE=new URL('pyodide/',location.href).href;if('serviceWorker'in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
+<script>if(!window.Phone&&/(\.github\.io|^127\.0\.0\.1)$/.test(location.hostname)){window.PYBASE=new URL('pyodide/',location.href).href;if('serviceWorker'in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});(function(){var l=0,c=function(){if(document.hidden||Date.now()-l<60000)return;l=Date.now();fetch('version.txt?'+l,{cache:'no-store'}).then(function(r){return r.ok?r.text():'0'}).then(function(t){if(+t>+document.querySelector('[name=app-version]').content&&window.newVersion)newVersion()}).catch(function(){})};addEventListener('load',function(){setTimeout(c,4000)});document.addEventListener('visibilitychange',c);setInterval(c,1800000)})()}</script>
 </head>
 <body>
 <div id="old" style="display:none;background:#ffc53d;color:#2b1900;padding:16px;line-height:1.9;font-weight:600">موتور وب این گوشی قدیمی است و اپ کامل کار نمی‌کند. در Play Store برنامه‌ی «Android System WebView» و «Google Chrome» را به‌روز کن و اپ را دوباره باز کن.</div>
@@ -1078,6 +1078,259 @@ margin-left: 6px;
 #pv ol:not([class]) {
   list-style-type: persian;
 }
+.seeb {
+  padding-bottom: 0;
+}
+.seeb a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 760px;
+  background: #ffc53d;
+  color: #2b1900;
+  border-radius: 20px;
+  padding: 18px 22px;
+  text-decoration: none;
+  line-height: 1.7;
+}
+.seeb b {
+  display: block;
+  font:
+    400 28px/1.3 Lalezar,
+    Tahoma,
+    sans-serif;
+}
+.seeb i {
+  flex: none;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #2b1900;
+  color: #ffc53d;
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  font-size: 22px;
+  animation: hg 1.6s ease-in-out infinite;
+}
+.mvs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 12px;
+}
+@media (min-width: 760px) {
+  .mvs {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+.mvs a {
+  position: relative;
+  color: inherit;
+  text-decoration: none;
+  line-height: 1.5;
+}
+.mvs img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 8/7;
+  object-fit: cover;
+  border-radius: 16px;
+  background: var(--zone);
+  margin-bottom: 6px;
+  transition: transform .2s;
+}
+.mvs a:active img {
+  transform: scale(.96);
+}
+.mvs b {
+  font-weight: 600;
+  font-size: 15px;
+}
+.mvs i {
+  position: absolute;
+  top: 8px;
+  inset-inline-start: 8px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #0b7a4b;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-style: normal;
+}
+.lv3 {
+  max-width: 560px;
+  margin-bottom: 0;
+  flex-wrap: nowrap;
+}
+.lv3 button {
+  flex: 1 1 0;
+  padding: 6px 8px;
+}
+.sh .lv3 {
+  margin-top: 12px;
+}
+.sh .lv3 button {
+  background: #ffffff26;
+  color: #fff;
+}
+.sh .lv3 button[aria-pressed=true] {
+  background: #fff;
+  color: #1240e0;
+}
+.sh {
+  padding-top: 20px;
+  padding-bottom: 18px;
+}
+.sh h1 {
+font-size: 28px;
+  font-size: clamp(28px, 5vw, 44px);
+  margin-bottom: 4px;
+}
+.see {
+  display: grid;
+  gap: 22px 30px;
+  align-items: start;
+}
+@media (min-width: 900px) {
+  .see:not(.big) {
+    grid-template-columns: 3fr 2fr;
+  }
+}
+.see .st3 {
+  height: 330px;
+}
+@media (min-width: 800px) {
+  .see .st3 {
+    height: 440px;
+  }
+}
+.see #cap3 {
+  min-height: 104px;
+}
+.see.big #cap3 {
+  font-size: 25px;
+  line-height: 1.75;
+  min-height: 132px;
+}
+.see.big .ctl3 button {
+  min-height: 58px;
+  font-size: 18px;
+}
+#mvs {
+  margin-top: 12px;
+}
+#mc {
+  padding: 10px;
+}
+#mc div {
+  white-space: pre;
+  padding: 3px 10px;
+  border-radius: 7px;
+  color: #eef1ff;
+  font:
+    15px/1.9 ui-monospace,
+    Menlo,
+    Consolas,
+    Vazirmatn,
+    monospace;
+  width: max-content;
+  min-width: 100%;
+}
+#mc .on {
+  background: #ff5a1f;
+  color: #1c0800;
+  font-weight: 700;
+}
+.pp {
+  border-radius: 14px;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  white-space: pre-wrap;
+  line-height: 1.9;
+  background: var(--zone);
+}
+.pp b {
+  display: block;
+  font-size: 14px;
+}
+.pp.bad b {
+  color: var(--hotink);
+}
+.pp.good {
+  box-shadow: inset 0 0 0 2px var(--ok);
+}
+.pp.good b {
+  color: var(--ok);
+}
+.one {
+  font:
+    400 27px/1.55 Lalezar,
+    Tahoma,
+    sans-serif;
+  color: var(--link);
+}
+.mvl {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--zone);
+  color: inherit;
+  text-decoration: none;
+  border-radius: 16px;
+  padding: 10px;
+  margin-bottom: 14px;
+  max-width: 520px;
+}
+.mvl img {
+  width: 92px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 12px;
+  flex: none;
+}
+.mvl small {
+  display: block;
+  color: var(--soft);
+}
+.mvl b {
+  line-height: 1.5;
+}
+#fac {
+  margin: 16px 0;
+}
+.fl {
+  margin-inline-start: 0;
+  margin-left: calc(var(--i)*22px);
+  border-left: 4px solid #7f9bff;
+  background: var(--zone);
+  border-radius: 0 12px 12px 0;
+  padding: 8px 12px;
+  margin-bottom: 6px;
+}
+.fl pre {
+  direction: ltr;
+  text-align: left;
+  margin: 0 0 2px;
+  font:
+    14px/1.7 ui-monospace,
+    Menlo,
+    Consolas,
+    Vazirmatn,
+    monospace;
+  color: var(--link);
+  overflow-x: auto;
+}
+.fl span {
+  display: block;
+  line-height: 1.8;
+}
+.fl small {
+  display: block;
+  color: var(--soft);
+}
 #tst {
   position: fixed;
 top: 14px;
@@ -1872,7 +2125,7 @@ margin-left: auto;
 </style>
 <div data-v="home"><section class="band blue"><h1 id="hi"></h1><div id="map3"></div><div class="mpc"><button id="mpv">جزیره‌ی قبل</button><button id="mnx">جزیره‌ی بعد</button></div>
 <a id="hg" href="#home"></a><a id="rvh" href="#review" hidden></a><div id="hn"><label for="hnm">اسمت چیست؟</label><div class="row"><input type="text" id="hnm" maxlength="24" autocomplete="off"><button id="hnb">ثبت</button></div></div><p id="hs" style="margin-top:18px"></p><div id="hb"><div></div></div><div class="lvb" style="margin-top:18px"></div></section>
-<section class="band"><h2>مسیر، از شروع تا پایان</h2><div id="units"></div><p class="small" style="margin-top:20px">زیر ۱۲ سال هستی؟ از <a href="#robot" style="color:var(--link)">بازی ربات</a> شروع کن.</p></section><section class="band zone"><h2>بخش حرفه‌ای</h2><p>آزمایشگاه‌های سه‌بعدی، ۱۸ درس عمیق‌تر، پنج پروژه با داده‌ی واقعی و چالش خانوادگی.</p><a class="btn" href="#pro">دیدن بخش حرفه‌ای</a></section></div>
+<section class="band seeb"><a href="#see"><span><b>ببین و بفهم</b>کارتون‌های کوتاه و سخنگو برای پایتون، هوش مصنوعی و پرامپت؛ برای کوچک و بزرگ</span><i>▶</i></a></section><section class="band"><h2>مسیر، از شروع تا پایان</h2><div id="units"></div><p class="small" style="margin-top:20px">زیر ۱۲ سال هستی؟ از <a href="#robot" style="color:var(--link)">بازی ربات</a> شروع کن.</p></section><section class="band zone"><h2>بخش حرفه‌ای</h2><p>آزمایشگاه‌های سه‌بعدی، ۱۸ درس عمیق‌تر، پنج پروژه با داده‌ی واقعی و چالش خانوادگی.</p><a class="btn" href="#pro">دیدن بخش حرفه‌ای</a></section></div>
 <div data-v="game" hidden>
 <section class="band blue"><div class="hero">
 <div><h1>کلمه‌ی بعدی را حدس بزن</h1>
@@ -1921,7 +2174,7 @@ input[type=search] {
   font-size: 16px;
 }
 </style><section class="band"><h2>چالش امروز</h2><p id="streak"></p><div id="daily"></div></section>
-<section class="band zone"><h2>ابزارها</h2><div class="links"><a href="#review"><b>مرور هوشمند</b><span id="rvc"></span></a><a href="#prompt"><b>کارگاه پرامپت</b>شش مأموریت، با بررسی فوری</a><a href="#python"><b>پایتون</b>۶۲ تمرین در پنج سطح، با راهنمایی</a><a href="#lab"><b>آزمایشگاه مدل‌ها</b>چهار مدل که جلوی چشمت یاد می‌گیرند</a><a href="#projects"><b>پروژه‌ها</b>۱۲ چیز که خودت می‌سازی</a><a href="#game"><b>کلمه‌ی بعدی</b>مدل زبانی را از درون ببین</a><a href="#words"><b>واژه‌نامه</b>معنی ساده‌ی واژه‌ها</a><a href="#robot"><b>ربات را راه ببر</b>بازی برای ۷ سال به بالا</a></div></section></div>
+<section class="band zone"><h2>ابزارها</h2><div class="links"><a href="#see"><b>ببین و بفهم</b>کارتون برای هر ایده، با سه سطح توضیح</a><a href="#review"><b>مرور هوشمند</b><span id="rvc"></span></a><a href="#prompt"><b>کارگاه پرامپت</b>شش مأموریت، با بررسی فوری</a><a href="#python"><b>پایتون</b>۶۲ تمرین در پنج سطح، با راهنمایی</a><a href="#lab"><b>آزمایشگاه مدل‌ها</b>چهار مدل که جلوی چشمت یاد می‌گیرند</a><a href="#projects"><b>پروژه‌ها</b>۱۲ چیز که خودت می‌سازی</a><a href="#game"><b>کلمه‌ی بعدی</b>مدل زبانی را از درون ببین</a><a href="#words"><b>واژه‌نامه</b>معنی ساده‌ی واژه‌ها</a><a href="#robot"><b>ربات را راه ببر</b>بازی برای ۷ سال به بالا</a></div></section></div>
 <div data-v="me" hidden><section class="band blue"><h1>من</h1><p>ربات خودت، نشان‌ها، گزارش پیشرفت و گواهی.</p><div class="lvb"></div></section><section class="band"><h2>ربات من</h2><div id="room3" class="st3"></div><p style="margin:14px 0 8px">با بالا رفتن سطح، وسیله‌ی تازه باز می‌شود. هر چه بپوشانی، ربات در همه‌ی درس‌ها همان را می‌پوشد.</p><div id="wrs" class="row"></div></section><section class="band" style="padding-top:0"><h2>نشان‌ها</h2><div id="bgs"></div></section><section class="band zone"><h2>کی دارد یاد می‌گیرد؟</h2><p>هر نفر پیشرفت جدا دارد. گزارش را می‌توانی برای پدر یا مادر بفرستی.</p>
 <div class="two"><div><label for="who">نفر فعلی</label><select id="who"></select></div><div><label for="nm">اضافه کردن یا تغییر نام</label><input type="text" id="nm" maxlength="24" placeholder="نام"></div></div>
 <div class="row" style="margin-top:14px"><button id="addp">نفر تازه</button><button id="renp" class="alt">تغییر نام نفر فعلی</button></div>
@@ -2091,7 +2344,7 @@ th {
 </style>
 <div data-v="prompt" hidden>
 <section class="band blue"><h1>کارگاه پرامپت</h1><p style="margin:0">۱) پرامپت ضعیف را بخوان. ۲) با زبان خودت از نو بنویس تا حداقل پنج جزء روشن شود. ۳) آن را در یک چت‌بات امتحان کن و جواب را بهتر کن.</p></section>
-<section class="band"><div id="rk3" class="st3" style="margin-bottom:18px"></div><label for="mis">مأموریت</label><select id="mis"></select>
+<section class="band"><div id="mml"></div><div id="rk3" class="st3" style="margin-bottom:18px"></div><label for="mis">مأموریت</label><select id="mis"></select>
 <div class="ex bad" style="margin-top:14px"><b>پرامپت ضعیف</b><span id="weak"></span></div>
 <div class="two"><div><label for="pt">پرامپت تو</label><textarea id="pt" placeholder="اینجا بنویس، یا با دکمه‌های «اضافه کن» شروع کن"></textarea>
 <div class="row" style="margin-top:12px"><button id="copy">کپی پرامپت</button><button id="show" class="alt">نمونه‌ی خوب</button><button id="undo" class="alt">برگرداندن</button><button id="ask" class="alt" hidden>نظر Claude</button></div>
@@ -2179,9 +2432,9 @@ th {
 <section class="band blue"><h1>پایتون برای هوش مصنوعی</h1><p style="margin:0">برای نوشتن پرامپت لازم نیست، ولی برای ساختن مدل و ابزار، زبان اصلی این حوزه است. ۶۲ تمرین، از «سلام» تا ساختن مدل و ایجنت؛ مسیر اصلی، آسان، متوسط، سخت و حرفه‌ای.</p></section>
 <section class="band"><p id="pyc" style="font-weight:600;margin:0 0 6px"></p><label for="exs">تمرین</label><select id="exs"></select>
 <div class="two" style="margin-top:18px"><div><label for="code">کد</label><textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
-<div class="row" style="margin-top:12px"><button id="run">اجرا</button><button id="srun" class="alt">اجرای آهسته</button><button id="stop" class="alt" disabled>توقف</button><button id="rst" class="alt">کد اولیه</button></div>
-<div id="slow" hidden style="margin-top:18px"></div><pre id="out" aria-live="polite"></pre><p id="eres" aria-live="polite" style="font-weight:800"></p><div class="row"><button id="hint" class="alt">راهنمایی</button><button id="pnx" hidden>تمرین بعدی</button></div><div id="hbox" aria-live="polite" style="margin-top:12px"></div></div>
-<div><h2 id="et"></h2><p id="ed"></p><div class="ex"><b>چالش</b><span id="ec"></span></div></div></div>
+<div class="row" style="margin-top:12px"><button id="run">اجرا</button><button id="srun" class="alt">اجرای آهسته</button><button id="fab" class="alt">این کد یعنی چه؟</button><button id="stop" class="alt" disabled>توقف</button><button id="rst" class="alt">کد اولیه</button></div>
+<div id="fac" hidden></div><div id="slow" hidden style="margin-top:18px"></div><pre id="out" aria-live="polite"></pre><p id="eres" aria-live="polite" style="font-weight:800"></p><div class="row"><button id="hint" class="alt">راهنمایی</button><button id="pnx" hidden>تمرین بعدی</button></div><div id="hbox" aria-live="polite" style="margin-top:12px"></div></div>
+<div><div id="pml"></div><h2 id="et"></h2><p id="ed"></p><div class="ex"><b>چالش</b><span id="ec"></span></div></div></div>
 </section></div>
 
 <style>#weeks details {
@@ -2540,7 +2793,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     }
   };
   let PP = get("hooshamooz-people", { cur: "", list: [{ id: "", n: "نفر اول" }] });
-  const key = () => "hooshamooz" + (PP.cur && "-" + PP.cur), load = () => Object.assign({ done: {}, draft: {}, code: {}, py: {}, wk: {}, day: {}, rob: 0, san: {}, pm: {}, lab: {}, gm: 0, xm: {}, rv: {}, rx: 0, wr: {}, pro: {}, big: {}, fol: {}, net: 0, trip: 0, cam: 0, fam: {} }, get(key(), {}));
+  const key = () => "hooshamooz" + (PP.cur && "-" + PP.cur), load = () => Object.assign({ done: {}, draft: {}, code: {}, py: {}, wk: {}, day: {}, rob: 0, san: {}, pm: {}, lab: {}, gm: 0, xm: {}, rv: {}, rx: 0, wr: {}, mv: {}, lv: null, mute: 0, pro: {}, big: {}, fol: {}, net: 0, trip: 0, cam: 0, fam: {} }, get(key(), {}));
   let S = load();
   const save = () => {
     put(key(), S);
@@ -2808,7 +3061,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     cur = i;
     right = {};
     const l = L[i];
-    $("lesson").innerHTML = `<section class="band blue"><article><h1>${l.t}</h1><p style="margin:0">${((q) => `مرحله‌ی ${fa(q.u + 1)}، ${PT[q.u][0]}؛ `)(PS.find((q) => q.k === "lesson" && q.i === i))}${l.s}</p></article></section><section class="band"><article><div id="an"></div></article></section><section class="band" style="padding-top:0"><article>${l.b}</article></section>${CH[i] ? `<section class="band"><article id="chx"></article></section>` : ""}<section class="band zone"><article><h2>سه سؤال</h2>${l.q.map((q, j) => `<fieldset class="q" data-j="${j}"><legend>${q[0]}</legend>${q[1].map((o, k) => `<button data-k="${k}">${o}</button>`).join("")}<div aria-live="polite"></div></fieldset>`).join("")}<p id="fin" style="font-weight:800" aria-live="polite">${S.done[i] ? "این درس را قبلاً تمام کرده‌ای." : ""}</p></article></section>`;
+    $("lesson").innerHTML = `<section class="band blue"><article><h1>${l.t}</h1><p style="margin:0">${((q) => `مرحله‌ی ${fa(q.u + 1)}، ${PT[q.u][0]}؛ `)(PS.find((q) => q.k === "lesson" && q.i === i))}${l.s}</p></article></section>${((x) => x ? `<section class="band" style="padding-bottom:0"><article>${x}</article></section>` : "")(PRO.mvLink("lesson-" + (i + 1)))}<section class="band"><article><div id="an"></div></article></section><section class="band" style="padding-top:0"><article>${l.b}</article></section>${CH[i] ? `<section class="band"><article id="chx"></article></section>` : ""}<section class="band zone"><article><h2>سه سؤال</h2>${l.q.map((q, j) => `<fieldset class="q" data-j="${j}"><legend>${q[0]}</legend>${q[1].map((o, k) => `<button data-k="${k}">${o}</button>`).join("")}<div aria-live="polite"></div></fieldset>`).join("")}<p id="fin" style="font-weight:800" aria-live="polite">${S.done[i] ? "این درس را قبلاً تمام کرده‌ای." : ""}</p></article></section>`;
     neuron();
   };
   const neuron = () => {
@@ -2879,6 +3132,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
   };
   const mission = () => {
     const m = M[$("mis").value];
+    $("mml").innerHTML = PRO.mvLink("prompt-" + (+$("mis").value + 1));
     $("weak").textContent = m[1];
     $("show").hidden = !m[2];
     pt.value = S.draft[$("mis").value] || "";
@@ -3366,6 +3620,8 @@ print("تعداد کلمه:", len(result))
     halt2();
     ex = i;
     const e = E[i];
+    $("fac").hidden = true;
+    $("pml").innerHTML = PRO.mvLink("python-" + i);
     opt();
     $("et").textContent = e[0];
     $("ed").innerHTML = e[1] + " " + PH[i][0];
@@ -4706,6 +4962,7 @@ print(random.choice(["شیر", "خط"]))</pre>`,
         sun,
         mat,
         mesh,
+        bots,
         at(o, x, y, z = 0, s = 1, v = 6) {
           const f = !o.T;
           o.T = [x, y, z, Math.max(s, 1e-4)];
@@ -5560,7 +5817,13 @@ print(random.choice(["شیر", "خط"]))</pre>`,
     } }
   };
   let AP = null;
+  const VOA = { a: null, id: 0, stop() {
+    this.id = 0;
+    clearTimeout(this.tm);
+    if (this.a) this.a.pause();
+  } };
   const anOff = () => {
+    VOA.stop();
     if (AP) {
       clearTimeout(AP.tm);
       AP = null;
@@ -5590,6 +5853,21 @@ print(random.choice(["شیر", "خط"]))</pre>`,
         P2.play = false;
         ui();
       }
+      if (A.on) A.on(s);
+      if (A.vo) {
+        VOA.stop();
+        clearTimeout(P2.tm);
+        if (A.vo(s, () => {
+          if (AP === P2 && P2.play && P2.s === s) P2.tm = setTimeout(() => {
+            if (AP !== P2 || !P2.play || P2.s !== s) return;
+            if (s < A.c.length - 1) go(s + 1);
+            else {
+              P2.play = false;
+              ui();
+            }
+          }, 600);
+        })) return;
+      }
       arm3();
     }, ui = () => $("pl3").textContent = P2.play ? "ایست" : "پخش", arm3 = () => {
       clearTimeout(P2.tm);
@@ -5610,9 +5888,14 @@ print(random.choice(["شیر", "خط"]))</pre>`,
     $("p3").onclick = () => go(P2.s - 1, 1);
     $("pl3").onclick = () => {
       P2.play = !P2.play;
+      if (A.vo) {
+        VOA.stop();
+        clearTimeout(P2.tm);
+      }
       if (P2.play && P2.s === A.c.length - 1) go(0);
+      else if (P2.play && A.vo) go(P2.s);
       ui();
-      arm3();
+      if (!A.vo) arm3();
     };
     const v = A.v || {};
     fonts3().then(() => {
@@ -6255,7 +6538,7 @@ def _slow(code):
       }
     });
   };
-  const BG = [["اولین قدم", "یک قدم مسیر را تمام کن", () => PS.some(isD)], ["اولین کد", "یک تمرین پایتون حل کن", () => cnt(S.py) > 0], ["پرتاب موشک", "همه‌ی پرامپت‌های مسیر", () => PS.filter((s) => s.k === "prompt").every(isD)], ["سه روز پیاپی", "سه روز پشت سر هم چالش امروز", () => bestS() >= 3], ["یک هفته‌ی کامل", "هفت روز پشت سر هم", () => bestS() >= 7], ["بیست از بیست", "یک آزمون بی‌غلط", () => Object.values(S.xm).some((x) => x === 1)], ["حافظه‌ی قوی", "۲۰ جواب درست در مرور", () => S.rx >= 20], ["کدنویس جدی", "۲۵ تمرین پایتون", () => cnt(S.py) >= 25], ["استاد پایتون", "هر ۶۲ تمرین", () => cnt(S.py) >= E.length], ["سازنده", "چهار پروژه‌ی کامل", () => WK.filter((_, i) => wdone(i) === 3).length >= 4], ["نوازنده", "پنج درس سنتور", () => SF.filter((_, i) => sdone(i)).length >= 5], ["خط پایان", "همه‌ی مسیر", () => PS.every(isD)], ["متخصص", "همه‌ی درس‌های حرفه‌ای", () => cnt(S.pro) >= PRO.PR.length], ["دانشمند داده", "یک پروژه‌ی بزرگ کامل", () => [0, 1, 2, 3, 4].some((i) => PRO.bigN(i) === 5)], ["معمار شبکه", "سه داده با شبکه‌ی عصبی", () => PRO.bit(S.net) >= 3], ["قهرمان خانواده", "سه هفته چالش خانوادگی", () => Object.values(S.fam).filter((f) => f.sc != null).length >= 3]];
+  const BG = [["اولین قدم", "یک قدم مسیر را تمام کن", () => PS.some(isD)], ["اولین کد", "یک تمرین پایتون حل کن", () => cnt(S.py) > 0], ["پرتاب موشک", "همه‌ی پرامپت‌های مسیر", () => PS.filter((s) => s.k === "prompt").every(isD)], ["سه روز پیاپی", "سه روز پشت سر هم چالش امروز", () => bestS() >= 3], ["یک هفته‌ی کامل", "هفت روز پشت سر هم", () => bestS() >= 7], ["بیست از بیست", "یک آزمون بی‌غلط", () => Object.values(S.xm).some((x) => x === 1)], ["حافظه‌ی قوی", "۲۰ جواب درست در مرور", () => S.rx >= 20], ["کدنویس جدی", "۲۵ تمرین پایتون", () => cnt(S.py) >= 25], ["استاد پایتون", "هر ۶۲ تمرین", () => cnt(S.py) >= E.length], ["سازنده", "چهار پروژه‌ی کامل", () => WK.filter((_, i) => wdone(i) === 3).length >= 4], ["نوازنده", "پنج درس سنتور", () => SF.filter((_, i) => sdone(i)).length >= 5], ["خط پایان", "همه‌ی مسیر", () => PS.every(isD)], ["سینمارو", "ده کارتون را ببین و جواب بده", () => cnt(S.mv) >= 10], ["متخصص", "همه‌ی درس‌های حرفه‌ای", () => cnt(S.pro) >= PRO.PR.length], ["دانشمند داده", "یک پروژه‌ی بزرگ کامل", () => [0, 1, 2, 3, 4].some((i) => PRO.bigN(i) === 5)], ["معمار شبکه", "سه داده با شبکه‌ی عصبی", () => PRO.bit(S.net) >= 3], ["قهرمان خانواده", "سه هفته چالش خانوادگی", () => Object.values(S.fam).filter((f) => f.sc != null).length >= 3]];
   const bestS = () => {
     let b = 0, c = 0, p = -9;
     for (const d of Object.keys(S.day).map(Number).sort((x, y) => x - y)) {
@@ -6962,13 +7245,13 @@ answer = client.chat(messages, max_tokens=300)</pre>
         q: [["دقت کل مدل ۹۵٪ است. کافی است؟", ["بله", "نه، باید دقت هر گروه را جدا ببینیم", "فقط اگر داده زیاد باشد"], 1, "میانگین می‌تواند یک گروه را پنهان کند."], ["سوگیری همیشه از قصد بد می‌آید؟", ["بله", "نه، بیشتر از داده‌ی ناقص می‌آید", "فقط در ربات‌ها"], 1, "برای همین باید دنبالش بگردیم."], ["برای کم کردن سوگیری کدام بهتر است؟", ["داده‌ی متعادل‌تر و سنجش جدا", "بزرگ‌تر کردن مدل", "پنهان کردن نتیجه‌ها"], 0, "اول ببین، بعد درست کن."]]
       }
     ];
-    const cvs = (el, w, h, lbl) => {
+    const cvs = (el, w, h, lbl2) => {
       const c = document.createElement("canvas");
       c.width = w;
       c.height = h;
       c.className = "cv";
       c.setAttribute("role", "img");
-      c.setAttribute("aria-label", lbl);
+      c.setAttribute("aria-label", lbl2);
       el.append(c);
       return [c, c.getContext("2d")];
     };
@@ -7434,6 +7717,855 @@ ${no ? "(متنی پیدا نشد)" : esc(a[0].v[0] + ": " + a[0].v[2])}
         go();
       }]
     };
+    const G2 = (k, ...a) => {
+      const g2 = k.grp();
+      for (const [m, x, y, z] of a) {
+        m.position.set(x, y || 0, z || 0);
+        g2.add(m);
+      }
+      return g2;
+    };
+    const PP1 = {
+      crate: (c) => (k) => G2(k, [k.box(1.5, 0.12, 1.1, c, 0.04), 0, 0.06], [k.box(1.5, 0.9, 0.1, c, 0.04), 0, 0.45, -0.5], [k.box(1.5, 0.6, 0.1, c, 0.04), 0, 0.3, 0.5], [k.box(0.1, 0.75, 1.1, c, 0.04), -0.7, 0.37], [k.box(0.1, 0.75, 1.1, c, 0.04), 0.7, 0.37]),
+      apple: (k) => G2(k, [k.ball(0.3, CO.r), 0, 0.3], [k.cyl(0.03, 0.03, 0.18, "#6b3a12"), 0, 0.66], [k.box(0.2, 0.05, 0.1, CO.g, 0.02), 0.12, 0.68]),
+      orange: (k) => G2(k, [k.ball(0.3, "#ff9320"), 0, 0.3], [k.box(0.16, 0.05, 0.1, CO.g, 0.02), 0.06, 0.62]),
+      sun: (k) => G2(k, [k.ball(0.5, CO.y), 0, 0], ...[0, 1, 2, 3, 4, 5, 6, 7].map((i) => {
+        const c = k.cone(0.13, 0.34, CO.y, 8);
+        c.rotation.z = i * 0.785 - 1.571;
+        return [c, Math.cos(i * 0.785) * 0.8, Math.sin(i * 0.785) * 0.8];
+      })),
+      cloud: (k) => G2(k, [k.ball(0.45, "#e8edff"), -0.45, 0], [k.ball(0.6, "#e8edff"), 0.1, 0.15], [k.ball(0.42, "#e8edff"), 0.65, 0]),
+      umb: (k) => G2(k, [k.cone(0.85, 0.5, CO.r, 8), 0, 1.3], [k.cyl(0.04, 0.04, 1.3, CO.s), 0, 0.65]),
+      wagon: (c) => (k) => {
+        const w = (x) => {
+          const q = k.cyl(0.17, 0.17, 0.9, CO.d);
+          q.rotation.x = 1.571;
+          return [q, x, 0.17];
+        };
+        return G2(k, [k.box(1.05, 0.6, 0.8, c, 0.08), 0, 0.62], w(-0.3), w(0.3));
+      },
+      loco: (k) => {
+        const w = (x) => {
+          const q = k.cyl(0.2, 0.2, 0.95, CO.d);
+          q.rotation.x = 1.571;
+          return [q, x, 0.2];
+        };
+        const c = k.cyl(0.32, 0.32, 0.9, CO.r);
+        c.rotation.z = 1.571;
+        return G2(k, [c, 0.1, 0.72], [k.box(0.5, 1, 0.85, CO.r, 0.06), -0.4, 0.9], [k.cyl(0.12, 0.09, 0.36, CO.d), 0.35, 1.18], w(-0.35), w(0.3));
+      },
+      coin: (k) => {
+        const c = k.cyl(0.24, 0.24, 0.07, k.mat(CO.y, { metalness: 0.5, roughness: 0.3 }));
+        c.rotation.x = 1.571;
+        return G2(k, [c, 0, 0]);
+      },
+      pig: (k) => G2(k, [k.ball(0.7, "#ff9db5"), 0, 0.75], [k.cyl(0.2, 0.2, 0.16, "#ff7f9e"), 0, 0.72, 0.72], [k.ball(0.06, CO.d), -0.22, 0.95, 0.6], [k.ball(0.06, CO.d), 0.22, 0.95, 0.6], [k.cyl(0.12, 0.1, 0.3, "#ff9db5"), -0.35, 0.14, 0.2], [k.cyl(0.12, 0.1, 0.3, "#ff9db5"), 0.35, 0.14, 0.2], [k.box(0.4, 0.05, 0.1, CO.d, 0.02), 0, 1.45]),
+      glass: (k) => G2(k, [k.cyl(0.52, 0.4, 1.5, k.mat("#cfe4ff", { transparent: true, opacity: 0.35 })), 0, 0.75]),
+      water: (k) => G2(k, [k.cyl(0.47, 0.4, 1, k.mat("#3f8cff")), 0, 0.5]),
+      mach: (k) => {
+        const f = k.cone(0.6, 0.55, CO.s, 24);
+        f.rotation.x = Math.PI;
+        return G2(k, [k.box(1.7, 1.3, 1.1, CO.b, 0.16), 0, 0.75], [f, 0, 1.72], [k.cyl(0.12, 0.12, 0.06, CO.y), -0.4, 0.95, 0.57], [k.cyl(0.12, 0.12, 0.06, CO.r), 0, 0.95, 0.57], [k.box(0.3, 0.25, 0.3, CO.s, 0.04), 0.55, 0.35, 0.6]);
+      },
+      juice: (c) => (k) => G2(k, [k.cyl(0.26, 0.2, 0.6, k.mat("#dbe9ff", { transparent: true, opacity: 0.45 })), 0, 0.3], [k.cyl(0.23, 0.19, 0.42, c), 0, 0.24]),
+      taxi: (k) => {
+        const w = (x, z) => {
+          const q = k.cyl(0.2, 0.2, 0.14, CO.d);
+          q.rotation.x = 1.571;
+          return [q, x, 0.2, z];
+        };
+        return G2(k, [k.box(1.7, 0.45, 0.85, CO.y, 0.12), 0, 0.45], [k.box(0.95, 0.42, 0.75, "#bfe3ff", 0.1), -0.05, 0.85], [k.box(0.35, 0.14, 0.2, CO.w, 0.03), -0.05, 1.13], w(-0.5, 0.42), w(0.5, 0.42), w(-0.5, -0.42), w(0.5, -0.42));
+      },
+      house: (c) => (k) => {
+        const r = k.cone(0.85, 0.6, c, 4);
+        r.rotation.y = 0.785;
+        return G2(k, [k.box(1, 0.85, 0.9, CO.w, 0.05), 0, 0.43], [r, 0, 1.15], [k.box(0.26, 0.45, 0.05, c, 0.02), 0, 0.25, 0.46]);
+      },
+      bulb: (k) => {
+        const m = k.mat("#dfe4f5", { emissive: "#ffc53d", emissiveIntensity: 0 }), g2 = G2(k, [k.ball(0.3, m), 0, 0.45], [k.cyl(0.15, 0.13, 0.2, CO.s), 0, 0.12]);
+        g2.lit = (v) => {
+          m.emissiveIntensity += ((v ? 1 : 0) - m.emissiveIntensity) * 0.15;
+          m.color.set(v > 0 ? "#ffe7a0" : "#dfe4f5");
+        };
+        return g2;
+      },
+      basket: (k) => {
+        const r = k.tor(0.5, 0.07, CO.o);
+        r.rotation.x = 1.571;
+        return G2(k, [r, 0, 1.5], [k.cyl(0.08, 0.08, 1.5, CO.s), 0.62, 0.75], [k.cyl(0.48, 0.3, 0.5, k.mat("#ffffff", { transparent: true, opacity: 0.5 })), 0, 1.22]);
+      },
+      book: (k) => G2(k, [k.box(1.1, 0.24, 0.8, CO.b, 0.04), 0, 0.12], [k.box(1, 0.18, 0.72, CO.w, 0.02), 0.06, 0.13, 0.03]),
+      chef: (k) => G2(k, [k.cyl(0.3, 0.26, 0.24, CO.w), 0, 0.1], [k.ball(0.34, CO.w), 0, 0.34]),
+      med: (k) => G2(k, [k.cyl(0.33, 0.33, 0.2, CO.w), 0, 0.1], [k.box(0.2, 0.06, 0.04, CO.r, 0.01), 0, 0.12, 0.33], [k.box(0.06, 0.2, 0.04, CO.r, 0.01), 0, 0.12, 0.33]),
+      grad: (k) => G2(k, [k.cyl(0.26, 0.3, 0.2, CO.d), 0, 0.08], [k.box(0.85, 0.06, 0.85, CO.d, 0.02), 0, 0.22], [k.ball(0.06, CO.y), 0.36, 0.1, 0.36]),
+      door: (c, n) => (k) => {
+        const g2 = G2(k, [k.box(0.95, 1.25, 0.5, "#dfe6ff", 0.05), 0, 0.63], [k.box(0.8, 1.08, 0.08, c, 0.03), 0, 0.63, 0.27], [k.ball(0.05, CO.y), 0.28, 0.6, 0.34]), t = TX(k, n, 0.36, "#fff", c);
+        t.position.set(0, 1.02, 0.45);
+        g2.add(t);
+        return g2;
+      },
+      bugg: (k) => {
+        const g2 = k.grp(k.ball(0.36, CO.r)), h = k.ball(0.23, CO.d);
+        h.position.set(0.36, 0.1, 0);
+        g2.add(h);
+        for (const s of [-1, 1]) for (let i = 0; i < 3; i++) {
+          const l = k.cyl(0.035, 0.035, 0.45, CO.d);
+          l.position.set(-0.2 + i * 0.2, -0.18, s * 0.34);
+          l.rotation.x = s * 0.8;
+          g2.add(l);
+        }
+        return G2(k, [g2, 0, 0.4]);
+      },
+      bread: (k) => G2(k, [k.box(1.5, 0.2, 1.1, "#e0a45c", 0.08), 0, 0]),
+      cheese: (k) => G2(k, [k.box(1.35, 0.12, 1, CO.y, 0.03), 0, 0]),
+      leaf: (k) => G2(k, [k.box(1.45, 0.1, 1.05, CO.g, 0.04), 0, 0]),
+      star: (k) => {
+        const s = new T.Shape();
+        for (let i = 0; i < 10; i++) {
+          const a = i * Math.PI / 5 + Math.PI / 2, r = i % 2 ? 0.26 : 0.56;
+          s[i ? "lineTo" : "moveTo"](Math.cos(a) * r, Math.sin(a) * r);
+        }
+        return G2(k, [k.mesh(new T.ExtrudeGeometry(s, { depth: 0.14, bevelSize: 0.03, bevelThickness: 0.03 }), k.mat(CO.y, { metalness: 0.3, roughness: 0.3 })), 0, 0]);
+      },
+      rock: (k) => G2(k, [k.mesh(new T.IcosahedronGeometry(1, 0), k.mat("#8d94ad", { flatShading: true })), 0, 0.85]),
+      step: (h, c) => (k) => G2(k, [k.box(0.95, h, 1.2, c, 0.06), 0, h / 2])
+    };
+    const kid = (k, sz = 0.66) => {
+      const g2 = new T.Group(), n = new T.Group(), hd = new T.Group(), sk2 = "#f2b58a", hr = "#4a2412", A = (p, m, x, y, z) => {
+        m.position.set(x, y, z);
+        p.add(m);
+        return m;
+      };
+      A(n, k.cone(0.52, 1, CO.o, 24), 0, 0.72, 0);
+      A(n, k.cyl(0.1, 0.1, 0.3, sk2), -0.16, 0.18, 0);
+      A(n, k.cyl(0.1, 0.1, 0.3, sk2), 0.16, 0.18, 0);
+      A(n, k.box(0.2, 0.14, 0.32, CO.b, 0.05), -0.16, 0.07, 0.05);
+      A(n, k.box(0.2, 0.14, 0.32, CO.b, 0.05), 0.16, 0.07, 0.05);
+      hd.position.set(0, 1.62, 0);
+      n.add(hd);
+      A(hd, k.ball(0.5, sk2), 0, 0, 0);
+      const h = A(hd, k.ball(0.54, hr), 0, 0.1, -0.1);
+      h.scale.set(1, 1, 0.95);
+      for (const s of [-1, 1]) {
+        A(hd, k.ball(0.2, hr), 0.55 * s, 0.1, -0.1);
+        A(hd, k.ball(0.09, CO.y), 0.42 * s, 0.14, -0.04);
+      }
+      const e1 = A(hd, k.ball(0.065, CO.d), -0.17, 0.04, 0.46), e2 = A(hd, k.ball(0.065, CO.d), 0.17, 0.04, 0.46), mo = A(hd, k.mesh(new T.TorusGeometry(0.12, 0.025, 8, 16, Math.PI), k.mat("#a8322a"), 0), 0, -0.13, 0.46), an = A(hd, k.ball(0.08, CO.r), 0, 0.62, 0);
+      const arm2 = (s) => {
+        const a = new T.Group();
+        a.position.set(0.3 * s, 1.08, 0);
+        A(a, k.cyl(0.07, 0.07, 0.5, sk2), 0, -0.24, 0);
+        A(a, k.ball(0.1, sk2), 0, -0.5, 0);
+        n.add(a);
+        return a;
+      }, al = arm2(-1), ar = arm2(1);
+      n.scale.setScalar(sz);
+      g2.add(n);
+      k.sc.add(g2);
+      Object.assign(g2, { n, hd, al, ar, e1, e2, mo, an, sz, mood: "idle", f: 0, ph: Math.random() * 6 });
+      k.bots.push(g2);
+      return g2;
+    };
+    const mov = (objs, F) => (k) => {
+      k.floor();
+      const o = {}, K = Object.keys(objs);
+      for (const q of K) {
+        o[q] = objs[q](k);
+        const p = F.find((f) => f[q])[q];
+        k.at(o[q], p[0], p[1], p[2] || 0, 0);
+      }
+      const n = kid(k), b = k.bot(0.6);
+      return (s, t, u) => {
+        var _a2, _b2, _c2;
+        const f = F[s];
+        for (const q of K) {
+          const p = f[q];
+          if (p) k.at(o[q], p[0], p[1] + (p[4] ? Math.sin(t * 2 + p[0]) * 0.06 : 0), p[2] || 0, p[5] && u < p[5] ? 0 : (_a2 = p[3]) != null ? _a2 : 1);
+          else {
+            const a = o[q].T;
+            k.at(o[q], a[0], a[1], a[2], 0);
+          }
+        }
+        const N2 = f.n === 0 ? [-3.1, 0, 1, 0] : f.n || [-3.1, 0, 1], R = f.b === 0 ? [3.1, 0, 1, 0] : f.b || [3.1, 0, 1];
+        k.at(n, N2[0], N2[1], N2[2], (_b2 = N2[3]) != null ? _b2 : 1, 4);
+        k.at(b, R[0], R[1], R[2], (_c2 = R[3]) != null ? _c2 : 1, 4);
+        n.f = N2[0] < 0 ? 0.45 : -0.45;
+        b.f = R[0] > 0 ? -0.45 : 0.45;
+        n.mood = f.nm || "idle";
+        b.mood = f.bm || "idle";
+        f.f && f.f(o, t, u, b, n);
+      };
+    };
+    const SG = [["پایتون", "زبان حرف زدن با کامپیوتر"], ["هوش مصنوعی", "ماشین چطور یاد می‌گیرد؟"], ["پرامپت‌نویسی", "چطور درست بپرسیم؟"]];
+    const MV = [
+      {
+        g: 0,
+        t: "برنامه یعنی دستور پخت",
+        go: [["درس: شروع پایتون", "lesson-7"]],
+        s: [
+          ["این ربی است. ربی خیلی زرنگ است، ولی فقط همان کاری را می‌کند که به او بگویی.", "کامپیوتر خیلی سریع است، ولی خودش هیچ تصمیمی نمی‌گیرد. باید قدم به قدم بگویی چه کار کند.", "کامپیوتر مثلِ یک کارمندِ خیلی سریع و خیلی مطیع است: هر چه بنویسی مو به مو انجام می‌دهد، حتی اگر اشتباه باشد."],
+          ["می‌خواهیم ساندویچ درست کنیم. اول نان. بعد پنیر. بعد کاهو. آخر هم نان!", "دستورِ ساندویچ چهار قدم دارد. ترتیبِ قدم‌ها مهم است. به این فهرستِ قدم‌ها می‌گویند الگوریتم.", "هر کاری که مرحله‌های مشخص دارد، یک الگوریتم است؛ از دستورِ پخت تا فرمِ اداری. برنامه همان الگوریتم است که به زبانِ کامپیوتر نوشته شده."],
+          ["وای! ترتیب را قاطی کردیم. پنیر رفت زیرِ نان! پس ترتیب خیلی مهم است.", "اگر جای دو قدم عوض شود، نتیجه خراب می‌شود. کامپیوتر نمی‌فهمد که منظورت چیزِ دیگری بوده.", "بیشترِ خطاهای برنامه‌نویسی همین است: قدم‌ها درست‌اند ولی ترتیبشان نه. کامپیوتر نیتِ ما را حدس نمی‌زند."],
+          ["حالا درست شد! تو گفتی، ربی انجام داد. این یعنی برنامه‌نویسی!", "پایتون خط‌ها را از بالا به پایین، یکی یکی اجرا می‌کند. همین! تو همین الان اصلِ برنامه‌نویسی را یاد گرفتی.", "پایتون فایل را از خطِ اول تا آخر می‌خواند و هر خط را اجرا می‌کند. اگر بتوانی یک کار را قدم به قدم توضیح بدهی، می‌توانی برنامه بنویسی."]
+        ],
+        m: mov({ p: PP1.bread, c: PP1.cheese, l: PP1.leaf, q: PP1.bread, x: X("؟", 0.9, CO.y, CO.d), n1: X("۱", 0.5), n2: X("۲", 0.5), n3: X("۳", 0.5), n4: X("۴", 0.5) }, [{ x: [0, 2.6, 0, 1, 1], b: [0, 0, 0.6, 1.7], n: [-2.4, 0, 1], nm: "think", bm: "wave" }, { p: [0, 0.5, 0, 1], c: [0, 0.72, 0, 1, 0, 1.2], l: [0, 0.86, 0, 1, 0, 2.4], q: [0, 1.04, 0, 1, 0, 3.6], n1: [-1.35, 0.5, 0.4, 0.9], n2: [-1.35, 1, 0.4, 0.9, 0, 1.2], n3: [1.35, 0.7, 0.4, 0.9, 0, 2.4], n4: [1.35, 1.2, 0.4, 0.9, 0, 3.6], nm: "point" }, { c: [0, 0.4], p: [0.2, 0.62], q: [-0.25, 0.9], l: [0.1, 1.14], nm: "sad", bm: "think", f: (o, t) => {
+          o.q.rotation.z = 0.2;
+          o.p.rotation.z = -0.12;
+        } }, { p: [0, 0.6], c: [0, 0.82], l: [0, 0.96], q: [0, 1.14], nm: "jump", bm: "jump", f: (o) => {
+          o.q.rotation.z *= 0.9;
+          o.p.rotation.z *= 0.9;
+        } }]),
+        code: ['print("نان")', 'print("پنیر")', 'print("کاهو")', 'print("نان")'],
+        hl: [[], [0, 1, 2, 3], [], [0, 1, 2, 3]],
+        out: ["", "نان\nپنیر\nکاهو\nنان", "", "نان\nپنیر\nکاهو\nنان"],
+        one: "برنامه یعنی فهرستِ دستورها، به ترتیب.",
+        life: "دستورِ پخت، مسیرِ نقشه و مرحله‌های نصبِ یک وسیله، همه الگوریتم‌اند.",
+        err: "فکر کنیم کامپیوتر خودش می‌فهمد منظورمان چه بود.",
+        q: ["برای چای درست کردن، اول کدام کار؟", ["آب را جوش بیاور", "چای را بنوش", "فنجان را بشور بعد از نوشیدن"], 0, "اول آبِ جوش، بعد بقیه. ترتیب مهم است."]
+      },
+      {
+        g: 0,
+        t: "print: کامپیوتر حرف می‌زند",
+        go: [["تمرین: سلام پایتون", "python-0"]],
+        s: [
+          ["ربی می‌خواهد حرف بزند. ولی تا به او نگویی، ساکت می‌ماند.", "برنامه داخلِ کامپیوتر کار می‌کند و ما چیزی نمی‌بینیم، مگر این‌که از آن بخواهیم نتیجه را نشان بدهد.", "برنامه ممکن است هزار محاسبه انجام بدهد و هیچ چیز نشان ندهد. برای دیدنِ نتیجه باید صریح بخواهی."],
+          ["به او می‌گوییم: بگو سلام! و ربی می‌گوید: سلام!", "دستورِ پرینت هر چه داخلِ پرانتز باشد روی صفحه می‌نویسد.", "پرینت یعنی «نشان بده». چیزی که می‌خواهی نشان داده شود، داخلِ پرانتز می‌آید."],
+          ["این دو تا علامت، مثلِ دو تا دست هستند که حرف‌ها را بغل می‌کنند.", "متن را بینِ دو گیومه می‌گذاریم تا پایتون بفهمد این متن است، نه دستور.", "گیومه می‌گوید «این متن است، دنبالِ معنی‌اش نگرد». بدونِ گیومه، پایتون فکر می‌کند اسمِ یک متغیر است و خطا می‌دهد."],
+          ["ربی حساب هم بلد است! دو به علاوه‌ی سه می‌شود پنج!", "اگر گیومه نگذاری، حساب می‌کند. با گیومه فقط همان نوشته را نشان می‌دهد.", "پرینتِ دو به علاوه‌ی سه، جوابِ پنج را می‌دهد؛ ولی همان با گیومه، عینِ نوشته را نشان می‌دهد. این فرق پایه‌ی خیلی چیزهاست."]
+        ],
+        m: mov({ h: X("سلام!", 0.85, CO.g), d: X("...", 0.7, CO.w, CO.d), q1: X('"', 1, CO.y, CO.d), q2: X('"', 1, CO.y, CO.d), w: X("سلام", 0.8), a: X("2 + 3", 0.7), e: X("5", 1.1, CO.o) }, [{ b: [0, 0, 0.3, 1.6], d: [0, 3.2, 0.3, 1, 1], nm: "think" }, { b: [0, 0, 0.3, 1.6], h: [0, 3.3, 0.3, 1, 1, 0.8], bm: "wave", nm: "jump" }, { q1: [1.25, 1.9, 0.2], w: [0, 1.7, 0.1], q2: [-1.25, 1.9, 0.2], bm: "point", f: (o, t, u) => {
+          const d = Math.max(0, 1 - u) * 1.2;
+          o.q1.T[0] = 1.25 + d;
+          o.q2.T[0] = -1.25 - d;
+        } }, { a: [0, 2.6, 0.2], e: [0, 1.2, 0.3, 1, 1, 1.4], bm: "jump", nm: "jump" }]),
+        code: ['print("سلام!")', "print(2 + 3)", 'print("2 + 3")'],
+        hl: [[], [0], [0], [1, 2]],
+        out: ["", "سلام!", "سلام!", "سلام!\n5\n2 + 3"],
+        one: "پرینت یعنی: نشان بده.",
+        life: "نتیجه‌ی یک محاسبه، پیامِ خوش‌آمد یا گزارشِ یک برنامه با همین دستور نشان داده می‌شود.",
+        err: "فراموش کردنِ یکی از گیومه‌ها یا پرانتزها.",
+        q: ['اگر بنویسیم <code>print("خوبم")</code> چه می‌شود؟', ["کلمه‌ی خوبم نشان داده می‌شود", "کامپیوتر خاموش می‌شود", "هیچ اتفاقی نمی‌افتد"], 0, "پرینت هر چه در گیومه باشد نشان می‌دهد."]
+      },
+      {
+        g: 0,
+        t: "متغیر: جعبه‌ی اسم‌دار",
+        go: [["تمرین: سلام پایتون", "python-0"]],
+        s: [
+          ["نیلا یک جعبه دارد. روی جعبه می‌نویسد: سیب.", "متغیر مثلِ یک جعبه است که رویش برچسبِ اسم زده‌ایم.", "متغیر یک جای نام‌دار در حافظه است؛ مثلِ پوشه‌ای که رویش برچسب زده‌ای تا بعداً پیدایش کنی."],
+          ["سه تا سیب می‌گذارد توی جعبه. یکی، دو تا، سه تا!", "علامتِ مساوی یعنی: این مقدار را بگذار داخلِ این جعبه.", "مساوی در پایتون تساویِ ریاضی نیست. یعنی «مقدارِ سمتِ راست را بگذار داخلِ اسمِ سمتِ چپ»."],
+          ["چند تا سیب داریم؟ روی جعبه را نگاه کن. سه تا!", "هر وقت اسمِ جعبه را بگویی، پایتون داخلش را نگاه می‌کند.", "به جای تکرارِ عدد، اسمش را می‌نویسی. اگر عدد عوض شود، فقط یک جا را تغییر می‌دهی."],
+          ["یک سیبِ دیگر هم آمد! حالا چهار تا داریم.", "می‌شود داخلِ جعبه را عوض کرد. مقدارِ تازه جای قبلی را می‌گیرد.", "سیب مساوی است با سیب به علاوه‌ی یک، یعنی: مقدارِ فعلی را بردار، یکی اضافه کن و دوباره همان‌جا بگذار."]
+        ],
+        m: mov({ c: PP1.crate("#c98a4b"), l: X("سیب", 0.5, CO.b), a1: PP1.apple, a2: PP1.apple, a3: PP1.apple, a4: PP1.apple, n3: X("۳", 1, CO.g), n4: X("۴", 1, CO.o) }, [{ c: [0, 0, 0, 1.25], l: [0, 0.5, 0.8, 1, 0, 1], nm: "point" }, { c: [0, 0, 0, 1.25], l: [0, 0.5, 0.8], a1: [-0.45, 0.15, 0, 1.1], a2: [0.05, 0.15, 0, 1.1], a3: [0.5, 0.15, 0, 1.1], nm: "jump", f: (o, t, u) => {
+          [o.a1, o.a2, o.a3].forEach((a, i) => {
+            const q = Math.min(1, Math.max(0, (u - i * 0.9) / 0.8));
+            a.T[1] = 0.15 + (1 - q) * 3;
+            a.T[3] = u > i * 0.9 ? 1.1 : 1e-4;
+          });
+        } }, { c: [0, 0, 0, 1.25], l: [0, 0.5, 0.8], a1: [-0.45, 0.15, 0, 1.1], a2: [0.05, 0.15, 0, 1.1], a3: [0.5, 0.15, 0, 1.1], n3: [0, 2.7, 0.3, 1, 1, 0.6], bm: "point", nm: "think" }, { c: [0, 0, 0, 1.25], l: [0, 0.5, 0.8], a1: [-0.45, 0.15, 0, 1.1], a2: [0.05, 0.15, 0, 1.1], a3: [0.5, 0.15, 0, 1.1], a4: [0, 0.62, 0, 1.1], n4: [0, 2.9, 0.3, 1, 1, 1.2], nm: "jump", bm: "jump", f: (o, t, u) => {
+          o.a4.T[1] = 0.62 + Math.max(0, 1 - u) * 3;
+        } }]),
+        code: ["apples = 3", "print(apples)", "apples = apples + 1", "print(apples)"],
+        hl: [[0], [0], [1], [2, 3]],
+        out: ["", "", "3", "3\n4"],
+        one: "متغیر یعنی جعبه‌ای با اسم.",
+        life: "امتیازِ بازی، موجودیِ حساب و اسمِ کاربر، همه داخلِ متغیر نگه داشته می‌شوند.",
+        err: "اسم را با حرفِ بزرگ و کوچکِ متفاوت نوشتن. برای پایتون Apple و apple دو جعبه‌ی جدا هستند.",
+        q: ["جعبه‌ی سن، عددِ ۷ دارد. بعد می‌نویسیم <code>age = 8</code>. حالا داخلش چیست؟", ["۷", "۸", "هم ۷ هم ۸"], 1, "مقدارِ تازه جای قبلی را می‌گیرد."]
+      },
+      {
+        g: 0,
+        t: "عدد یا نوشته؟",
+        go: [["درس: شروع پایتون", "lesson-7"], ["تمرین: سلام پایتون", "python-0"]],
+        s: [
+          ["این عددِ دو است. می‌شود با آن شمرد. این یکی، عکسِ عددِ دو است روی یک کارت.", "پایتون دو چیزِ متفاوت دارد: عدد که با آن حساب می‌کنیم، و متن که فقط نوشته است.", "نوعِ داده مهم است. شماره‌ی تلفن با این‌که از رقم ساخته شده، متن است؛ چون هیچ‌وقت آن را جمع نمی‌زنیم."],
+          ["دو تا سیب و دو تا سیبِ دیگر می‌شود چهار تا سیب.", "عدد به علاوه‌ی عدد، جمع می‌شود: دو و دو، چهار.", "وقتی هر دو طرف عدد باشند، علامتِ جمع همان جمعِ ریاضی است."],
+          ["ولی اگر دو کارت را به هم بچسبانیم، می‌شود بیست و دو!", "متن به علاوه‌ی متن، به هم می‌چسبد. دو و دو، بیست و دو دیده می‌شود.", "وقتی هر دو طرف متن باشند، همان علامت یعنی چسباندن. برای همین گاهی نتیجه‌ی عجیب می‌بینی."],
+          ["ربی بلد است کارت را به عددِ واقعی تبدیل کند. جادو!", "با دستورِ اینت، متن را به عدد تبدیل می‌کنیم.", "هر چه کاربر تایپ کند یا از فایل بخوانی، متن است. اول با اینت یا فلوت تبدیلش کن، بعد حساب کن."]
+        ],
+        m: mov({ a1: PP1.apple, a2: PP1.apple, a3: PP1.apple, a4: PP1.apple, k1: X("2", 1.1, CO.w, CO.d), k2: X("2", 1.1, CO.w, CO.d), p: X("+", 0.8, CO.y, CO.d), e: X("4", 1.1, CO.g), f2: X("22", 1.2, CO.r), mg: PP1.star }, [{ a1: [-1.5, 0.9, 0, 1.2], a2: [-0.8, 0.9, 0, 1.2], k1: [1.1, 1.3, 0, 1, 1], nm: "think" }, { a1: [-1.8, 0.9], a2: [-1.2, 0.9], p: [-0.3, 1.3, 0.2], a3: [0.5, 0.9], a4: [1.1, 0.9], e: [0, 2.8, 0.3, 1, 1, 1.3], nm: "jump" }, { k1: [-0.9, 1.6], k2: [0.9, 1.6], f2: [0, 3.1, 0.3, 1, 1, 1.5], bm: "think", nm: "think", f: (o, t, u) => {
+          const d = Math.max(0.32, 0.95 - u * 0.5);
+          o.k1.T[0] = -d;
+          o.k2.T[0] = d;
+        } }, { k1: [-1.2, 1.5], mg: [0, 1.6, 0.4, 0.9], a1: [0.9, 0.9], a2: [1.6, 0.9], bm: "wave", nm: "jump", f: (o, t, u) => {
+          o.mg.rotation.z = t * 2;
+          if (u > 1.4) o.k1.T[3] = 1e-4;
+          if (u < 1.4) o.a1.T[3] = o.a2.T[3] = 1e-4;
+        } }]),
+        code: ["print(2 + 2)", 'print("2" + "2")', 'print(int("2") + 2)'],
+        hl: [[], [0], [1], [2]],
+        out: ["", "4", "4\n22", "4\n22\n4"],
+        one: "عدد را حساب می‌کنیم، نوشته را می‌چسبانیم.",
+        life: "وقتی سایتی سنِ تو را می‌پرسد، اول متن می‌گیرد و بعد به عدد تبدیلش می‌کند.",
+        err: "جمع کردنِ متن با عدد. پایتون خطای TypeError می‌دهد.",
+        q: ['جوابِ <code>"5" + "5"</code> چیست؟', ["۱۰", "۵۵", "۲۵"], 1, "هر دو در گیومه‌اند، پس نوشته‌اند و به هم می‌چسبند."]
+      },
+      {
+        g: 0,
+        t: "اگر و وگرنه: دوراهی",
+        go: [["تمرین: شرط", "python-6"]],
+        s: [
+          ["امروز هوا چطور است؟ ربی اول نگاه می‌کند.", "برنامه گاهی باید تصمیم بگیرد. برای تصمیم، اول یک سؤالِ بله یا نه می‌پرسد.", "تصمیم در برنامه همیشه از یک سؤال با جوابِ درست یا نادرست شروع می‌شود؛ مثلاً: آیا باران می‌آید؟"],
+          ["باران می‌آید! پس چتر برمی‌داریم.", "ایف یعنی اگر. اگر جواب بله بود، کارِ زیرش انجام می‌شود.", "کارهای زیرِ ایف با چهار فاصله تو رفته‌اند. همین تورفتگی به پایتون می‌گوید کدام کارها مالِ این شرط است."],
+          ["حالا آفتاب است! چتر لازم نیست. برویم بازی!", "الس یعنی وگرنه. اگر جواب نه بود، این راه انتخاب می‌شود.", "الس شرط ندارد؛ یعنی «در همه‌ی حالت‌های دیگر». همیشه دقیقاً یکی از دو راه اجرا می‌شود."],
+          ["یک راه برای باران، یک راه برای آفتاب. هر بار فقط یکی!", "اگر بیشتر از دو حالت داری، بینشان الیف بگذار: اگر این، وگرنه اگر آن، وگرنه بقیه.", "شرط‌ها به ترتیب بررسی می‌شوند و اولین شرطِ درست برنده است. پس خاص‌ترین حالت را اول بنویس."]
+        ],
+        m: mov({ q: X("؟", 1.1, CO.y, CO.d), c: PP1.cloud, s: PP1.sun, u: PP1.umb, d1: O(0.07, CO.b), d2: O(0.07, CO.b), d3: O(0.07, CO.b), d4: O(0.07, CO.b), r1: B(0.5, 0.08, 2.2, CO.b, 0.03), r2: B(0.5, 0.08, 2.2, CO.y, 0.03) }, [{ q: [0, 2, 0.2, 1, 1], bm: "think", nm: "think" }, { c: [0, 3.3, 0, 1.1], u: [-2.1, 0.75, 1.2], d1: [-0.6, 2, 0.2], d2: [-0.2, 2, 0.2], d3: [0.3, 2, 0.2], d4: [0.8, 2, 0.2], nm: "point", f: (o, t) => {
+          [o.d1, o.d2, o.d3, o.d4].forEach((d, i) => {
+            const q = (t * 1.4 + i * 0.27) % 1;
+            d.T[1] = 2.9 - q * 2.8;
+            d.position.y = d.T[1];
+          });
+        } }, { s: [0, 2.8, 0, 1], nm: "jump", bm: "jump", f: (o, t) => {
+          o.s.rotation.z = t * 0.5;
+        } }, { c: [-1.5, 3, 0, 0.8], u: [-1.5, 0.3, 0.2, 1], s: [1.5, 2.9, 0, 0.7], r1: [-0.7, 0.05, 0.6], r2: [0.7, 0.05, 0.6], b: [0, 0, 1.6], bm: "think", f: (o, t, u, b) => {
+          o.r1.rotation.y = 0.7;
+          o.r2.rotation.y = -0.7;
+          o.s.rotation.z = t * 0.5;
+          b.T[0] = Math.sin(t * 0.9) * 0.8;
+        } }]),
+        code: ['weather = "باران"', 'if weather == "باران":', '    print("چتر بردار")', "else:", '    print("برو بازی")'],
+        hl: [[0, 1], [1, 2], [3, 4], [1, 2, 3, 4]],
+        out: ["", "چتر بردار", "برو بازی", "چتر بردار"],
+        one: "اگر این‌طور بود، این کار؛ وگرنه، آن کار.",
+        life: "ورود با رمز، تخفیفِ خرید و چراغِ راهنما همه با «اگر» کار می‌کنند.",
+        err: "نوشتنِ یک مساوی به جای دو تا. یکی یعنی «بگذار داخلِ جعبه»، دو تا یعنی «برابر هستند؟»",
+        q: ["اگر گرسنه‌ای غذا بخور، وگرنه بازی کن. تو گرسنه نیستی. چه کار می‌کنی؟", ["غذا می‌خورم", "بازی می‌کنم", "هر دو با هم"], 1, "جوابِ سؤال نه بود، پس راهِ «وگرنه»."]
+      },
+      {
+        g: 0,
+        t: "لیست: قطارِ واگن‌دار",
+        go: [["تمرین: لیست و حلقه", "python-1"]],
+        s: [
+          ["این یک قطار است. هر واگن یک میوه دارد.", "لیست یعنی چند چیز پشتِ سرِ هم، داخلِ یک متغیر؛ مثلِ واگن‌های یک قطار.", "به جای ساختنِ سی متغیر برای سی دانش‌آموز، یک لیست می‌سازی که همه را به ترتیب نگه می‌دارد."],
+          ["شماره‌ی واگن‌ها از صفر شروع می‌شود. صفر، یک، دو!", "شماره‌ی اولین واگن صفر است، نه یک. این مهم‌ترین چیزی است که باید یادت بماند.", "شماره یعنی فاصله از اول. اولی هیچ فاصله‌ای ندارد، پس صفر است."],
+          ["واگنِ شماره‌ی یک را باز کن. توی آن پرتقال است!", "با کروشه و شماره، یکی از آن‌ها را برمی‌داریم.", "اگر شماره‌ای بدهی که وجود ندارد، خطای IndexError می‌گیری. شماره‌ی منفیِ یک، آخرین عضو است."],
+          ["یک واگنِ تازه آمد و به قطار وصل شد. تق!", "با اپند، یک چیزِ تازه به آخرِ لیست اضافه می‌شود.", "لیست زنده است: می‌شود اضافه کرد، حذف کرد و مرتب کرد. اپند همیشه به آخر اضافه می‌کند."]
+        ],
+        m: mov({ lo: PP1.loco, w0: PP1.wagon(CO.b), w1: PP1.wagon(CO.g), w2: PP1.wagon("#8a5cf0"), w3: PP1.wagon(CO.o), a: PP1.apple, o1: PP1.orange, a2: PP1.apple, o3: PP1.orange, n0: X("0", 0.55, CO.y, CO.d), n1: X("1", 0.55, CO.y, CO.d), n2: X("2", 0.55, CO.y, CO.d), n3: X("3", 0.55, CO.y, CO.d) }, [0, 1, 2, 3].map((s) => {
+          const X0 = [0.75, -0.35, -1.45], f = { lo: [1.9, 0, 0], w0: [X0[0], 0, 0], w1: [X0[1], 0, 0], w2: [X0[2], 0, 0], a: [X0[0], 0.85, 0, 0.85], o1: [X0[1], 0.85, 0, 0.85], a2: [X0[2], 0.85, 0, 0.85], n: [-3.1, 0, 1.4], b: [3.1, 0, 1.4], nm: s ? "point" : "wave" };
+          if (s) Object.assign(f, { n0: [X0[0], 2.2, 0.3], n1: [X0[1], 2.2, 0.3], n2: [X0[2], 2.2, 0.3] });
+          if (s === 0) f.f = (o, t, u) => {
+            const d = -Math.max(0, 1 - u * 0.6) * 5;
+            for (const q of ["lo", "w0", "w1", "w2", "a", "o1", "a2"]) o[q].T[0] += d;
+          };
+          if (s === 2) {
+            f.o1 = [X0[1], 1.15, 0.5, 1.3, 1];
+            f.n1 = [X0[1], 2.75, 0.3, 1.2];
+            f.nm = "jump";
+          }
+          if (s === 3) {
+            for (const q of ["lo", "w0", "w1", "w2", "a", "o1", "a2", "n0", "n1", "n2"]) f[q] = [f[q][0] + 0.45, ...f[q].slice(1)];
+            f.w3 = [-2.1, 0, 0];
+            f.o3 = [-2.1, 0.85, 0, 0.85];
+            f.n3 = [-2.1, 2.2, 0.3, 1, 0, 1.6];
+            f.n = [-3.3, 0, 1.9];
+            f.bm = "jump";
+            f.f = (o, t, u) => {
+              const d = -Math.max(0, 1 - u * 0.7) * 3;
+              o.w3.T[0] += d;
+              o.o3.T[0] += d;
+            };
+          }
+          return f;
+        })),
+        code: ['train = ["سیب", "پرتقال", "سیب"]', "print(train[0])", "print(train[1])", 'train.append("پرتقال")', "print(len(train))"],
+        hl: [[0], [1], [2], [3, 4]],
+        out: ["", "سیب", "سیب\nپرتقال", "سیب\nپرتقال\n4"],
+        one: "لیست یعنی قطاری از چیزها؛ شماره‌ها از صفر.",
+        life: "فهرستِ خرید، لیستِ پخشِ آهنگ و مخاطب‌های گوشی، همه لیست‌اند.",
+        err: "برداشتنِ عضوِ اول با شماره‌ی یک. شماره‌ی اولی صفر است.",
+        q: ["قطار: گربه، سگ، خرگوش. واگنِ شماره‌ی صفر کدام است؟", ["گربه", "سگ", "خرگوش"], 0, "شمردن از صفر شروع می‌شود، پس اولی صفر است."]
+      },
+      {
+        g: 0,
+        t: "حلقه‌ی for: یک کار برای همه",
+        go: [["تمرین: لیست و حلقه", "python-1"]],
+        s: [
+          ["چهار حیوانِ گرسنه داریم! ربی باید به همه سیب بدهد.", "اگر بخواهی یک کار را برای صد نفر تکرار کنی، صد بار ننویس.", "تکرارِ دستی هم خسته‌کننده است هم پر از اشتباه. کامپیوتر عاشقِ تکرار است."],
+          ["یکی برای گربه. یکی برای سگ. یکی برای گربه. یکی برای سگ.", "فور یعنی: برای هر کدام از این‌ها، این کار را بکن.", "فور هر بار یک عضوِ لیست را برمی‌دارد، داخلِ متغیر می‌گذارد و کارهای تورفته را با همان اجرا می‌کند."],
+          ["همه سیب گرفتند! کار تمام شد. ربی یک بار گفت و چهار بار انجام داد.", "وقتی لیست تمام شد، حلقه هم خودش تمام می‌شود.", "چه چهار عضو باشد چه چهار میلیون، کد همان دو خط است. این قدرتِ حلقه است."],
+          ["می‌توانی بگویی: ده بار بپر! یک، دو، سه...", "با رنج می‌گوییم چند بار. رنجِ سه یعنی: صفر، یک، دو.", "رنج تا خودِ عددِ آخر نمی‌رود. رنجِ سه سه بار اجرا می‌شود، ولی عددهایش صفر تا دو است."]
+        ],
+        m: (k) => {
+          const A = mov({ a1: PP1.apple, a2: PP1.apple, a3: PP1.apple, a4: PP1.apple, c: X("۰", 1, CO.y, CO.d) }, [{ a1: [9, 0], b: [2.9, 0, 1.2], nm: "think" }, { a1: [-1.8, 0, 0.9, 0.8], a2: [-0.6, 0, 0.9, 0.8], a3: [0.6, 0, 0.9, 0.8], a4: [1.8, 0, 0.9, 0.8], bm: "point", f: (o, t, u, b) => {
+            const j = Math.min(4, u / 1);
+            b.T[0] = -2.1 + j * 1.2;
+            b.T[2] = 2;
+            [o.a1, o.a2, o.a3, o.a4].forEach((a, i) => a.T[3] = j > i + 0.45 ? 0.8 : 1e-4);
+          } }, { a1: [-1.8, 0, 0.9, 0.8], a2: [-0.6, 0, 0.9, 0.8], a3: [0.6, 0, 0.9, 0.8], a4: [1.8, 0, 0.9, 0.8], nm: "jump", bm: "jump" }, { c: [0, 3.3, 0.3], b: [0, 0, 0.8, 1.4], bm: "jump", nm: "jump", n: [-2.6, 0, 1] }])(k), P2 = [k.pet(1, "#ff9d5c"), k.pet(0, "#d9a066"), k.pet(1, "#aab4d6"), k.pet(0, "#8a5a3c")];
+          return (s, t, u) => {
+            A(s, t, u);
+            P2.forEach((p, i) => k.at(p, -1.8 + i * 1.2, 0.5 + (s === 2 ? Math.abs(Math.sin(t * 5 + i)) * 0.3 : 0), -0.3, s < 3 ? 1 : 0));
+          };
+        },
+        code: ['animals = ["گربه", "سگ", "گربه", "سگ"]', "for a in animals:", '    print("سیب برای", a)', "", "for i in range(3):", '    print("پرش", i)'],
+        hl: [[0], [1, 2], [1, 2], [4, 5]],
+        out: ["", "سیب برای گربه\nسیب برای سگ\nسیب برای گربه\nسیب برای سگ", "سیب برای گربه\nسیب برای سگ\nسیب برای گربه\nسیب برای سگ", "سیب برای گربه\nسیب برای سگ\nسیب برای گربه\nسیب برای سگ\nپرش 0\nپرش 1\nپرش 2"],
+        one: "یک بار بگو، برای همه انجام بده.",
+        life: "فرستادنِ یک پیام برای همه‌ی مشتری‌ها یا تغییرِ اندازه‌ی هزار عکس.",
+        err: "فراموش کردنِ تورفتگی. کاری که تو نرفته باشد، تکرار نمی‌شود.",
+        q: ["پنج گلدان داریم. می‌گوییم: برای هر گلدان، آب بده. چند بار آب می‌دهیم؟", ["یک بار", "پنج بار", "ده بار"], 1, "برای هر گلدان یک بار؛ پنج گلدان، پنج بار."]
+      },
+      {
+        g: 0,
+        t: "جمع زدن در حلقه: قلک",
+        go: [["تمرین: لیست و حلقه", "python-1"], ["تمرین: شمردن حرف", "python-25"]],
+        s: [
+          ["این قلک خالی است. توی آن صفر سکه است.", "برای جمع زدن، اول یک جعبه با مقدارِ صفر می‌سازیم.", "الگوی جمع زدن سه قدم دارد و همیشه یکی است. قدمِ اول: شروع از صفر، قبل از حلقه."],
+          ["یک سکه انداختیم. جیرینگ! حالا بیشتر شد.", "داخلِ حلقه، هر سکه را به جمعِ قبلی اضافه می‌کنیم.", "قدمِ دوم: داخلِ حلقه، مقدارِ تازه به جمع اضافه می‌شود. علامتِ مثبت‌مساوی یعنی اضافه کن به همان."],
+          ["باز هم! جیرینگ، جیرینگ! قلک پرتر و پرتر می‌شود.", "جمع در هر دور بزرگ‌تر می‌شود: دو، بعد پنج، بعد نُه.", "مقدارِ جمع بعد از هر دور: دو، پنج، نُه. اگر گیج شدی، همین را روی کاغذ بنویس یا اجرای آهسته را بزن."],
+          ["تمام شد! قلک را باز می‌کنیم. نُه تا سکه داریم!", "بعد از حلقه، جعبه جوابِ نهایی را دارد.", "قدمِ سوم: بعد از حلقه، نتیجه را نشان بده. شمردن، میانگین و بیشترین هم با همین الگو ساخته می‌شوند."]
+        ],
+        m: mov({ p: PP1.pig, c1: PP1.coin, c2: PP1.coin, c3: PP1.coin, n0: X("۰", 1, CO.w, CO.d), n1: X("۲", 1, CO.y, CO.d), n2: X("۵", 1, CO.y, CO.d), n3: X("۹", 1.2, CO.g) }, [{ p: [0, 0, 0, 1.25], n0: [0, 3.1, 0.3], nm: "think" }, { p: [0, 0, 0, 1.25], c1: [0, 3, 0, 1.3], n1: [1.6, 2.6, 0.3, 1, 0, 1.3], nm: "jump", f: (o, t, u) => {
+          o.c1.T[1] = Math.max(1.5, 3.6 - u * 1.7);
+          if (u > 1.3) o.c1.T[3] = 1e-4;
+          o.c1.rotation.y = t * 6;
+        } }, { p: [0, 0, 0, 1.25], c1: [0, 3, 0, 1.3], c2: [0, 3, 0, 1.3], n2: [1.6, 2.6, 0.3, 1, 1], nm: "jump", bm: "point", f: (o, t, u) => {
+          [o.c1, o.c2].forEach((c, i) => {
+            const q = (u * 0.8 + i * 0.5) % 1;
+            c.T[1] = 3.5 - q * 2;
+            c.position.y = c.T[1];
+            c.rotation.y = t * 6;
+          });
+        } }, { p: [0, 0, 0, 1.25], n3: [0, 3.2, 0.3, 1, 1], c1: [-1.4, 0.3, 0.8, 1.2], c2: [1.4, 0.3, 0.8, 1.2], c3: [0, 0.3, 1.4, 1.2], nm: "jump", bm: "jump" }]),
+        code: ["coins = [2, 3, 4]", "total = 0", "for c in coins:", "    total += c", "print(total)"],
+        hl: [[1], [2, 3], [2, 3], [4]],
+        out: ["", "", "", "9"],
+        one: "از صفر شروع کن، هر بار اضافه کن، آخر نگاه کن.",
+        life: "جمعِ صورت‌حساب، شمارشِ رأی و مسافتِ کلِ یک هفته.",
+        err: "گذاشتنِ <code>total = 0</code> داخلِ حلقه. هر بار قلک خالی می‌شود!",
+        q: ["قلک صفر دارد. اول ۱ سکه، بعد ۴ سکه می‌اندازیم. چند تا شد؟", ["۴", "۵", "۱۴"], 1, "صفر، بعد یک، بعد پنج."]
+      },
+      {
+        g: 0,
+        t: "حلقه‌ی while: تا وقتی که",
+        go: [["تمرین: حدس عدد", "python-9"]],
+        s: [
+          ["لیوان خالی است. می‌خواهیم پرش کنیم.", "گاهی نمی‌دانی چند بار باید تکرار کنی؛ فقط می‌دانی کی باید بایستی.", "فور برای وقتی است که تعداد معلوم است. وایل برای وقتی که فقط شرطِ ادامه را می‌دانی."],
+          ["تا وقتی پر نشده، آب بریز. بریز، بریز، بریز...", "وایل یعنی: تا وقتی که این درست است، ادامه بده.", "قبل از هر دور، شرط دوباره بررسی می‌شود. اگر درست بود، یک دورِ دیگر."],
+          ["پر شد! بس است. ربی می‌ایستد.", "وقتی شرط دیگر درست نباشد، حلقه می‌ایستد.", "همین که شرط نادرست شد، برنامه از حلقه بیرون می‌آید و به خطِ بعد می‌رود."],
+          ["وای! اگر یادمان برود بس کنیم، همه‌جا خیس می‌شود!", "اگر شرط هیچ‌وقت عوض نشود، حلقه تا ابد می‌چرخد. به آن حلقه‌ی بی‌پایان می‌گویند.", "همیشه بپرس: چه چیزی داخلِ حلقه شرط را بالاخره نادرست می‌کند؟ اگر جوابی نداری، حلقه‌ی بی‌پایان ساخته‌ای."]
+        ],
+        m: mov({ g: PP1.glass, w: PP1.water, d: O(0.13, "#3f8cff"), d2: O(0.13, "#3f8cff"), no: X("بس!", 0.7, CO.g), f1: (k) => k.cyl(1.9, 2, 0.08, k.mat("#3f8cff")), oh: X("!", 1.1, CO.r) }, [{ g: [0, 0, 0, 1.5], nm: "point" }, { g: [0, 0, 0, 1.5], w: [0, 0.05, 0, 1.5], d: [0, 3.5, 0], d2: [0, 3.5, 0], bm: "point", f: (o, t, u) => {
+          o.w.sy = Math.min(1.35, 0.12 + u * 0.28);
+          [o.d, o.d2].forEach((d, i) => {
+            const q = (t * 1.3 + i * 0.5) % 1;
+            d.T[1] = 3.9 - q * 2.6;
+            d.position.y = d.T[1];
+          });
+        } }, { g: [0, 0, 0, 1.5], w: [0, 0.05, 0, 1.5], no: [0, 3.3, 0.3], bm: "jump", nm: "jump", f: (o) => {
+          o.w.sy = 1.35;
+        } }, { g: [0, 0, 0, 1.5], w: [0, 0.05, 0, 1.5], f1: [0, 0.05, 0.3], d: [0, 3.5, 0], d2: [0, 3.5, 0], oh: [1.7, 2.9, 0.3, 1, 1], nm: "sad", bm: "sad", f: (o, t, u) => {
+          o.w.sy = 1.45;
+          o.f1.T[3] = Math.min(1.3, 0.3 + u * 0.3);
+          [o.d, o.d2].forEach((d, i) => {
+            const q = (t * 2 + i * 0.5) % 1;
+            d.T[1] = 3.9 - q * 2;
+            d.position.y = d.T[1];
+          });
+        } }]),
+        code: ["water = 0", "while water < 5:", "    water += 1", '    print("آب:", water)', 'print("پر شد")'],
+        hl: [[0], [1, 2, 3], [4], [1, 2]],
+        out: ["", "آب: 1\nآب: 2\nآب: 3", "آب: 1\nآب: 2\nآب: 3\nآب: 4\nآب: 5\nپر شد", ""],
+        one: "تا وقتی که لازم است ادامه بده، بعد بایست.",
+        life: "بازی تا وقتی جان داری ادامه دارد؛ دستگاه تا وقتی رمز غلط است دوباره می‌پرسد.",
+        err: "فراموش کردنِ تغییر دادنِ شرط داخلِ حلقه.",
+        q: ["تا وقتی اتاق به‌هم‌ریخته است، جمع کن. کی می‌ایستی؟", ["بعد از دقیقاً سه بار", "وقتی اتاق مرتب شد", "هیچ‌وقت"], 1, "وقتی شرط دیگر درست نباشد، حلقه تمام می‌شود."]
+      },
+      {
+        g: 0,
+        t: "تابع: ماشینِ آبمیوه‌گیری",
+        go: [["تمرین: تابع", "python-2"]],
+        s: [
+          ["این یک ماشین است. میوه می‌اندازی، آبمیوه می‌دهد!", "تابع یک ماشینِ کوچک است: چیزی به آن می‌دهی، کاری می‌کند و نتیجه را پس می‌دهد.", "تابع یک تکه کد با اسم است. یک بار می‌نویسی و هر جا لازم شد صدایش می‌زنی."],
+          ["سیب انداختیم. ژیژژژ! آبِ سیب آمد!", "چیزی که به تابع می‌دهی ورودی نام دارد. چیزی که پس می‌دهد خروجی است و با ریترن می‌آید.", "ریترن نتیجه را به جایی که تابع را صدا زده‌ای برمی‌گرداند. پرینت فقط نشان می‌دهد؛ این دو یکی نیستند."],
+          ["حالا پرتقال! ژیژژژ! آبِ پرتقال آمد! همان ماشین بود.", "با یک تابع و ورودیِ متفاوت، نتیجه‌ی متفاوت می‌گیری.", "خودِ کد عوض نشد، فقط ورودی عوض شد. این یعنی کمتر نوشتن و کمتر اشتباه کردن."],
+          ["لازم نیست بدانی توی ماشین چه خبر است. فقط دکمه را بزن!", "اول با دِف تابع را می‌سازیم، بعد با اسمش صدایش می‌زنیم. تا صدایش نزنی، هیچ کاری نمی‌کند.", "برنامه‌های بزرگ از صدها تابعِ کوچک ساخته شده‌اند. هر تابعِ خوب فقط یک کار می‌کند و اسمش همان کار را می‌گوید."]
+        ],
+        m: mov({ h: PP1.mach, a: PP1.apple, o1: PP1.orange, j1: PP1.juice(CO.r), j2: PP1.juice("#ff9320"), l: X("juice", 0.5, CO.y, CO.d) }, [{ h: [0, 0, 0, 1.2], l: [0, 1.45, 0.9], nm: "point" }, { h: [0, 0, 0, 1.2], l: [0, 1.45, 0.9], a: [0, 3.4, 0, 1.1], j1: [0.7, 0, 1.5, 1.2, 0, 2], nm: "jump", f: (o, t, u) => {
+          o.a.T[1] = Math.max(1.5, 3.9 - u * 1.6);
+          if (u > 1.5) o.a.T[3] = 1e-4;
+          if (u > 1.3 && u < 2.3) o.h.rotation.z = Math.sin(t * 40) * 0.03;
+          else o.h.rotation.z = 0;
+        } }, { h: [0, 0, 0, 1.2], l: [0, 1.45, 0.9], o1: [0, 3.4, 0, 1.1], j1: [-0.3, 0, 1.6, 1.1], j2: [0.7, 0, 1.5, 1.2, 0, 2], nm: "jump", f: (o, t, u) => {
+          o.o1.T[1] = Math.max(1.5, 3.9 - u * 1.6);
+          if (u > 1.5) o.o1.T[3] = 1e-4;
+          if (u > 1.3 && u < 2.3) o.h.rotation.z = Math.sin(t * 40) * 0.03;
+          else o.h.rotation.z = 0;
+        } }, { h: [0, 0, 0, 1.2], l: [0, 1.45, 0.9], j1: [-0.6, 0, 1.5, 1.2], j2: [0.6, 0, 1.5, 1.2], nm: "jump", bm: "jump" }]),
+        code: ["def juice(fruit):", '    return "آب " + fruit', "", 'print(juice("سیب"))', 'print(juice("پرتقال"))'],
+        hl: [[0, 1], [3, 1], [4, 1], [0, 1, 3, 4]],
+        out: ["", "آب سیب", "آب سیب\nآب پرتقال", "آب سیب\nآب پرتقال"],
+        one: "تابع ماشینی است که چیزی می‌گیرد و چیزی می‌دهد.",
+        life: "ماشینِ لباسشویی هم تابع است: لباسِ کثیف می‌گیرد، لباسِ تمیز می‌دهد.",
+        err: "ساختنِ تابع و فراموش کردنِ صدا زدنش با پرانتز.",
+        q: ["ماشینِ دوبرابرکن داریم. عددِ ۴ را به آن می‌دهیم. چه می‌دهد؟", ["۴", "۸", "۲"], 1, "چهار وارد شد، دو برابرش هشت بیرون آمد."]
+      },
+      {
+        g: 0,
+        t: "دیکشنری: کمدهای اسم‌دار",
+        go: [["تمرین: دیکشنری و شمردن", "python-8"]],
+        s: [
+          ["این‌جا سه کمد است. روی هر کمد یک اسم نوشته.", "دیکشنری مثلِ یک ردیف کمد است که روی هر کدام اسم دارد، نه شماره.", "لیست را با شماره می‌گردیم و دیکشنری را با اسم. مثلِ دفترچه تلفن: اسم را می‌دانی، شماره را پیدا می‌کنی."],
+          ["کمدِ نیلا را باز کن. توی آن توپ است!", "به اسمِ روی کمد می‌گویند کلید و به چیزِ داخلش مقدار.", "با کلید مستقیم به مقدار می‌رسی؛ لازم نیست همه را بگردی. برای همین حتی با یک میلیون عضو هم سریع است."],
+          ["یک کمدِ تازه برای ربی! حالا ربی هم کمد دارد.", "اگر کلیدِ تازه بنویسی، کمدِ تازه ساخته می‌شود.", "نوشتن روی کلیدِ موجود، مقدارش را عوض می‌کند؛ نوشتن روی کلیدِ تازه، آن را می‌سازد. کلیدها تکراری نمی‌شوند."],
+          ["کمدِ پیشی کجاست؟ نداریم! پس باز نمی‌شود.", "اگر کلیدی را بخواهی که نیست، خطا می‌گیری. با گِت می‌شود آرام پرسید.", "گِت به جای خطا، مقدارِ پیش‌فرض می‌دهد. وقتی مطمئن نیستی کلید وجود دارد، از گِت استفاده کن."]
+        ],
+        m: mov({ d1: PP1.door(CO.b, "نیلا"), d2: PP1.door(CO.g, "آرش"), d3: PP1.door("#8a5cf0", "سارا"), d4: PP1.door(CO.o, "ربی"), b1: O(0.35, CO.r), q: X("پیشی؟", 0.6, CO.y, CO.d), x: X("نیست", 0.6, CO.r) }, [{ d1: [-1.3, 0, 0, 1.15], d2: [0, 0, 0, 1.15], d3: [1.3, 0, 0, 1.15], nm: "wave" }, { d1: [-1.3, 0, 0, 1.15], d2: [0, 0, 0, 1.15], d3: [1.3, 0, 0, 1.15], b1: [-1.3, 2.4, 0.6, 1, 1], nm: "jump" }, { d1: [-1.95, 0, 0, 1.05], d2: [-0.65, 0, 0, 1.05], d3: [0.65, 0, 0, 1.05], d4: [1.95, 0, 0, 1.05, 0, 0.6], bm: "jump", b: [3.2, 0, 1.5] }, { d1: [-1.95, 0, 0, 1.05], d2: [-0.65, 0, 0, 1.05], d3: [0.65, 0, 0, 1.05], d4: [1.95, 0, 0, 1.05], q: [-0.5, 2.9, 0.4, 1, 1], x: [1.3, 2.9, 0.4, 1, 0, 1.5], nm: "think", bm: "think", b: [3.2, 0, 1.5] }]),
+        code: ['box = {"نیلا": "توپ", "آرش": "کتاب"}', 'print(box["نیلا"])', 'box["ربی"] = "آچار"', 'print(box.get("پیشی", "نیست"))'],
+        hl: [[0], [1], [2], [3]],
+        out: ["", "توپ", "توپ", "توپ\nنیست"],
+        one: "اسم را بگو، چیزش را بگیر.",
+        life: "دفترچه تلفن، فهرستِ قیمت‌ها و پروفایلِ کاربر.",
+        err: "نوشتنِ کلید با املای کمی متفاوت. باید دقیقاً همان باشد.",
+        q: ["کمدها: سیب ← قرمز، موز ← زرد. کمدِ موز را باز می‌کنیم. چه می‌بینیم؟", ["قرمز", "زرد", "سیب"], 1, "کلید موز است و مقدارش زرد."]
+      },
+      {
+        g: 0,
+        t: "باگ: سوسکِ کوچولوی کد",
+        go: [["درس: خطایابی مثل کارآگاه", "pro-3"], ["تمرین: کارآگاه خطا", "python-52"]],
+        s: [
+          ["وای! یک سوسکِ کوچولو رفته توی کارِ ربی. به آن می‌گویند باگ.", "باگ یعنی یک اشتباه در برنامه. همه باگ دارند، حتی بهترین برنامه‌نویس‌ها.", "باگ یعنی فاصله‌ی بینِ چیزی که می‌خواستی و چیزی که نوشته‌ای. پیدا کردنش نصفِ کارِ برنامه‌نویسی است."],
+          ["ربی می‌ایستد و می‌گوید: این‌جا یک چیزی اشتباه است!", "پیامِ قرمز دعوا نیست، کمک است. می‌گوید کدام خط و چه مشکلی.", "پیام را از آخر بخوان: خطِ آخر نوعِ خطا را می‌گوید و کمی بالاتر شماره‌ی خط را."],
+          ["نیلا با ذره‌بین نگاه می‌کند. پیدا شد! یک حرف جا مانده بود.", "همان خط را آرام بخوان. معمولاً یک حرف، گیومه یا پرانتز جا مانده.", "فقط همان خط و خطِ قبلی‌اش را نگاه کن. یک تغییر بده، اجرا کن، نتیجه را ببین."],
+          ["درستش کردیم! سوسک رفت. هورا!", "هر باگی که درست می‌کنی، یک چیزِ تازه یاد گرفته‌ای.", "باگ را یادداشت کن. دفعه‌ی بعد همان را در ده ثانیه پیدا می‌کنی؛ تجربه دقیقاً همین است."]
+        ],
+        m: mov({ b1: PP1.bugg, w: X("prnt(...)", 0.68, CO.w, CO.d), e: X("خطا: خط ۱", 0.55, CO.r), g: (k) => {
+          const r = k.tor(0.5, 0.09, CO.s), h = k.cyl(0.07, 0.07, 0.8, CO.d);
+          h.rotation.z = 0.8;
+          return G2(k, [r, 0, 0], [h, 0.62, -0.6]);
+        }, ok: X("print(...)", 0.68, CO.g) }, [{ w: [0, 2.4, 0], b1: [0, 0, 0.8, 1.3], nm: "sad", bm: "sad", f: (o, t) => {
+          o.b1.T[0] = Math.sin(t * 1.2) * 1.4;
+          o.b1.rotation.y = Math.cos(t * 1.2) > 0 ? 0 : Math.PI;
+        } }, { w: [0, 2.4, 0], e: [0, 1.3, 0.4, 1, 1], b1: [-1.6, 0.2, 0.6], bm: "point", nm: "think" }, { w: [0, 2.2, 0], g: [-0.9, 2.2, 0.7, 1.1], nm: "point", f: (o, t) => {
+          o.g.T[0] = Math.sin(t * 1.1) * 0.9;
+        } }, { ok: [0, 2.3, 0.2, 1, 1], b1: [0, 0, 1, 0.9], nm: "jump", bm: "jump", f: (o, t, u) => {
+          o.b1.T[0] = u * 2.6;
+          if (u > 2) o.b1.T[3] = 1e-4;
+        } }]),
+        code: ['prnt("سلام")      # غلط', 'print("سلام")     # درست'],
+        hl: [[0], [0], [0], [1]],
+        out: ["", "NameError: name 'prnt' is not defined", "NameError: name 'prnt' is not defined", "سلام"],
+        one: "باگ عیب نیست؛ پیدایش کن و درستش کن.",
+        life: "به‌روزرسانیِ اپ‌های گوشی بیشترِ وقت‌ها برای درست کردنِ باگ است.",
+        err: "نخواندنِ پیامِ خطا و عوض کردنِ چند چیز با هم.",
+        q: ["کامپیوتر پیامِ خطا داد. اول چه کار کنیم؟", ["گریه کنیم", "پیام را بخوانیم", "کامپیوتر را خاموش کنیم"], 1, "پیامِ خطا می‌گوید مشکل کجاست."]
+      },
+      {
+        g: 1,
+        t: "یادگیری از مثال: سیب یا پرتقال؟",
+        go: [["درس: هوش مصنوعی چیست؟", "lesson-1"], ["مدل خودت را آموزش بده", "cam"]],
+        s: [
+          ["ربی تا حالا میوه ندیده. نمی‌داند سیب چیست.", "مدلِ هوش مصنوعی در شروع هیچ چیز نمی‌داند؛ مثلِ یک نوزاد.", "هیچ‌کس قانونِ «سیب چیست» را برای مدل نمی‌نویسد. مدل در شروع فقط عددهای تصادفی دارد."],
+          ["نیلا نشانش می‌دهد: این سیب است. این پرتقال است. این سیب است.", "به جای نوشتنِ قانون، مثال نشان می‌دهیم و اسمِ هر کدام را می‌گوییم. به این اسم‌ها برچسب می‌گویند.", "فرقِ اصلی با برنامه‌نویسیِ معمولی همین است: قانون نمی‌نویسیم، مثالِ برچسب‌دار می‌دهیم تا الگو را خودش پیدا کند."],
+          ["ربی فهمید! قرمز باشد، سیب. نارنجی باشد، پرتقال.", "مدل خودش می‌فهمد چه چیزی مهم است: رنگ، شکل یا اندازه.", "مدل ویژگی‌هایی را پیدا می‌کند که برچسب‌ها را از هم جدا می‌کند؛ گاهی چیزهایی که ما اصلاً به آن‌ها فکر نکرده‌ایم."],
+          ["حالا یک میوه‌ی تازه! ربی می‌گوید: سیب! آفرین!", "یادگیریِ واقعی یعنی جواب دادن به چیزی که قبلاً ندیده.", "ارزشِ مدل در همین است: تعمیم. اگر فقط مثال‌های قبلی را بلد باشد، حفظ کرده، نه یاد گرفته."],
+          ["این چیست؟ سیبِ سبز! ربی گیج شد. آخر سیبِ سبز ندیده بود.", "اگر فقط سیبِ قرمز نشان داده باشی، سیبِ سبز را نمی‌شناسد. مثال‌ها باید متنوع باشند.", "مدل به اندازه‌ی داده‌اش خوب است. داده‌ی یک‌طرفه، مدلِ یک‌طرفه می‌سازد. پس همیشه بپرس: چه چیزی را نشانش نداده‌ایم؟"]
+        ],
+        m: mov({ q: X("؟", 1, CO.y, CO.d), a: PP1.apple, a2: PP1.apple, o1: PP1.orange, la: X("سیب", 0.5, CO.r), lo: X("پرتقال", 0.5, CO.o), la2: X("سیب", 0.5, CO.r), r: O(0.3, CO.r), g: O(0.3, "#ff9320"), ga: (k) => G2(k, [k.ball(0.3, "#5fbf3a"), 0, 0.3], [k.cyl(0.03, 0.03, 0.18, "#6b3a12"), 0, 0.66]), ok: X("سیب!", 0.7, CO.g) }, [{ q: [1.9, 2.9, 0.4, 1, 1], a: [-0.8, 0.9, 0, 1.5], o1: [0.6, 0.9, 0, 1.5], b: [2.6, 0, 0.8, 1.2], bm: "think" }, { a: [-1.4, 0.9, 0, 1.3], o1: [0, 0.9, 0, 1.3], a2: [1.4, 0.9, 0, 1.3], la: [-1.4, 2.3, 0.3, 1, 0, 0.4], lo: [0, 2.3, 0.3, 1, 0, 1.3], la2: [1.4, 2.3, 0.3, 1, 0, 2.2], nm: "point", bm: "think", b: [3.2, 0, 1.2] }, { r: [-0.9, 2.6, 0], la: [-0.9, 1.7, 0.2], g: [0.9, 2.6, 0], lo: [0.9, 1.7, 0.2], bm: "jump" }, { a: [0, 0.8, 0.3, 1.7], ok: [1.5, 2.9, 0.4, 1, 0, 1.2], nm: "point", bm: "jump", b: [2.7, 0, 1] }, { ga: [0, 0.8, 0.3, 1.7], q: [1.7, 2.9, 0.4, 1, 1], nm: "think", bm: "sad", b: [2.7, 0, 1] }]),
+        one: "هوش مصنوعی از مثال یاد می‌گیرد، مثلِ خودِ ما.",
+        life: "گوشی با دیدنِ هزاران چهره، صورتِ تو را می‌شناسد و ایمیلِ تبلیغاتی را جدا می‌کند.",
+        err: "فکر کنیم هوش مصنوعی مثلِ آدم «می‌فهمد». فقط الگو پیدا کرده.",
+        q: ["می‌خواهیم ربی گربه را بشناسد. چه کار کنیم؟", ["عکسِ گربه‌های زیاد و جورواجور نشانش بدهیم", "فقط یک عکس نشانش بدهیم", "به او شیر بدهیم"], 0, "مثالِ زیاد و متنوع، یادگیریِ بهتر."]
+      },
+      {
+        g: 1,
+        t: "کامپیوتر چطور می‌بیند؟",
+        go: [["پروژه: رقم‌خوان", "big-3"], ["مدل خودت را آموزش بده", "cam"]],
+        s: [
+          ["این یک صورتِ خندان است. تو زود فهمیدی!", "ما یک عکس را یک‌جا می‌بینیم. ولی کامپیوتر این‌طور نمی‌بیند.", "مغزِ ما میلیون‌ها سال تمرینِ دیدن دارد. کامپیوتر فقط عدد می‌بیند."],
+          ["بیا نزدیک‌تر! عکس از خانه‌های کوچک ساخته شده، مثلِ کاشی.", "هر عکس از مربع‌های ریزی ساخته شده که پیکسل نام دارند.", "یک عکسِ معمولیِ گوشی بیش از ده میلیون پیکسل دارد."],
+          ["هر خانه یک عدد دارد. روشن، عددِ بزرگ. تاریک، عددِ کوچک.", "هر پیکسل برای کامپیوتر یک عدد است. عکس یعنی جدولی از عدد.", "در عکسِ رنگی، هر پیکسل سه عدد دارد: قرمز، سبز و آبی؛ هر کدام از صفر تا دویست و پنجاه و پنج."],
+          ["ربی اول خط‌ها را پیدا می‌کند، بعد چشم و لب، بعد می‌گوید: خندان!", "مدل اول لبه‌ها را پیدا می‌کند، بعد شکل‌ها، بعد کلِ چیز را.", "لایه‌های اول لبه می‌بینند، لایه‌های میانی شکل و لایه‌های آخر مفهوم. کسی این ترتیب را برنامه‌نویسی نکرده؛ در آموزش پیدا شده."]
+        ],
+        m: (k) => {
+          const A = mov({ l1: X("خندان!", 0.7, CO.g) }, [{ l1: [9, 9], nm: "jump" }, { nm: "point" }, { bm: "think" }, { l1: [0, 4.15, 0.4, 1, 1, 1.8], bm: "jump", nm: "jump" }])(k), F = ["01111110", "11111111", "11011011", "11111111", "10111101", "11000011", "11111111", "01111110"], Q = [];
+          F.forEach((r, y) => [...r].forEach((c, x) => {
+            const face = c === "1", o = k.box(0.34, 0.34, 0.2, k.mat(CO.y), 0.04);
+            Q.push({ o, x, y, c: face ? CO.y : y > 1 && y < 6 && x > 0 && x < 7 ? CO.d : "#dfe6ff", e: !face && y > 1 && y < 6 && x > 0 && x < 7 });
+          }));
+          const N2 = [...Array(10)].map((_, i) => {
+            const t = TX(k, String([12, 240, 8, 255, 31, 198, 77, 5, 222, 140][i]), 0.3, "#fff", CO.b);
+            return t;
+          }), C2 = new T.Color();
+          return (s, t, u) => {
+            A(s, t, u);
+            const g2 = s === 0 ? 0.345 : s === 1 ? 0.345 + Math.min(0.1, u * 0.06) : 0.44;
+            Q.forEach((q) => {
+              k.at(q.o, (q.x - 3.5) * g2, 3.55 - q.y * g2, 0, s === 0 ? 1.02 : 1);
+              q.o.material.color.lerp(C2.set(s === 2 ? q.c === CO.d ? "#1a2038" : q.c === CO.y ? "#c9d1ee" : "#f2f4ff" : s === 3 && !q.e ? u > 1.4 ? q.c : "#c9d1ee" : s === 3 ? CO.o : q.c), 0.12);
+            });
+            N2.forEach((n, i) => k.at(n, (i * 3 % 8 - 3.5) * 0.44, 3.55 - i * 5 % 8 * 0.44, 0.35, s === 2 && u > i * 0.15 ? 1 : 0));
+          };
+        },
+        one: "عکس برای کامپیوتر یعنی جدولی از عدد.",
+        life: "باز شدنِ گوشی با چهره، خواندنِ پلاک و پیدا کردنِ بیماری در عکسِ پزشکی.",
+        err: "فکر کنیم کامپیوتر عکس را مثلِ ما می‌بیند. یک تغییرِ کوچک می‌تواند گولش بزند.",
+        q: ["عکس‌های کامپیوتر از چه ساخته شده‌اند؟", ["خانه‌های کوچکِ رنگی", "مداد رنگی", "شیشه"], 0, "به آن خانه‌ها پیکسل می‌گویند."]
+      },
+      {
+        g: 1,
+        t: "شبکه‌ی عصبی: تیمِ چراغ‌ها",
+        go: [["شبکه‌ی عصبی زنده", "net"], ["درس", "lesson-9"]],
+        s: [
+          ["این یک چراغِ کوچک است. گاهی روشن می‌شود، گاهی نه.", "نورون یک تصمیم‌گیرنده‌ی خیلی کوچک است. اگر نشانه‌ها کافی باشند، روشن می‌شود.", "نورون ورودی‌ها را در وزن‌ها ضرب و جمع می‌کند. اگر حاصل به اندازه‌ی کافی بزرگ باشد، فعال می‌شود."],
+          ["یک عالمه چراغ داریم و با هم حرف می‌زنند.", "یک نورون تنها ضعیف است. ولی وقتی لایه لایه به هم وصل شوند، کارهای سخت می‌کنند.", "خروجیِ هر لایه، ورودیِ لایه‌ی بعدی است. به همین دلیل به آن یادگیریِ عمیق می‌گویند."],
+          ["آیا امروز برویم پارک؟ یک چراغ می‌گوید آفتاب است! یکی می‌گوید توپ داریم!", "هر نورون به یک نشانه نگاه می‌کند. بعضی نشانه‌ها مهم‌ترند و صدایشان بلندتر است.", "به این بلندیِ صدا وزن می‌گویند. یاد گرفتن یعنی پیدا کردنِ وزن‌های مناسب."],
+          ["همه رأی دادند. چراغِ آخر روشن شد: برویم پارک!", "چراغِ آخر همه‌ی رأی‌ها را جمع می‌کند و جواب می‌دهد.", "جواب معمولاً یک احتمال است، نه بله یا خیرِ قطعی. مثلاً نود درصد پارک."]
+        ],
+        m: (k) => {
+          const A = mov({ s: PP1.sun, ok: X("برویم پارک!", 0.6, CO.g) }, [{ s: [9, 9], nm: "point" }, { nm: "think", bm: "think" }, { s: [-2.5, 3.9, -0.5, 0.5], nm: "point" }, { ok: [1.6, 3.8, 0.3, 1, 1, 1.6], nm: "jump", bm: "jump" }])(k), P2 = [[-1.6, 2.6], [-1.6, 1.4], [-1.6, 0.2], [0, 2.9], [0, 2], [0, 1.1], [0, 0.2], [1.6, 1.5]], L1 = P2.map(() => PP1.bulb(k)), E1 = [];
+          for (let i = 0; i < 3; i++) for (let j = 3; j < 7; j++) E1.push([i, j]);
+          for (let j = 3; j < 7; j++) E1.push([j, 7]);
+          const R = E1.map(([a, b]) => {
+            const o = k.rod([P2[a][0], P2[a][1] + 0.45, 0], [P2[b][0], P2[b][1] + 0.45, 0], k.mat(CO.l), 0.04);
+            o.castShadow = false;
+            return o;
+          });
+          return (s, t, u) => {
+            A(s, t, u);
+            L1.forEach((l, i) => {
+              const on = s === 0 ? i === 4 : true;
+              k.at(l, s === 0 ? 0 : P2[i][0], s === 0 ? 1.2 : P2[i][1], 0, on ? s === 0 ? 2.6 : 0.9 : 0);
+              l.lit(s === 0 ? Math.sin(t * 2) > 0 : s === 1 ? Math.sin(t * 3 + i * 1.7) > 0.2 : s === 2 ? i < 2 || i > 2 && i < 7 && u > 1.3 && i !== 6 : i !== 2 && i !== 6 && (i < 3 || u > 0.4) && (i < 7 || u > 1.3));
+            });
+            R.forEach((o, i) => {
+              o.visible = s > 0;
+              const [a, b] = E1[i], h = s > 1 && a !== 2 && a !== 6 && b !== 6;
+              o.scale.x = o.scale.z = h ? 1.7 + Math.sin(t * 6 + i) * 0.4 : 0.6;
+              o.material.color.set(h ? CO.o : CO.l);
+            });
+          };
+        },
+        one: "تیمِ بزرگی از تصمیم‌گیرنده‌های کوچک.",
+        life: "ترجمه، تشخیصِ گفتار و چت‌بات‌ها همه شبکه‌ی عصبی دارند.",
+        err: "فکر کنیم دقیقاً مثلِ مغز است. فقط از مغز الهام گرفته شده.",
+        q: ["چرا چراغ‌های زیاد بهتر از یک چراغ است؟", ["چون قشنگ‌ترند", "چون با هم می‌توانند کارِ سخت‌تر کنند", "چون ارزان‌ترند"], 1, "هر کدام یک تکه‌ی کوچک را می‌بیند و با هم جواب می‌دهند."]
+      },
+      {
+        g: 1,
+        t: "یاد گرفتن از اشتباه: توپ و سبد",
+        go: [["درس: ماشین چطور یاد می‌گیرد؟", "lesson-2"], ["درس: شیب", "pro-9"]],
+        s: [
+          ["ربی می‌خواهد توپ را توی سبد بیندازد. اولین بار... نشد!", "مدل اولش حدسِ الکی می‌زند و زیاد اشتباه می‌کند. این کاملاً طبیعی است.", "در شروعِ آموزش، وزن‌ها تصادفی‌اند؛ پس جواب هم تصادفی است."],
+          ["چقدر دور افتاد؟ کمی بیشتر زور بزن!", "اندازه می‌گیریم چقدر اشتباه کرده. به این فاصله، خطا می‌گویند.", "تابعِ خطا یک عدد می‌دهد که می‌گوید جواب چقدر از درستی دور است. همه‌ی آموزش یعنی کم کردنِ همین عدد."],
+          ["دوباره! این بار نزدیک‌تر شد. دوباره!", "بعد از هر اشتباه، مدل خودش را فقط یک ذره اصلاح می‌کند.", "اصلاح باید کوچک باشد. تغییرِ زیاد یعنی پریدن از این طرفِ هدف به آن طرف."],
+          ["رفت توی سبد! هورا! با تمرین یاد گرفت.", "بعد از هزاران بار تکرار، خطا خیلی کم می‌شود. حالا مدل یاد گرفته.", "مدل‌های بزرگ این کار را میلیاردها بار تکرار می‌کنند؛ برای همین آموزششان گران و طولانی است."]
+        ],
+        m: mov({ k1: PP1.basket, ba: O(0.27, CO.o), e: X("خطا: زیاد", 0.5, CO.r), e2: X("خطا: کم", 0.5, CO.y, CO.d), e3: X("خطا: صفر", 0.55, CO.g) }, [0, 1, 2, 3].map((s) => ({ k1: [-1.3, 0, 0, 1.15], ba: [2, 1, 0.4], b: [2.4, 0, 0.6], n: [-3.2, 0, 1], ...s === 1 ? { e: [0.5, 3.5, 0.3, 1, 1] } : s === 2 ? { e2: [0.5, 3.6, 0.3, 1, 1] } : s === 3 ? { e3: [0.5, 3.6, 0.3, 1, 1, 1.3] } : {}, nm: ["think", "think", "point", "jump"][s], bm: s === 3 ? "jump" : "point", f: (o, t, u) => {
+          const L1 = [1, 0.5, -0.55, -1.3][s], q = s === 3 ? Math.min(1, u * 0.8) : u * 0.6 % 1.25, x = 2 + (L1 - 2) * Math.min(1, q), y = 1.1 + Math.sin(Math.min(1, q) * Math.PI) * 2.3 + (s === 3 ? q * 0.55 : -Math.min(1, q) * 0.8);
+          o.ba.T[0] = x;
+          o.ba.T[1] = Math.max(0.27, y);
+          o.ba.position.set(x, Math.max(0.27, y), 0.4 * (1 - Math.min(1, q)));
+        } }))),
+        one: "اشتباه کن، اندازه بگیر، کمی درست کن، دوباره.",
+        life: "دوچرخه‌سواری، آشپزی و حرف زدن به زبانِ تازه را هم همین‌طور یاد گرفتی.",
+        err: "فکر کنیم یک بار دیدن کافی است. یادگیری یعنی تکرارِ خیلی زیاد.",
+        q: ["ربی توپ را خیلی نزدیک انداخت. دفعه‌ی بعد؟", ["کمی محکم‌تر بیندازد", "دیگر بازی نکند", "چشمش را ببندد"], 0, "یک اصلاحِ کوچک، بعد دوباره امتحان."]
+      },
+      {
+        g: 1,
+        t: "چت‌بات چطور حرف می‌زند؟",
+        go: [["سفر یک جمله", "trip"], ["بازی: کلمه‌ی بعدی", "game"], ["درس: مدل زبانی", "lesson-4"]],
+        s: [
+          ["بیا بازی کنیم! من می‌گویم: یکی بود، یکی... تو بگو!", "تو زود گفتی «نبود». چون این جمله را بارها شنیده‌ای.", "مغزِ ما هم مدام کلمه‌ی بعدی را پیش‌بینی می‌کند. مدلِ زبانی همین کار را در مقیاسِ عظیم انجام می‌دهد."],
+          ["ربی هم کتاب‌های خیلی خیلی زیادی خوانده.", "مدلِ زبانی میلیاردها جمله دیده و یاد گرفته بعد از هر کلمه معمولاً چه می‌آید.", "مدل متن‌ها را کلمه به کلمه حفظ نمی‌کند؛ الگوی کنارِ هم آمدنِ کلمه‌ها را در وزن‌هایش نگه می‌دارد."],
+          ["بعد حدس می‌زند: نبود؟ رفت؟ خورد؟ نبود از همه بهتر است!", "برای هر کلمه‌ی ممکن یک احتمال حساب می‌کند و معمولاً یکی از محتمل‌ها را انتخاب می‌کند.", "همیشه محتمل‌ترین را انتخاب نمی‌کند؛ کمی شانس هم هست. برای همین به یک سؤال دو جوابِ متفاوت می‌دهد."],
+          ["کلمه به کلمه جلو می‌رود تا یک قصه درست شود!", "کلمه را می‌گذارد آخرِ جمله و دوباره حدس می‌زند. همین تکرار، یک جوابِ کامل می‌سازد.", "جواب را از جایی کپی نمی‌کند؛ همان لحظه می‌سازد. برای همین هم خلاق است و هم ممکن است اشتباه کند."]
+        ],
+        m: mov({ w1: X("یکی بود", 0.62, CO.b), w2: X("یکی", 0.62, CO.b), q: X("؟", 0.75, CO.y, CO.d), b1: PP1.book, b2: PP1.book, b3: PP1.book, b4: PP1.book, o1: X("نبود", 0.62, CO.o), o2: X("رفت", 0.5, CO.s), o3: X("خورد", 0.5, CO.s), c1: (k) => k.box(0.6, 1.9, 0.5, CO.o, 0.06), c2: (k) => k.box(0.6, 0.35, 0.5, CO.l, 0.06), c3: (k) => k.box(0.6, 0.2, 0.5, CO.l, 0.06) }, [{ w1: [1.1, 2.2, 0.2], w2: [-0.35, 2.2, 0.2], q: [-1.4, 2.2, 0.2, 1, 1], nm: "think", bm: "wave" }, { b1: [0, 0, 0, 1.5], b2: [0.1, 0.38, 0, 1.5, 0, 0.5], b3: [-0.1, 0.76, 0, 1.5, 0, 1], b4: [0.05, 1.14, 0, 1.5, 0, 1.5], b: [2.7, 0, 1], bm: "think" }, { c1: [1, 0.95, 0], c2: [-0.1, 0.18, 0], c3: [-1.2, 0.1, 0], o1: [1, 2.4, 0.3], o2: [-0.1, 0.85, 0.3], o3: [-1.2, 0.7, 0.3], bm: "think" }, { w1: [1.55, 2.2, 0.2], w2: [0.15, 2.2, 0.2], o1: [-1.15, 2.2, 0.2], nm: "jump", bm: "jump", f: (o, t, u) => {
+          const q = Math.max(0, 1 - u);
+          o.o1.T[1] = 2.2 + q * 1.3;
+        } }]),
+        one: "چت‌بات کلمه‌ی بعدی را حدس می‌زند، بارها و بارها.",
+        life: "پیشنهادِ کلمه بالای صفحه‌کلیدِ گوشی هم نسخه‌ی کوچکِ همین است.",
+        err: "فکر کنیم جواب را از یک پایگاهِ جواب‌های درست برمی‌دارد.",
+        q: ["ماست سفید است و زغال... چه؟", ["سیاه", "سه‌شنبه", "بدو"], 0, "تو هم همین الان کلمه‌ی بعدی را پیش‌بینی کردی!"]
+      },
+      {
+        g: 1,
+        t: "توهم: وقتی ربی مطمئن است ولی اشتباه می‌گوید",
+        go: [["درس: خبر جعلی و منبع درست", "pro-17"], ["درس: جواب از روی منبع", "pro-12"]],
+        s: [
+          ["ربی می‌گوید: پنگوئن توی آسمان پرواز می‌کند! ولی این درست نیست.", "مدل گاهی با اطمینانِ کامل چیزی می‌گوید که غلط است. به این می‌گویند توهم.", "لحنِ مطمئن نشانه‌ی درستی نیست. مدل جوابِ غلط و درست را با یک لحن می‌گوید."],
+          ["ربی دروغ نمی‌گوید. فقط بد حدس زده.", "چون فقط کلمه‌ی محتمل را حدس می‌زند و خودش نمی‌فهمد که نمی‌داند.", "هدفِ مدل ساختنِ متنِ باورپذیر است، نه متنِ درست. بیشترِ وقت‌ها این دو یکی‌اند، ولی نه همیشه."],
+          ["چه کار کنیم؟ کتاب را نگاه می‌کنیم! یا از یک بزرگ‌تر می‌پرسیم.", "چیزهای مهم را در یک منبعِ مطمئن بررسی کن: عدد، تاریخ، اسم و خبر.", "برای دارو، قانون، پول و خبر هیچ‌وقت به یک جوابِ چت‌بات بسنده نکن. منبع بخواه و خودت بازش کن."],
+          ["آفرین! پنگوئن شنا می‌کند. حالا درست شد.", "کمک بگیر، ولی فکر کردن را به او نسپار. رئیس تویی.", "بهترین کاربر کسی است که هم خوب می‌پرسد و هم خوب شک می‌کند."]
+        ],
+        m: (k) => {
+          const A = mov({ s: X("پرواز می‌کند!", 0.6, CO.r), c: PP1.cloud, bk: PP1.book, ok: X("شنا می‌کند", 0.6, CO.g), q: X("مطمئنی؟", 0.55, CO.y, CO.d), w: (k2) => k2.cyl(1.7, 1.8, 0.12, k2.mat("#3f8cff")) }, [{ s: [1.5, 3.6, 0.4, 1, 1], c: [-1.3, 3.5, -0.8, 0.9], bm: "wave", nm: "think" }, { s: [1.5, 3.3, 0.4, 0.8], q: [-1, 3.2, 0.4, 1, 1], bm: "think", nm: "think" }, { bk: [-1.15, 0.05, 1.1, 1.7], nm: "point", bm: "point" }, { w: [0, 0.06, 0, 1], ok: [0, 3.3, 0.3, 1, 1], nm: "jump", bm: "jump" }])(k), p = G2(k, [k.ball(0.5, CO.d), 0, 0.6], [k.ball(0.42, CO.w), 0, 0.55, 0.16], [k.ball(0.33, CO.d), 0, 1.2], [k.cone(0.1, 0.25, CO.o), 0, 1.18, 0.36], [k.ball(0.05, CO.w), -0.12, 1.28, 0.29], [k.ball(0.05, CO.w), 0.12, 1.28, 0.29]);
+          p.children[3].rotation.x = 1.571;
+          return (s, t, u) => {
+            A(s, t, u);
+            k.at(p, s === 3 ? Math.sin(t) * 0.7 : s === 2 ? 0.8 : 0, s === 0 ? 1.7 + Math.sin(t * 3) * 0.25 : s === 1 ? 0.2 : s === 3 ? -0.25 : 0.1, s === 2 ? 0 : 0.1, 1.1);
+          };
+        },
+        one: "مطمئن حرف زدن، یعنی درست حرف زدن نیست.",
+        life: "آدرس، شماره‌ی تلفن، نقل‌قول و اسمِ مقاله را همیشه بررسی کن.",
+        err: "پرسیدنِ «مطمئنی؟» از خودِ چت‌بات و بسنده کردن به همان.",
+        q: ["چت‌بات می‌گوید ماه از پنیر است. چه کار می‌کنی؟", ["باور می‌کنم", "در کتاب نگاه می‌کنم یا از بزرگ‌تر می‌پرسم", "به همه می‌گویم"], 1, "اول بررسی، بعد باور."]
+      },
+      {
+        g: 2,
+        t: "پرامپت: آدرس دادن به راننده",
+        go: [["درس: شش جزء پرامپت", "lesson-5"], ["تمرین پرامپت ۱", "prompt-1"]],
+        s: [
+          ["نیلا به راننده می‌گوید: برو! راننده می‌پرسد: کجا؟", "پرامپت یعنی حرفی که به هوش مصنوعی می‌زنی. اگر مبهم باشد، باید حدس بزند.", "مدل نمی‌تواند ذهنِ تو را بخواند. هر چیزی را که نگویی، با متوسط‌ترین حدس پر می‌کند."],
+          ["راننده رفت خانه‌ی اشتباهی! چون نیلا درست نگفته بود.", "وقتی جوابِ بد می‌گیری، اول پرامپتِ خودت را نگاه کن.", "«یک متن درباره‌ی ورزش بنویس» هزار معنی دارد. جوابِ کلی، نتیجه‌ی سؤالِ کلی است."],
+          ["این بار می‌گوید: برو خانه‌ی قرمز، کنارِ درخت.", "بگو دقیقاً چه می‌خواهی، برای چه کسی، چقدر و به چه شکل.", "چهار سؤال را جواب بده: چه چیزی؟ برای کی؟ چقدر؟ به چه شکل؟ همین چهار تا بیشترِ جواب‌های بد را درست می‌کند."],
+          ["رسیدیم! چون درست گفتی، درست رسید.", "هر چه آدرس دقیق‌تر، مقصد درست‌تر.", "سی ثانیه وقتِ بیشتر برای نوشتنِ سؤال، ده دقیقه اصلاحِ جواب را کم می‌کند."]
+        ],
+        m: mov({ t: PP1.taxi, h1: PP1.house(CO.b), h2: PP1.house(CO.r), h3: PP1.house(CO.g), tr: (k) => G2(k, [k.cyl(0.1, 0.12, 0.6, "#7a4a1e"), 0, 0.3], [k.ball(0.5, CO.g), 0, 0.95]), q: X("کجا؟", 0.7, CO.y, CO.d), x: X("این‌جا نبود!", 0.5, CO.r), a: X("خانه‌ی قرمز", 0.55, CO.g) }, [0, 1, 2, 3].map((s) => ({ h1: [-1.9, 0, -1.3], h2: [1.9, 0, -1.3], h3: [0, 0, -1.6], tr: [2.7, 0, -1.1], t: [0, 0, 0.7], b: 0, n: s > 2 ? [0.3, 0, 1.5] : [-3.1, 0, 1], ...s === 0 ? { q: [0, 2.1, 0.9, 1, 1] } : s === 1 ? { x: [-1, 2.5, 0.6, 1, 0, 1.5] } : s === 2 ? { a: [-1.2, 2.7, 0.8, 1, 1] } : {}, nm: ["point", "sad", "point", "jump"][s], f: (o, t, u) => {
+          const x = s === 0 ? 0 : s === 1 ? -Math.min(1.8, u * 1.3) : s === 2 ? -1.8 + Math.min(1.8, u) : Math.min(2.1, u * 1.5);
+          o.t.T[0] = x;
+          o.t.rotation.y = s === 1 ? Math.PI : 0;
+          if (s === 0) o.t.T[1] = Math.abs(Math.sin(t * 9)) * 0.03;
+        } }))),
+        pp: ["یک متن درباره‌ی ورزش بنویس.", "یک متنِ ۱۵۰ کلمه‌ای برای دانش‌آموزانِ دبستان بنویس که سه فایده‌ی دویدن را با مثال‌های ساده توضیح بدهد. لحنش شاد باشد."],
+        one: "دقیق بگو تا دقیق بگیری.",
+        life: "سفارشِ غذا، توضیح به آرایشگر و کار دادن به همکار هم همین است.",
+        err: "نوشتنِ یک جمله‌ی کوتاهِ کلی و انتظارِ جوابِ عالی.",
+        q: ["کدام را ربی بهتر می‌فهمد؟", ["یک چیز بکش", "یک گربه‌ی نارنجی روی مبلِ آبی بکش", "بکش دیگر!"], 1, "رنگ، حیوان و جا را گفته‌ای. دیگر لازم نیست حدس بزند."]
+      },
+      {
+        g: 2,
+        t: "نقش و زمینه: کلاهِ مناسب",
+        go: [["درس: شش جزء پرامپت", "lesson-5"], ["تمرین پرامپت ۲", "prompt-2"]],
+        s: [
+          ["ربی کلاهِ آشپز می‌گذارد. حالا مثلِ آشپز حرف می‌زند!", "نقش یعنی به مدل بگویی کیست: «تو یک آشپز هستی».", "با تعیینِ نقش، واژه‌ها، لحن و زاویه‌ی نگاهِ جواب عوض می‌شود."],
+          ["حالا کلاهِ دکتر! حالا کلاهِ معلم! هر بار یک جور جواب می‌دهد.", "یک سؤال با سه نقشِ متفاوت، سه جوابِ متفاوت می‌گیرد.", "درباره‌ی سیب: آشپز از کیک می‌گوید، معلم از ویتامین و شاعر از رنگش. سؤال یکی بود."],
+          ["نیلا می‌گوید: من پنج سالم است. ربی ساده‌تر حرف می‌زند.", "زمینه یعنی بگویی چه کسی هستی و چرا می‌پرسی.", "زمینه معمولاً از نقش هم مهم‌تر است: سن، هدف، چیزهایی که می‌دانی و چیزهایی که امتحان کرده‌ای."],
+          ["کلاهِ درست، حرفِ درست. ولی یادت باشد، این فقط کلاه است! ربی دکتر نیست.", "نقش لحن را بهتر می‌کند، ولی دانشِ تازه به مدل نمی‌دهد.", "«تو دکتر هستی» مدل را دکتر نمی‌کند. برای سلامتی، پول و قانون به متخصصِ واقعی نیاز داری."]
+        ],
+        m: mov({ h1: PP1.chef, h2: PP1.med, h3: PP1.grad, a: PP1.apple, ag: X("۵ ساله‌ام", 0.5, CO.b), no: X("فقط کلاه است", 0.5, CO.y, CO.d) }, [{ h1: [0, 2.35, 0.3, 1.55], a: [1.5, 0.8, 0.6, 1.3], b: [0, 0, 0.3, 1.7], bm: "wave", nm: "jump" }, { h1: [0, 2.35, 0.3, 1.55], h2: [0, 2.35, 0.3, 1.55], h3: [0, 2.35, 0.3, 1.55], b: [0, 0, 0.3, 1.7], nm: "point", f: (o, t, u) => {
+          const j = Math.floor(u / 1.3) % 3;
+          [o.h1, o.h2, o.h3].forEach((h, i) => {
+            h.T[3] = i === j ? 1.55 : 1e-4;
+            h.V = 12;
+          });
+        } }, { h3: [1, 1.5, 0.5, 1], b: [1, 0, 0.5, 1.1], ag: [-1.6, 2.3, 0.8, 1, 1], n: [-1.6, 0, 0.9, 1.1], nm: "wave", bm: "point" }, { h2: [0, 2.22, 0.3, 1.45], b: [0, 0, 0.3, 1.6], no: [-1.1, 3.3, 0.4, 1, 0, 1], bm: "idle", nm: "think" }]),
+        pp: ["درباره‌ی کسر توضیح بده.", "تو یک معلمِ صبورِ دبستان هستی. من ده سالم است و از کسر می‌ترسم. کسر را با مثالِ پیتزا، خیلی ساده توضیح بده."],
+        one: "بگو او کیست و تو کیستی.",
+        life: "وقتی به دکتر می‌گویی «برای بچه‌ی پنج‌ساله می‌خواهم»، داری زمینه می‌دهی.",
+        err: "فقط نقش دادن و نگفتنِ وضعیتِ خودت.",
+        q: ["می‌خواهی ربی ساده حرف بزند. چه می‌گویی؟", ["برای بچه‌ی پنج‌ساله توضیح بده", "بلندتر حرف بزن", "تندتر بگو"], 0, "گفتنِ مخاطب، زبانِ جواب را عوض می‌کند."]
+      },
+      {
+        g: 2,
+        t: "مثال بده تا الگو را بگیرد",
+        go: [["درس: روش‌های حرفه‌ای", "lesson-6"], ["تمرین پرامپت ۴", "prompt-4"]],
+        s: [
+          ["ربی نمی‌فهمد نیلا چه جور کارتی می‌خواهد.", "گاهی توضیح دادن سخت است، ولی نشان دادن آسان.", "سبک و قالب را با کلمه سخت می‌شود گفت. یک نمونه از صد کلمه توضیح بهتر کار می‌کند."],
+          ["نیلا نشان می‌دهد: آبی، نارنجی، آبی، نارنجی...", "یکی دو نمونه بده: ورودی و جوابی که دوست داری.", "به این روش می‌گویند چندنمونه‌ای. دو تا پنج نمونه‌ی خوب و متنوع معمولاً کافی است."],
+          ["بعدی چیست؟ ربی می‌گوید: آبی! درست گفت!", "مدل الگو را پیدا می‌کند و بقیه را به همان شکل می‌سازد.", "مدل در دنبال کردنِ الگو فوق‌العاده است؛ حتی غلط‌های نمونه را هم تقلید می‌کند. پس نمونه‌ها را با دقت انتخاب کن."],
+          ["حالا می‌تواند یک عالمه درست کند!", "با یک الگوی خوب، می‌توانی صد تای دیگر بخواهی.", "برای کارهای تکراری مثلِ توضیحِ محصول یا دسته‌بندیِ پیام، این روش بیشترین صرفه‌جویی را دارد."]
+        ],
+        m: (k) => {
+          const A = mov({ q: X("؟", 0.9, CO.y, CO.d), ok: X("آبی!", 0.6, CO.g) }, [{ q: [2.2, 2.9, 0.5, 1, 1], bm: "think", nm: "think" }, { q: [9, 9, 0, 0], nm: "point", bm: "think" }, { ok: [2, 3, 0.5, 1, 1, 1], bm: "jump", nm: "jump" }, { nm: "jump", bm: "jump" }])(k), Q = [...Array(12)].map((_, i) => k.box(0.62, 0.62, 0.62, i % 2 ? CO.o : CO.b, 0.1));
+          return (s, t, u) => {
+            A(s, t, u);
+            Q.forEach((o, i) => {
+              let p = [-1.6 + i % 4 * 1.05, 0.5 + (i >> 2) * 0.9, 0], v = 0;
+              if (s === 1) {
+                p = [-1.6 + i * 0.95, 1.2, 0];
+                v = i < 4 && u > i * 0.6;
+              }
+              if (s === 2) {
+                p = [-1.9 + i * 0.95, 1.2, 0];
+                v = i < 4 || i === 4 && u > 1;
+              }
+              if (s === 3) v = u > i * 0.12;
+              k.at(o, ...p, v ? 1 : 0);
+              o.rotation.y = s === 3 ? Math.sin(t + i) * 0.3 : 0;
+            });
+          };
+        },
+        pp: ["برای محصول‌هایم اسم بگذار.", "برای محصول‌هایم اسمِ کوتاه و بامزه بگذار. مثل این‌ها:\nچراغ‌خواب ← ماهک\nلیوان ← قلپی\nحالا برای این‌ها: کوله‌پشتی، دفتر، چتر"],
+        one: "به جای توضیحِ زیاد، نشان بده.",
+        life: "عکسِ مدلِ مو به آرایشگر نشان دادن، همین است.",
+        err: "دادنِ نمونه‌هایی که با هم تناقض دارند.",
+        q: ["ستاره، ماه، ستاره، ماه، ... بعدی؟", ["ستاره", "ماشین", "درخت"], 0, "الگو تکرار می‌شود."]
+      },
+      {
+        g: 2,
+        t: "کارِ بزرگ را پله کن",
+        go: [["درس: روش‌های حرفه‌ای", "lesson-6"], ["تمرین پرامپت ۵", "prompt-5"]],
+        s: [
+          ["این سنگ خیلی بزرگ است! ربی نمی‌تواند از آن بالا برود.", "اگر یک کارِ خیلی بزرگ را یک‌جا بخواهی، نتیجه سطحی می‌شود.", "«یک کتاب بنویس» جوابِ خوبی ندارد. مدل در یک جواب جا و تمرکزِ محدود دارد."],
+          ["بیا پله درست کنیم. یک پله، دو پله، سه پله!", "کار را به قدم‌های کوچک تقسیم کن: اول فهرست، بعد هر بخش، بعد ویرایش.", "هر قدم یک پرامپت. نتیجه‌ی هر قدم را می‌بینی و قبل از رفتن به قدمِ بعد درستش می‌کنی."],
+          ["حالا آسان شد! تق، تق، تق... رسید بالا!", "بعد از هر پله نگاه کن درست است یا نه، بعد برو پله‌ی بعد.", "اشتباهِ قدمِ اول اگر دیده نشود، در همه‌ی قدم‌های بعد تکرار می‌شود. پس اولِ راه بیشتر دقت کن."],
+          ["برای مسئله‌های سخت بگو: یواش یواش و قدم به قدم فکر کن.", "برای ریاضی و منطق بخواه راهِ حل را قدم به قدم بنویسد.", "نوشتنِ مرحله‌ها هم جواب را بهتر می‌کند هم به تو امکان می‌دهد بفهمی کجا اشتباه شده."]
+        ],
+        m: mov({ r: PP1.rock, s1: PP1.step(0.6, CO.l), s2: PP1.step(1.2, "#5b7cff"), s3: PP1.step(1.8, CO.b), fl: PP1.star, n1: X("۱", 0.5, CO.y, CO.d), n2: X("۲", 0.5, CO.y, CO.d), n3: X("۳", 0.5, CO.y, CO.d) }, [{ r: [-0.4, 0, 0, 1.5], fl: [-0.4, 3.5, 0, 0.7], b: [2.2, 0, 0.8], bm: "sad", nm: "think" }, { s1: [0.9, 0, 0, 1], s2: [-0.1, 0, 0, 1, 0, 0.7], s3: [-1.1, 0, 0, 1, 0, 1.4], n1: [0.9, 0.4, 0.9, 1], n2: [-0.1, 0.9, 0.9, 1, 0, 0.7], n3: [-1.1, 1.4, 0.9, 1, 0, 1.4], fl: [-1.1, 3.6, 0, 0.7], b: [2.4, 0, 0.6], nm: "point" }, { s1: [0.9, 0, 0], s2: [-0.1, 0, 0], s3: [-1.1, 0, 0], fl: [-1.1, 3.7, 0, 0.7], b: [2, 0, 0], nm: "jump", f: (o, t, u, b) => {
+          const j = Math.min(3, Math.floor(u / 0.8));
+          b.T[0] = [2, 0.9, -0.1, -1.1][j];
+          b.T[1] = [0, 0.6, 1.2, 1.8][j];
+          b.V = 7;
+          b.mood = j === 3 ? "jump" : "idle";
+          o.fl.rotation.z = t;
+        } }, { s1: [0.9, 0, 0], s2: [-0.1, 0, 0], s3: [-1.1, 0, 0], fl: [-1.1, 3.7, 0, 0.9], b: [-1.1, 1.8, 0], n1: [0.9, 0.4, 0.9], n2: [-0.1, 0.9, 0.9], n3: [-1.1, 1.4, 0.9], bm: "think", nm: "jump", f: (o, t) => {
+          o.fl.rotation.z = t;
+        } }]),
+        pp: ["برایم یک بازی بساز.", "می‌خواهم یک بازیِ حدسِ عدد با پایتون بسازم. فعلاً کد ننویس. اول فقط مرحله‌های ساخت را در پنج خط بنویس تا با هم تأییدش کنیم."],
+        one: "کارِ بزرگ، چند کارِ کوچک است.",
+        life: "خانه‌تکانی هم اتاق به اتاق انجام می‌شود.",
+        err: "خواستنِ همه چیز در یک پیام.",
+        q: ["می‌خواهیم یک قصه بنویسیم. اول چه کار کنیم؟", ["تصمیم بگیریم قهرمانش کیست", "کلِ قصه را یک‌نفس بنویسیم", "آخرش را پاک کنیم"], 0, "اول یک قدمِ کوچک، بعد قدمِ بعدی."]
+      },
+      {
+        g: 2,
+        t: "قالب: جواب در ظرفِ درست",
+        go: [["درس: شش جزء پرامپت", "lesson-5"], ["تمرین پرامپت ۳", "prompt-3"]],
+        s: [
+          ["آبمیوه را توی لیوان می‌ریزیم. سوپ را توی کاسه!", "جواب هم ظرف دارد: فهرست، جدول، نامه یا یک جمله.", "قالب یعنی شکلِ خروجی. اگر نگویی، معمولاً چند پاراگرافِ بلند می‌گیری."],
+          ["ربی همه را ریخت روی میز! وای چه به‌هم‌ریخته!", "جوابِ خیلی طولانی و به‌هم‌ریخته، یعنی قالب را نگفته‌ای.", "متنِ درست ولی بی‌نظم را کسی نمی‌خواند. قالب به اندازه‌ی محتوا مهم است."],
+          ["بگو: سه تا، کوتاه، زیرِ هم.", "بگو چند مورد، چقدر کوتاه و به چه شکل.", "مقایسه را جدول بخواه، مرحله را فهرستِ شماره‌دار و پیام را متنِ کوتاه. طول را هم با عدد بگو."],
+          ["حالا مرتب شد! خوب دیده می‌شود.", "قالبِ درست، یعنی جوابی که همان لحظه می‌توانی استفاده کنی.", "بگو چه چیزی هم نباشد: «بدونِ مقدمه»، «بدونِ اصطلاحِ فنی». محدودیت هم جزوِ قالب است."]
+        ],
+        m: (k) => {
+          const A = mov({ j: PP1.juice(CO.o), bw: (k2) => G2(k2, [k2.cyl(0.75, 0.4, 0.5, CO.b), 0, 0.25], [k2.cyl(0.68, 0.68, 0.06, CO.y), 0, 0.5]), no: X("وای!", 0.6, CO.r), n1: X("۱", 0.45), n2: X("۲", 0.45), n3: X("۳", 0.45) }, [{ j: [-0.9, 0.6, 0.3, 2], bw: [1, 0.5, 0.2, 1.3], nm: "point" }, { no: [0, 3.1, 0.3, 1, 1], nm: "sad", bm: "sad" }, { nm: "point", bm: "think" }, { n1: [1.5, 2.7, 0.3], n2: [1.5, 1.7, 0.3], n3: [1.5, 0.7, 0.3], nm: "jump", bm: "jump" }])(k), Q = [...Array(9)].map((_, i) => k.box(0.62, 0.5, 0.4, [CO.b, CO.o, CO.g][i / 3 | 0], 0.08));
+          return (s, t, u) => {
+            A(s, t, u);
+            Q.forEach((o, i) => {
+              const z = s === 3 || s === 2 && u > 1.3;
+              k.at(o, z ? 0.7 - i % 3 * 0.8 : Math.sin(i * 4.1) * 1.5, z ? 2.7 - (i / 3 | 0) : 0.35 + i * 0.53 % 1 * 1.3, z ? 0 : Math.cos(i * 2.7) * 0.9, s ? 1 : 0);
+              o.rotation.z = z ? o.rotation.z * 0.88 : Math.sin(i * 3.3) * 1.2;
+            });
+          };
+        },
+        pp: ["فرق گربه و سگ چیست؟", "فرقِ گربه و سگ را برای کسی که می‌خواهد حیوانِ خانگی بگیرد بگو. یک جدول با سه ردیف بساز: وقتِ لازم، هزینه، سر و صدا. بدونِ مقدمه."],
+        one: "بگو جواب را در چه ظرفی می‌خواهی.",
+        life: "فهرستِ خرید را کسی مثلِ نامه نمی‌نویسد.",
+        err: "نگفتنِ طول. «کوتاه» برای مدل یعنی هر چیزی؛ «پنج خط» دقیق است.",
+        q: ["برای فهرستِ خرید کدام بهتر است؟", ["چیزها زیرِ هم", "یک قصه‌ی بلند", "یک نقاشیِ قلعه"], 0, "زیرِ هم، راحت دیده می‌شود."]
+      },
+      {
+        g: 2,
+        t: "اصلاح کن: مثلِ خمیرِ بازی",
+        go: [["درس: نسخه‌ی اول، آخر نیست", "lesson-14"], ["تمرین پرامپت ۶", "prompt-6"]],
+        s: [
+          ["نیلا از ربی یک ستاره خواست. ولی این که سنگ است!", "جوابِ اول معمولاً کامل نیست. این یعنی گفت‌وگو تازه شروع شده.", "حرفه‌ای‌ها جوابِ اول را پیش‌نویس می‌دانند، نه نتیجه."],
+          ["نیلا می‌گوید: گوشه‌هایش را تیز کن. بهتر شد!", "بگو دقیقاً چه چیزی را عوض کند. «بهترش کن» خیلی کلی است.", "بازخوردِ خوب سه بخش دارد: چه چیزی خوب است و بماند، چه چیزی عوض شود و چطور."],
+          ["حالا زردش کن! قشنگ‌تر شد.", "هر بار فقط یک یا دو چیز را عوض کن تا بفهمی چه چیزی اثر داشت.", "اگر ده تغییر را با هم بخواهی، بعضی‌ها فراموش می‌شوند. یکی یکی جلو برو."],
+          ["تمام شد! همان ستاره‌ای که می‌خواستیم.", "با سه چهار بار اصلاح، به همان چیزی می‌رسی که در ذهنت بود.", "وقتی به نتیجه‌ی خوب رسیدی، پرامپتِ نهایی را ذخیره کن. دفعه‌ی بعد از همان‌جا شروع می‌کنی."]
+        ],
+        m: mov({ a: (k) => k.mesh(new T.IcosahedronGeometry(0.95, 0), k.mat("#8d94ad", { flatShading: true })), b2: (k) => k.mesh(new T.OctahedronGeometry(1.1, 0), k.mat("#8d94ad", { flatShading: true })), c: (k) => k.mesh(new T.OctahedronGeometry(1.1, 0), k.mat(CO.y, { flatShading: true })), d: PP1.star, t1: X("تیزتر", 0.5, CO.b), t2: X("زرد", 0.5, CO.y, CO.d), t3: X("همین!", 0.6, CO.g), pd: (k) => k.cyl(1, 1.2, 0.6, CO.b) }, [{ pd: [0, 0.3, 0], a: [0, 1.7, 0], nm: "sad", bm: "think", f: (o, t) => {
+          o.a.rotation.y = t * 0.6;
+        } }, { pd: [0, 0.3, 0], b2: [0, 1.8, 0], t1: [-1.6, 3.2, 0.4, 1, 1], nm: "point", f: (o, t) => {
+          o.b2.rotation.y = t * 0.8;
+        } }, { pd: [0, 0.3, 0], c: [0, 1.8, 0], t2: [-1.6, 3.2, 0.4, 1, 1], nm: "point", bm: "point", f: (o, t) => {
+          o.c.rotation.y = t * 0.8;
+        } }, { pd: [0, 0.3, 0], d: [0, 1.9, 0, 2], t3: [-1.5, 3.5, 0.4, 1, 1], nm: "jump", bm: "jump", f: (o, t) => {
+          o.d.rotation.y = Math.sin(t * 1.5) * 0.6;
+        } }]),
+        pp: ["بهترش کن.", "مقدمه خوب است، دستش نزن. بخشِ دوم را نصف کن و به جای «بهینه‌سازی» کلمه‌ی ساده‌تر بگذار. آخرش یک سؤال از خواننده بپرس."],
+        one: "جوابِ اول، شروعِ کار است.",
+        life: "خیاط هم لباس را پرو می‌کند و بعد تنگ و گشادش می‌کند.",
+        err: "از اول شروع کردن با هر جوابِ بد، به جای گفتنِ این‌که چه چیزی عوض شود.",
+        q: ["نقاشیِ ربی خورشید ندارد. چه می‌گویی؟", ["بده دیگر!", "بقیه خوب است، فقط یک خورشیدِ زرد بالای سمتِ راست اضافه کن", "نقاشی بد است"], 1, "گفتی چه چیزی خوب است و چه چیزی عوض شود."]
+      }
+    ];
     const RB = `<svg viewBox="0 0 120 140" aria-hidden="true"><g class="bd"><rect x="34" y="74" width="52" height="44" rx="12" fill="#fff" stroke="#c9d6ff" stroke-width="2"/><rect x="48" y="86" width="24" height="14" rx="3" fill="#ff5a1f"/><rect x="40" y="116" width="14" height="14" rx="5" fill="#1240e0"/><rect x="66" y="116" width="14" height="14" rx="5" fill="#1240e0"/><g class="al"><rect x="22" y="78" width="12" height="30" rx="6" fill="#7f9bff"/></g><g class="ar"><rect x="86" y="78" width="12" height="30" rx="6" fill="#7f9bff"/></g><g class="hd"><path d="M60 20v-9" stroke="#8892b8" stroke-width="3"/><circle class="an" cx="60" cy="9" r="5" fill="#ff5a1f"/><rect x="24" y="20" width="72" height="52" rx="16" fill="#1240e0"/><rect x="33" y="29" width="54" height="34" rx="9" fill="#0b1020"/><g class="ey"><circle cx="47" cy="43" r="5" fill="#9ff3ff"/><circle cx="73" cy="43" r="5" fill="#9ff3ff"/></g><path class="m1" d="M52 52q8 7 16 0" fill="none" stroke="#9ff3ff" stroke-width="3" stroke-linecap="round"/><path class="m2" d="M52 55h16" stroke="#9ff3ff" stroke-width="3" stroke-linecap="round"/></g></g></svg>`;
     const guide = (t, m = "idle") => `<div class="gd ${m}" id="gd">${RB}<p id="gdt">${t}</p></div>`;
     const gd = (m, t) => {
@@ -7739,7 +8871,7 @@ ${no ? "(متنی پیدا نشد)" : esc(a[0].v[0] + ": " + a[0].v[2])}
       c: ["جمله به تکه‌های کوچک شکسته می‌شود: توکن. مدل حرف و کلمه نمی‌بیند، فقط شماره‌ی توکن را می‌بیند.", "هر توکن به یک بردار تبدیل می‌شود: ستونی از عدد که معنی کلمه را نشان می‌دهد.", `توجه: «${w[w.length - 1]}» به کلمه‌های قبلی نگاه می‌کند. خط کلفت‌تر یعنی مهم‌تر. این‌جا «${w[at.indexOf(Math.max(...at))]}» از همه مهم‌تر است.`, "این کار در ده‌ها لایه تکرار می‌شود و هر بار فهم جمله دقیق‌تر می‌شود.", "در پایان، برای هر کلمه‌ی ممکن یک احتمال حساب می‌شود.", `یک کلمه انتخاب می‌شود: «${cd[0]}». به آخر جمله می‌چسبد و همه‌ی سفر از اول شروع می‌شود!`],
       m: (k) => {
         k.floor("#b9c8ff", 5.4);
-        const n = w.length, X0 = (i) => 3.25 - i * (n > 5 ? 1.02 : 1.15), W0 = w.map((t) => TX(k, t, 0.5, "#fff", CO.b)), ID = w.map((_, i) => TX(k, fa(1e3 + (i + 3) * (q + 7) * 3571 % 8999), 0.34, CO.d, CO.y)), VC = w.map((_, i) => [...Array(5)].map((_2, j) => k.box(0.44, 0.3, 0.3, k.mat(CO.w), 0.05))), LN = at.map((a, i) => k.rod([0, 0, 0], [1, 0, 0], k.mat(CO.o), 0.13)), LY = [0, 1, 2].map((i) => {
+        const n = w.length, X0 = (i) => 3.25 - i * (n > 5 ? 1.02 : 1.15), W0 = w.map((t) => TX(k, t, 0.5, "#fff", CO.b)), ID = w.map((_, i) => TX(k, fa(1e3 + (i + 3) * (q + 7) * 3571 % 8999), 0.34, CO.d, CO.y)), VC2 = w.map((_, i) => [...Array(5)].map((_2, j) => k.box(0.44, 0.3, 0.3, k.mat(CO.w), 0.05))), LN = at.map((a, i) => k.rod([0, 0, 0], [1, 0, 0], k.mat(CO.o), 0.13)), LY = [0, 1, 2].map((i) => {
           const b2 = k.box(6.4, 0.12, 1.3, k.mat([CO.b, CO.l, CO.o][i], { transparent: true, opacity: 0.55 }), 0.04);
           b2.castShadow = false;
           return b2;
@@ -7754,7 +8886,7 @@ ${no ? "(متنی پیدا نشد)" : esc(a[0].v[0] + ": " + a[0].v[2])}
             k.at(o, X0(i) - (s === 5 ? -0 : 0), y, 0.3, on ? s === 5 ? 0.9 : 1 : 0, 8);
           });
           ID.forEach((o, i) => k.at(o, X0(i), 1.5, 0.3, s === 0 && u > 1 + i * 0.2 ? 1 : 0));
-          VC.forEach((c, i) => c.forEach((o, j) => {
+          VC2.forEach((c, i) => c.forEach((o, j) => {
             const on = s > 0 && s < 4 && (s > 1 || u > i * 0.18 + j * 0.08), v = Math.sin(i * 2.3 + j * 1.7 + (s === 3 ? t * 1.6 : 0) + q);
             k.at(o, X0(i), 0.5 + j * 0.36, 0, on ? 1 : 0, 10);
             o.material.color.lerp(C2.set("#ffffff").lerp(v > 0 ? cA : cB, Math.abs(v) * 0.9), 0.15);
@@ -7826,12 +8958,12 @@ ${no ? "(متنی پیدا نشد)" : esc(a[0].v[0] + ": " + a[0].v[2])}
       const M0 = CM.mode, D = CM.d[M0], NM = M0 === "cam" ? CM.n : CM.dn, cn2 = document.createElement("canvas"), cg = cn2.getContext("2d", { willReadFrequently: true });
       $("cmm").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.m === M0));
       $("cmc").innerHTML = D.map((a, i) => `<div class="cl"><input type="text" value="${esc(NM[i])}" data-i="${i}" maxlength="18" aria-label="اسم گروه ${fa(i + 1)}"><div class="cb"><i></i></div><div class="row"><button data-a="${i}">${M0 === "cam" ? "نگه دار و نمونه بگیر" : "این نقاشی، همین است"}</button><span data-n="${i}"></span></div></div>`).join("") + '<button class="alt" id="cmx">پاک کردن نمونه‌ها</button>';
-      const say = (t) => $("cms").innerHTML = t, cnt0 = () => D.forEach((a, i) => V0.querySelector(`[data-n="${i}"]`).textContent = fa(a.length) + " نمونه"), ready2 = () => D.filter((a) => a.length >= 3).length > 1, bars = (p) => V0.querySelectorAll(".cb i").forEach((e, i) => {
+      const say2 = (t) => $("cms").innerHTML = t, cnt0 = () => D.forEach((a, i) => V0.querySelector(`[data-n="${i}"]`).textContent = fa(a.length) + " نمونه"), ready2 = () => D.filter((a) => a.length >= 3).length > 1, bars = (p) => V0.querySelectorAll(".cb i").forEach((e, i) => {
         e.style.width = (p ? p[i] * 100 : 0) + "%";
         e.className = p && p[i] === Math.max(...p) ? "hi" : "";
       }), guess = (f) => {
         if (!ready2()) {
-          say("برای حدس زدن، دست‌کم دو گروه و از هر کدام سه نمونه لازم است.");
+          say2("برای حدس زدن، دست‌کم دو گروه و از هر کدام سه نمونه لازم است.");
           return bars();
         }
         const a = D.flatMap((g2, i) => g2.map((v) => {
@@ -7843,7 +8975,7 @@ ${no ? "(متنی پیدا نشد)" : esc(a[0].v[0] + ": " + a[0].v[2])}
         const z = p.reduce((x, y) => x + y);
         const r = p.map((v) => v / z), j = r.indexOf(Math.max(...r));
         bars(r);
-        say(`فکر می‌کنم: <b style="font-size:24px">${esc(NM[j])}</b> با ${fa(Math.round(r[j] * 100))}٪ اطمینان`);
+        say2(`فکر می‌کنم: <b style="font-size:24px">${esc(NM[j])}</b> با ${fa(Math.round(r[j] * 100))}٪ اطمینان`);
         if (!S.cam) {
           S.cam = 1;
           save();
@@ -7858,7 +8990,7 @@ ${no ? "(متنی پیدا نشد)" : esc(a[0].v[0] + ": " + a[0].v[2])}
         D.forEach((a) => a.length = 0);
         cnt0();
         bars();
-        say("پاک شد.");
+        say2("پاک شد.");
       };
       $("cmm").onclick = (e) => {
         const b = e.target.closest("button");
@@ -7930,16 +9062,16 @@ ${no ? "(متنی پیدا نشد)" : esc(a[0].v[0] + ": " + a[0].v[2])}
           clr();
           bars();
         };
-        say("یک دایره بکش و بعد دکمه‌ی گروه خودش را بزن. از هر شکل چند تا بکش.");
+        say2("یک دایره بکش و بعد دکمه‌ی گروه خودش را بزن. از هر شکل چند تا بکش.");
         $("cmc").onclick = (e) => {
           const b = e.target.closest("[data-a]");
           if (!b) return;
-          if (!ink) return say("اول چیزی بکش.");
+          if (!ink) return say2("اول چیزی بکش.");
           D[b.dataset.a].push(ft());
           clr();
           cnt0();
           bars();
-          say(ready2() ? "خوب است. حالا چیزی بکش تا حدس بزنم." : "ثبت شد. چند تای دیگر هم بکش.");
+          say2(ready2() ? "خوب است. حالا چیزی بکش تا حدس بزنم." : "ثبت شد. چند تای دیگر هم بکش.");
         };
       } else {
         const v = document.createElement("video");
@@ -7948,7 +9080,7 @@ ${no ? "(متنی پیدا نشد)" : esc(a[0].v[0] + ": " + a[0].v[2])}
         v.setAttribute("playsinline", "");
         v.className = "cv";
         $("cmv").append(v);
-        say('<button id="cmo">روشن کردن دوربین</button>');
+        say2('<button id="cmo">روشن کردن دوربین</button>');
         const ft = () => {
           const w = v.videoWidth, h = v.videoHeight, s = Math.min(w, h);
           cn2.width = cn2.height = 24;
@@ -7967,7 +9099,7 @@ ${no ? "(متنی پیدا نشد)" : esc(a[0].v[0] + ": " + a[0].v[2])}
             v.srcObject = CM.st;
             await v.play();
             CM.on = 1;
-            say("دست باز را جلوی دوربین بگیر و دکمه‌ی اول را نگه دار.");
+            say2("دست باز را جلوی دوربین بگیر و دکمه‌ی اول را نگه دار.");
             let hold2 = -1, t = 0;
             V0.querySelectorAll("[data-a]").forEach((b) => {
               b.style.touchAction = "none";
@@ -7986,13 +9118,13 @@ ${no ? "(متنی پیدا نشد)" : esc(a[0].v[0] + ": " + a[0].v[2])}
               if (hold2 >= 0) {
                 if (D[hold2].length < 60) D[hold2].push(f);
                 cnt0();
-                say("نمونه می‌گیرم؛ دستت را کمی تکان بده.");
+                say2("نمونه می‌گیرم؛ دستت را کمی تکان بده.");
               } else if (ready2()) guess(f);
             };
             lp();
           } catch (e) {
             camOff();
-            say("دوربین باز نشد. یا اجازه داده نشده، یا این نسخه‌ی اپ دوربین ندارد. «نقاشی با انگشت» همین کار را بدون دوربین انجام می‌دهد؛ یا نسخه‌ی وب اپ را در Chrome باز کن.");
+            say2("دوربین باز نشد. یا اجازه داده نشده، یا این نسخه‌ی اپ دوربین ندارد. «نقاشی با انگشت» همین کار را بدون دوربین انجام می‌دهد؛ یا نسخه‌ی وب اپ را در Chrome باز کن.");
           }
         };
       }
@@ -8300,23 +9432,196 @@ ${famCode(w, sc, me())}`);
       const d = cnt(S.pro), nx = PR.findIndex((_, i) => !S.pro[i]);
       V0.innerHTML = H1("بخش حرفه‌ای", "درس‌های عمیق‌تر، آزمایشگاه‌های زنده و پروژه با داده‌ی واقعی. همه‌اش باز است؛ از هر جا دوست داری شروع کن.") + `<section class="band">${guide(d === 0 ? "سلام! پیشنهاد من: اول «سفر یک جمله» را ببین، بعد برو سراغ درس‌ها." : nx < 0 ? "همه‌ی درس‌ها را تمام کردی! حالا وقت پروژه‌های بزرگ است." : `${fa(d)} درس تمام شده. درس بعدی: ${PR[nx].t}.`, "wave")}<h2>آزمایشگاه‌های زنده</h2><div class="lab3"><a href="#trip" style="--c:#1240e0"><b>سفر یک جمله</b><span>داخل مدل زبانی، سه‌بعدی</span><small>${fa(bit(S.trip))} از ۳</small></a><a href="#net" style="--c:#b93600"><b>شبکه‌ی عصبی زنده</b><span>بساز و یاد گرفتنش را ببین</span><small>${fa(bit(S.net))} از ۴</small></a><a href="#cam" style="--c:#0b7a4b"><b>مدل با دوربین</b><span>به گوشی‌ات حرکت دست یاد بده</span><small>${S.cam ? "انجام شد" : "شروع نشده"}</small></a><a href="#python-50" style="--c:#0b2596"><b>اجرای خط‌به‌خط</b><span>کدت را بنویس و «اجرای آهسته» را بزن</span><small>با جعبه‌های متحرک</small></a></div></section><section class="band" style="padding-top:0"><h2>درس‌های حرفه‌ای</h2>${GR.map((g2, k) => `<details class="un pg4" ${nx >= 0 && PR[nx].g === k || nx < 0 && !k ? "open" : ""}><summary><i>${fa(k + 1)}</i><div><b>${g2[0]}</b><small>${g2[1]}</small></div><em>${fa(PR.filter((l, i) => l.g === k && S.pro[i]).length)} از ${fa(PR.filter((l) => l.g === k).length)}</em></summary><ol>${PR.map((l, i) => l.g === k ? `<li class="${S.pro[i] ? "dn" : i === nx ? "nx" : ""}"><a href="#pro-${i + 1}"><i>${S.pro[i] ? TK : ""}</i><span>${l.t}</span><small>${l.s}، ${fa(l.m)} دقیقه</small></a></li>` : "").join("")}</ol></details>`).join("")}</section><section class="band zone"><h2>کار واقعی</h2><div class="links"><a href="#big"><b>پنج پروژه‌ی بزرگ</b>داده‌ی واقعی؛ ${fa(BP.filter((_, i) => bigN(i) === 5).length)} از ۵ کامل</a><a href="#folio"><b>نمونه‌کار من</b>کارهایت را نشان بده</a><a href="#family"><b>چالش خانوادگی</b>${((_a2 = S.fam[wkN()]) == null ? void 0 : _a2.a.length) === 10 ? "این هفته بازی کردی" : "چالش این هفته منتظر توست"}</a><a href="#library"><b>کتابخانه</b>بهترین منابع رایگان دنیا</a></div></section>`;
     };
+    const ks = (t) => t.replace(/\u0650/g, ""), LV3 = ["کوچولو", "نوجوان", "بزرگسال"], MT = { "0": "data:image/webp;base64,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", "1": "data:image/webp;base64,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", "2": "data:image/webp;base64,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", "3": "data:image/webp;base64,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", "4": "data:image/webp;base64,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", "5": "data:image/webp;base64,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", "6": "data:image/webp;base64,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", "7": "data:image/webp;base64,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", "8": "data:image/webp;base64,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", "9": "data:image/webp;base64,UklGRngIAABXRUJQVlA4IGwIAADQMgCdASrwAN0APrFYpk6nJSOiInUJUOAWCWNu4W5wkIdv3fOSE65tXk3PPnT9C36H9gDnxeZHzbv8/6wP776gH7X9aB6E/lz+zT+6mUrUuxnKZOAeXuwi0yrRIev/10Tl3Tfw+qOLyQ5I1n/n9nXm7I2D04gLRenNyl4ib9B0WCGFqv0HRA4b+HfzhlIB2ZttRgmO9UfcEBdfm/MZWm21IBcnkWLSt1Ph/qSxZ0dN3vw1iInHY4mV8B4WKVBKSJP3Vd1TP60A7do5M9/axCSwmU+apSQ53H7Bun8y2AQXR8hG/gFKdk+Myj3zA6HMrkdKJr4wCdNhp9AN0LhqlQDNSXm0FR9P7qvBlz8r5E00S5bahUkdSnajfuXxfX/6iq2cN6xwjujfs8lkiaPzInJ+xp4vJux3EX9zDQ4cN2rMq/08kXTPAAu7m1gP4CNBG+5gMCArxfj7KvGNhXkDx8zO8JWQaupfuqx0MzFOM92HxoiTYzxZkkARLvSWGLXFX2Vb9VJD0EtR0kdRkWbTIsbj1i+vETfoOi2Yxu97TPyAAP79PUebF+GBQuv+E23lRm81nso6XXpwJGndEWZoACKuCqYPy+uLlMReZMxKXfP7DBWfGGMR69R0B9UCJD0xpl/UCHUfTihgAAABeLYSM8aYB0H04Fj08IlDax6U1a/6kOaP8A4pFHICP/+lPYQShcuo0CZC3emPH/29aXOytTN6noa664Jm/qRhi4gd4uOOK+jI/CXM0HII8XKaX6YPqftgQLmMcGONHmyg4SDROue9SB6AKgFw70bVj6O+DvzWp210c/2I9t/UpFnjwrOMWlBz1E6cWTCZ+k5l3sN2bVh/ZvVuoWztiWLM97N5zn1mzUCU3Kta5BbRpIWoQwTEx6W9RgsbGbvjGd2hui8LX8CMh/QsL7iGlkVkbBH24SSrjkn+RAgn9v1Xt52FdAZNtyFacjQhnLlKh5G+pMeYFr7l4EZaCH4YKT+OY3nIeeeOA3KyzoN0xCs54AOTenE11//VwMsOPSbY9pz+fIKOVZQSDBHDdzwachcfBaTpNMWCtjn/h/T+27M3e+/FnsQKPP/52lUCxioQWpFU+I8od7o9Hj/p80jCPEeUmc8S5QPWhV7A1RigoxSgDZjQoWArmSwbWrGsmaEifZeK8svHzkV+bAoTpUnwIV4229lr7z8w3p0UEr7sy/ew8YHb4yVkQSNuOHc8i3ol/yCVJfXV0L06594cRfkbnTpiorClsg1i006SOFtCx1+ZAeCuoscjE5UTA3Y7JPYD5HjP570BmV9atrK543TRPMYJOTdBNxvgqROqLJ3+91ewvzjmMP+djwjY4mMoP3f77x9CuV9EhX2YjvJkXgDM94DMzioZK+zxgDju5pk7lP/0Wyhu5VFK31WYNJV6JhmDXvIE6Qn9mHm3ORtWKf+2wxeLoNYwXBGlGD8pfa9cVa19ovq7PRcAnFbx9i0pIbfnDm3E+wV40RdPGNy9zBcQSg+b6HjStQkgXWaygkleta3IVZCwgBJa5q23Q/VrzZ/zSdT1H5L7k7+/+a2yrjGK4ZQUL7ObYLTpMM1pzxZyVLKS/qGEUY30IXm+OzREdwH2oPmmADjDJK9+D8kX56kHLiaa0jL1w9VApUjO9nKCpvdjM7C8U/8jV9l3vzakcByPTf3ZAWq+7HzhEq53aye5qLpJJAccoRgtvoLfRnqJEakl0OpMW0c0LqdbKmnRX1ACDwOn5eFdAy021JIrjHbKYa5c2WZJmy+I4UFYHuKnDYf8zuCdTWLcMyeu6z7g7vzto27TamKg2fVt9gwxZOejIUcF9SeC1hWITGOdKARq6uhh/35I1/c+obzhrFDii7P+Y8aLvIL6EE/wTqbf4FBL8tvM7Sk9R8qAdVb18DECh4UMoYafGrG4T2inJc4O56rVezY1bf8+AOBMe1bFUfZD/N6WQIMF7rRMVFnG0AHLhOEcw7s8fi5A4j30qt24KSOLWrJ5OJedbJwlqRVXVuw3Xt8mo+roV0dcGeWRPRodqbY2CN+bKDB7mu54Gt1Q/EXp/QPBP4q580jL14z2bN1JsQ8JDOPSATAepUKQ1OXfAG/y3fOsFVj1yMYOwNfFxxvAnFksAZejb1Afn2SoTHM6OfzBc638zI1MY8AARck3XpvNhflxX2rUedRoQGnZ2wf9Tw4fD2ovi+dy5Cqtwm27zi+4gN+wjx4I9U91cXbHCyyab7QBki33GzP3wNYiRItPJ/OUAwMX1wU9ORH++2n2vPvl7Zlmsws3pyzVsGm+QhqfIoghdVzwnpvy1c/8Er+Geoy7gy1q7OjQCPoXHpIOyFq/gN75c+pNuFNHms1oAMQIKy1vdkc5gK0FeH4ZK8ukZVLCFoFdOra9UZK1qcLd0bkDXbkB/QQ65qjnj8IJwm/T80DnDbSO6dYpNFnRHfhaMXtTUfy22s6pNoLrxdShyMn0407c2fRtSszBDuHjBLNxVNitHNYEvax6izlYVBAaxmWyHxPF18yexnXJlViLDLtWCvFtADGeuZSbkPLVRP+hyOezctbrrfqb4hFJiZgdhG3kADQ7KuF3/ED9vXRY43BHuwFFIFPGTS2nCNmjFjVHXhkmxbRvNxJ1xCEzwqEPh6XcKWYpMX5hWnNEsKhTUqejZsbNfbm2daQ/8lALKFrsheDAlvUaopNrmdk0LpsLnNfAi9mxP+4WX6YY6c2KeYvGbxGmrOOmOegAFZySqfssl0UZTeCXr23xqO024ATkAAAC0DgeE4jIY531636sAeI9M/DCU7UvfrRpvVDGKqCBgpU6XPXu3EtYcDrFUTtOv8YmQNCapjo394k0UlmiEWTjAA3nZaMiSEGIPoCN7vIm9QgAAA==", "10": "data:image/webp;base64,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", "11": "data:image/webp;base64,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", "12": "data:image/webp;base64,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", "13": "data:image/webp;base64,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", "14": "data:image/webp;base64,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", "15": "data:image/webp;base64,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", "16": "data:image/webp;base64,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", "17": "data:image/webp;base64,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", "18": "data:image/webp;base64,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", "19": "data:image/webp;base64,UklGRvwHAABXRUJQVlA4IPAHAABwMgCdASrwAN0APrFYqE6nJaQiIfgJKOAWCWNu4WvbwVn9qqi1/5EgwA61Pqt2/Xmi/aP1i/Sr/iPUA/qvUb+gB5c/tGefdqJ1+Rbk/ocxLCRq3l8JV/8vBvJhWBqSGO1JFggLBjDoakhjwtwkZo4N1YGpIY7p3LXhouRsd5MN/vJ/WKBNqpX+IiKQVd0YD90WfntICrAyIfZsF0Zh+PCaA/b2a+/zxPB9Ouw+3YfifuNYz97ebc+mHG4/Lqucy7A2RbUKQhNafVZKKG51Vm/FzRm7GLm59ZBkU3UnWU3CuDCjB5vBYfri0lQabZMNBDNu1FjW1xGjHRvurkKjA6l0Ayoql+b+MlXOf0nml+AOfnDEzDInbwVYiQeDVQackR0nNkrcZz+J0+/G+RfcGfI8XDZgfErGGzjbIwHrJMdDErmBdF9C7OO0N/YK6KTi/Ii/q5S2rgMM5HJdwtJLZFfEygcCMUsbzbwKIP5liA8KofVn74C5dVLxZYXuC9wXuC9pmXDOuaMxAlp9UM0/GT5Kz89qMm9KPXvaBsigAP78ylNsXM3YMr9k48o/uuCT1anlj3ueAABnj1kvfXoGNtSjV0INm7dYsUsV0DKvDoY/8T6wb7kRHTSVbif3Y48T9SwFEwhjhYKhw5D4bpbRvbcTKz6ZuesOUUiIoRZ4wq57lz+kMGiBt23wLpdV9pkxP5B8QFMrwOGeG1DsGiTsaQsBL1wwFetSG8zmGrGSBH534PfSU3zDoROOQv6Izj3zlBYg3Tktv3u/b6IYPkQCEPSVNtdQVmWV3AI/6p9g+ZmWD+Ajc13873FEBbQK95t4atOECV/x5Yh5+X/ksf+/4XOMNl24+Lcpn9Nr+k9TwOzV2B6kzXsI96VZm+GUppudPmtOuYNWWQWTncCPDMsunoC7iyhMIHIl+o4yi3lqy4TXq6qqcoYrft8at6Pha3kICAOT3hs+NH0GRphWlbo2TEorxI9qKQRS0Q+uqPPzTRR6Qacxj7PuOiDFOmPORfWNX/RZIWa6p5PfqiGpfd68rMppiQSZBGXCFNFGsjiDhdDoNY5UnN1SKkQRZe5ITlAyWEDHYQCgJbmC07zUNbfxKjLHHekLHjR6zw+Tm2mNqSxHzzDtLM3PEGUtpeCKYmR4FECPicbqRN8tmZHcvPUPtgUjmdnnnqYyDdWWWPDvQ6cc5L8VihOx+aF7x5hIj8ykkVXEaPhBdnVO39WWzSJ3R83zyiZ3ytDqVX1dSbW7mlblhkX7JpLIVVEJdqNpPe/HfwI7SRR0KoGf1ZorHVTIC139ga9rfgW2PFdBF8iZ6hR75AHMHZIUgOeqwbKucTJJAENNIdRD403HUv1NnzWFFnS4n/z/rndhgKigdjh4ZaxxM6+U7xmzGV2kawhP5i/BKy+YzCrD1LTzOVG/w/v7nsff3OK5JDMQHEsra9jPI6bPOAF1Bggoi5WTVPYSIZ4WeSgIWYUUaoOOzthexT7o9rey/k7q3Aanl7lg0wWSFqnTrDRV077XNYBJs1aiMe1ub58W2WaNv83jFQLkJDB/IoAQGnhfDWdSc229wuwsyE/de5UmxaG7XJJAZqYyyKnAtkWIMEb4X9h5viGiEXpwm4xYUnLHAzhS45U6nXhgx1/928RQIj6yBfqZDeoAp/1iCBcW8cZ7KNRyGBhTAA/M/B2lrvDtBvVqfk1qD8bQP/Ute2eu21uLYjN4SDKUq2w/hW2QPwA8t+a35HNHe0+HZBB9jdw7zU6UuWkEWF8UzO71hf3421n1m+9K3TnRqOgJsnSPTAdNUGoLpRJ99h5Ed40e7PynXdo6i7f+YclG8+7iAPRW87Q91iYcVfF52VOY/vHYbptJxy+TPiPWCS6jGSBBpZWBe6LHMvjo/HF5/1Lw1+94Kn2LflkHymiVh/CP65OBV5lg35EHh1i5JlwCyS9GobbpkhzgkUvdHV9E0BNx4rjcXLPaSE3dn8Ewr8vJj4butIZUXRBh3xPQfTUe+h36S0OAzg9rs/bQjQ/mpmam3acV5zXy2apqEHK7+NqUM1+0fvhqDZtuoqvLTsLqFpoiqax97nto2rv47AiIw2v86jjrZt52TTpL17/KusShdCs8znRv95Bm/ZCJYpzaJOyEfTo8c3g3A/jNiG0i9uSTXc//Aq3oh9Wa4+/p/aBew1qJuWARif0QSA/HHfdsNKOblFjoqLpgK0rB1DpkUmL0yEIP0zYq6d+wZSje6Cqv3YUyvQv2gVbISdu78jVN7quK/7XIogEU1hNTRUuILqaeaguY0Iyjp0BJ69nWE6hfTuiY2IzyjtHwy/MkS5oPbfgngad0F5k+IINkonaSAHZzd1gBkDpZqL6jNfuN0pKw6yWZbABbTPRjzqJUCzkgq286WCGlcRByVNCZZa7UwPTGCZ76m3aTdj5MNXnd5oKJEJV+UPj/qvjg8Cv3gwdr5827qj9MSVGH5GerQkR4h2voon9gOmQyVONQsc4N4ojtn/DC4a/ETddlOR57WZS8+JzMF/a9apnTWfYeYrJeIYI9rITQJXA5oqHecH7Bd7uRbj0+bp3AWbCYy7SNyqwC3lzlHxq3vuM5HaTltWeUEko1Kt07l/Nj6ZZSFNC2kYgAAAAAAAAGdh/qP3wKa/OxLax2r9+RGyiPWflg8k1fCCGvWc+EblDBdoWQACETildGu5jw8rsTSDO5Wn0S333LIJAA", "20": "data:image/webp;base64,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", "21": "data:image/webp;base64,UklGRvwGAABXRUJQVlA4IPAGAABwLQCdASrwAN0APrFYpk6nJSQiIbXZaOAWCWNu4Wwwy1rO5iIvdFDebe3zO/rN6tvOwdZx6AHlz+0RkKmXvfnKnYPadRpEOL/6LQquj7ukSoWRorfWI6JSHcBy+ZrDadTVgoOS14ib49wT7sw0QtGxuhauvXo3AkXiZmw3X5dZMgps+9vIMpU2vw4FtbmM9hbX55HW5K8B7O7AhunLtj2qJkonhx/N0VEbuSDgdyHBCgH1S3Xhqz8M8CtZt4GwLgpeIk09puXY9XNrK8jQoCZOoBHm2XEcgedqQbuhpPTSqBv2hG4areWNGYPFNI/rDOLXwdSG7hr/zBDJxMlGyuJpRy0RpPzo/Ke0iJSP6d43HHpU6efPTeu0KH7FQWrcw5IVdH8puyHcWDaScBzSIFKnoU4exCuhgv8qV9RTgffutm1vcnFaJJ8hVhOZzXDyQixexkrcNz6gfBqcMtgpFuBpoZy87bZT9R1mVoaT05qSrZdLDdIA/v0+pPbuoA7CkuPOb+373cKfl4vm91sXooOiwrgAYc5d1gt3l7PovjZM5C9Wgqg7CeMMYg/bJeH513OPgu2eI6Uo/VWPuIAAAEjVODw3D+tNcdzsf54hihg+DwjHWZGxxP7mXGdfCK+vRDBdwI1cS6rvxo4fF/ndcQJ5dstcxedDHbcljnDn3BT3iVk1dkCkKz+mtAAvF2zZ0k82FlPLOJ4wVi1K9nw+vj++CNFo/i5A3pve67i7epIfwEi8egymeS0J7u6oqhnBq3Rr8ehlbIPxLZ3pFYzoMr5hgOcVstZxYvn1NduQGxAZ8Kx1LNz+4YsPBCU+eG74QtaySOhujH8p+Px8pkCoblSQTT0VRLxiKIRJ0Wm6yGg6i/453P31Cwp0xoIaq32EvCXSAPpQlg0GaGYaG8sZnXiAfcTSxmb4cT5lyqb+CRg0s+RvMMY9M5idjLZ+GBgxXu24BptLxe99HDk02gBWWCWZILlVLgz/ITmzg4lLwhd401xGDRBMRKI2E3ZGhEjQ8aq93HnS/eomaTDXK3EchtUF9fJUX14I8Tv6fvIJujYl0qMkZu105EyT2P1zNmj6Ujqbw5VqCPOev/L9bWuYeywHFRcQSsO/y1MaGHUfifs/aDxDcDmU5o6/ziy8CzJLN+Y7HROaAsxcmWWouO28zxSVXL+XcTW65q63CZueXqDLpDTG369Y5ShFQmemPVQev1tw4TEZbzNCC/XOB95c2gE2qRG0DGgxwTIYVAEiNIUfWqqmPWJhMyoXOwAFoAL5L614v7dEMb95/RXHToDJClI5/N+3PKcvpzWROU+J7S2lkXJ3moA2S3y489u9qUQTmObCZR6vp0PYI/detqLJln3t/+VhRM4lI/Rm3BxSGwrytEotAOgQDL7MJf34kPjSWP8cW+pGxIwyqZtF4xedtsF8oug2aR9rGyA73xtFnPevs7lffcrUO4ieufB4v6uLiuYLHf2YcSCDujxLZaGoacVq07WvGv0LKkk3lKzwm/TjLnRu9fo34zUSWyvZ0rmCbqsh0yL8R5cJSp2CAnysV8bfKQeJ+eKCCy1eNulQa4D+FHriqew9y7EEd6YJoKWRByk1vBUkc30YWWGcXgMfhVx4XQLmTFLR1pCBR6lhmOK81Q2n7HIJ9XXDiMcsszDtIOLVRBZm+bEZYdjK/QzCPYrGcWRF7wMUIRAhG9ABai+CaWRMg64tXE9K1tW0OQ53XyKI7mBaK96BrsAOilcVCoOUp9GgMdCBj1ESiYIQlAWqROPMBBb4FRb3y41x909MVvcsmps/rQ5mvdWbvGJJx8ag1cKnIbWIKO8S5HeQ/Q5klnmbEQ2esblkw2Oz9bue9QjL9q+KNt1ws6g2O4ayT1svoDxT5oEFu6cbrqFUbLwa9jLMoKW/0+7/lCYCSXmGJwBj33pfwj8HyiKSCWuBu9SCRyUTo9e3TM/WfQY1g3p1Tn9FSRyf5GHCXhm88zfNHOky+1C7mpe5nbVnPoxK62DjgQNWb/LUB4YGfy2ZRAdj0TPHKvyWsEH93H+3aXmCPicwUtvEwVML/RMiPZNz5vGIreCYjcBndOyX3jY/wHFosYYN8/i/RnlDCh/opQfij9MlF0wgX/P0cxPw43g3HC8fBog5H7E/ton205XINJDE4TuOXaq2P8OXQmWmyPJXZy+Nbybd9fAE0c0nI7l7vdPefkBslOpiGRGT/RD55gSuWkY7WIKFA8qf6fmsI/4lPKzb58XQVEC022CXnbw1QJ+EVzuUAAAABmwAAG0RvCjTGw46vr8ufPq3M76nkX/jKxb9vocONgI3SsOOmCBTeABgSDSRlX5gCXdy9UrnOQ4U9xQI520pFWjIFTeM58vAAAA=", "22": "data:image/webp;base64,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", "23": "data:image/webp;base64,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" };
+    const VB = /(\.github\.io|^127\.0\.0\.1)$/.test(location.hostname) ? "" : "https://saeid1979.github.io/hooshamooz/", VC = {};
+    const voice = (n) => VC[n] || (VC[n] = fetch(VB + "v/" + n + ".mp3").then((r) => {
+      if (!r.ok) throw 0;
+      return r.blob();
+    }).then((b) => URL.createObjectURL(b)).catch((e) => {
+      delete VC[n];
+      throw e;
+    }));
+    const say = (n, cb, bad) => {
+      VOA.stop();
+      const id = VOA.id = /* @__PURE__ */ Symbol();
+      voice(n).then((u) => {
+        if (VOA.id !== id) return;
+        const a = VOA.a = VOA.a || new Audio();
+        a.src = u;
+        a.onended = () => VOA.id === id && cb && cb();
+        return a.play();
+      }).catch(() => {
+        if (VOA.id === id && bad) bad();
+      });
+    };
+    MV.forEach((m) => m.t = ks(m.t));
+    const lbl = ([n, h]) => {
+      const m = /^([a-z]+)-(\d+)$/.exec(h), i = m && +m[2];
+      return !m ? n : m[1] === "lesson" ? "درس: " + L[i - 1].t : m[1] === "python" ? "تمرین: " + E[i][0] : m[1] === "prompt" ? "تمرین پرامپت: " + M[i - 1][0] : m[1] === "pro" ? "درس: " + PR[i - 1].t : n;
+    };
+    const mvFor = (h) => MV.map((m, i) => [m, i]).filter(([m]) => m.go.some((g2) => g2[1] === h));
+    const mvLink = (h) => mvFor(h).map(([m, i]) => `<a class="mvl" href="#see-${i + 1}"><img src="${MT[i] || ""}" alt=""><span><small>کارتون این درس${S.mv[i] ? "، دیده‌ای" : ""}</small><b>${m.t}</b></span></a>`).join("");
+    const lvSeg = () => `<div class="seg lv3" role="group" aria-label="توضیح برای">${LV3.map((l, i) => `<button data-lv="${i}" aria-pressed="${S.lv === i}">${l}</button>`).join("")}</div>`;
+    const seeHub = () => {
+      V0.innerHTML = H1("ببین و بفهم", `${fa(MV.length)} کارتون کوتاه. هر کدام سه جور توضیح دارد: برای کوچولوها، نوجوان‌ها و بزرگ‌ترها.`) + `<section class="band">${guide(S.lv == null ? "اول بگو برای چه کسی توضیح بدهم؟" : `${fa(cnt(S.mv))} کارتون را دیده‌ای. یکی را انتخاب کن!`, "wave")}${lvSeg()}${SG.map((g2, k) => `<h2 style="margin-top:26px">${g2[0]}</h2><p>${g2[1]}</p><div class="mvs">${MV.map((m, i) => m.g === k ? `<a href="#see-${i + 1}" class="${S.mv[i] ? "dn" : ""}"><img src="${MT[i] || ""}" alt="" loading="lazy"><b>${m.t}</b>${S.mv[i] ? "<i>✓</i>" : ""}</a>` : "").join("")}</div>`).join("")}</section>`;
+      V0.querySelector(".lv3").onclick = (e) => {
+        const b = e.target.closest("button");
+        if (b) {
+          S.lv = +b.dataset.lv;
+          save();
+          seeHub();
+          gd("jump", ["باشه! خیلی ساده و با صدا توضیح می‌دهم.", "باشه! با مثال و کد توضیح می‌دهم.", "باشه! با مثال‌های کار و زندگی توضیح می‌دهم."][S.lv]);
+        }
+      };
+    };
+    let SI = 0;
+    const seeV = (n) => {
+      if (!n || !MV[n - 1]) return seeHub();
+      SI = n - 1;
+      if (S.lv == null) {
+        S.lv = 1;
+        save();
+      }
+      const m = MV[SI], L1 = S.lv;
+      V0.innerHTML = `<section class="band blue sh"><h1>${m.t}</h1>${lvSeg()}</section><section class="band"><div class="see ${L1 === 0 ? "big" : ""}"><div><div id="an3"></div><button id="mvs" class="alt" aria-pressed="${!S.mute}"></button></div>${m.code && L1 ? `<div><h3>همین، به زبان پایتون</h3><div class="code" id="mc">${m.code.map((c) => `<div>${esc(c) || " "}</div>`).join("")}</div><pre class="bo" id="mo"></pre></div>` : m.pp && L1 ? `<div><h3>قبل و بعد</h3><div class="pp bad"><b>مبهم</b>${esc(ks(m.pp[0]))}</div><div class="pp good"><b>دقیق</b>${esc(ks(m.pp[1]))}</div><button class="alt" id="mcp">کپی پرامپت دقیق</button></div>` : ""}</div></section>
+ <section class="band zone"><article class="ar"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h2 style="margin:0">${L1 ? "یک سؤال" : "تو بگو!"}</h2><button id="mvq" class="alt">بخوان</button></div><fieldset class="q" style="margin-top:12px"><legend>${ks(m.q[0])}</legend>${m.q[1].map((o, k) => `<button data-k="${k}"><bdi>${ks(o)}</bdi></button>`).join("")}<div aria-live="polite"></div></fieldset></article></section>
+ <section class="band"><article class="ar"><p class="one">${ks(m.one)}</p>${L1 ? `<h3>کجای زندگی؟</h3><p>${ks(m.life)}</p><div class="ex bad"><b>اشتباه رایج</b>${ks(m.err)}</div><h3>حالا خودت</h3><div class="links">${m.go.map((g2) => `<a href="#${g2[1]}"><b>${lbl(g2)}</b></a>`).join("")}</div>` : ""}<div class="row" style="margin-top:20px"><a class="btn" href="#${n < MV.length ? "see-" + (n + 1) : "see"}">${n < MV.length ? "کارتون بعدی: " + MV[n].t : "همه‌ی کارتون‌ها"}</a>${n < MV.length ? '<a class="btn sk" href="#see">همه‌ی کارتون‌ها</a>' : ""}</div></article></section>`;
+      const su = () => {
+        $("mvs").textContent = S.mute ? "صدا خاموش است" : "صدا روشن است";
+        $("mvs").setAttribute("aria-pressed", !S.mute);
+      };
+      su();
+      $("mvs").onclick = () => {
+        S.mute = S.mute ? 0 : 1;
+        save();
+        su();
+        if (S.mute) VOA.stop();
+        else AP && say(`${SI}-${S.lv}-${AP.s}`);
+      };
+      V0.querySelector(".lv3").onclick = (e) => {
+        const b = e.target.closest("button");
+        if (b && +b.dataset.lv !== S.lv) {
+          S.lv = +b.dataset.lv;
+          save();
+          seeV(n);
+          seeA();
+        }
+      };
+      if ($("mcp")) $("mcp").onclick = () => copyT($("mcp"), ks(m.pp[1]));
+      $("mvq").onclick = () => say(SI + "-q");
+      const f = V0.querySelector(".q");
+      let bad = 0;
+      f.onclick = (e) => {
+        const b = e.target.closest("button");
+        if (!b) return;
+        const ok = +b.dataset.k === m.q[2];
+        f.querySelectorAll("button").forEach((x) => x.className = "");
+        b.className = ok ? "y" : "n";
+        f.lastElementChild.textContent = ok ? "درست است. " + ks(m.q[3]) : "نه هنوز؛ کارتون را یک بار دیگر ببین.";
+        if (ok && !S.mv[SI]) {
+          S.mv[SI] = 1;
+          save();
+          party();
+        }
+      };
+    };
+    const seeA = () => {
+      const i = SI, m = MV[i], lv3 = S.lv, hl2 = (s) => {
+        if (!$("mc")) return;
+        [...$("mc").children].forEach((d, j) => d.className = m.hl[s].includes(j) ? "on" : "");
+        $("mo").textContent = m.out[s] || " ";
+      };
+      AN.see = { n: m.t, c: m.s.map((x) => ks(x[lv3])), m: m.m, v: { half: 3.72, look: [0, 1.5, 0], pos: [0, 3, 12.5] }, on: hl2, vo: (s, cb) => {
+        if (S.mute) return false;
+        say(`${i}-${lv3}-${s}`, cb, () => {
+          VOA.tm = setTimeout(cb, 4200 + m.s[s][lv3].length * 38);
+        });
+        if (s < m.s.length - 1) setTimeout(() => voice(`${i}-${lv3}-${s + 1}`).catch(() => {
+        }), 900);
+        return true;
+      } };
+      anim("see", $("an3"));
+    };
+    const PW1 = { "==": "برابر باشد با", "!=": "برابر نباشد با", ">=": "بزرگ‌تر یا مساوی باشد با", "<=": "کوچک‌تر یا مساوی باشد با", ">": "بزرگ‌تر باشد از", "<": "کوچک‌تر باشد از" };
+    const faEx = (x) => {
+      x = x.trim();
+      const q = esc(x);
+      if (/^(["']).*\1$/.test(x) && !x.slice(1, -1).includes(x[0])) return `نوشته‌ی ${q}`;
+      if (/^-?[\d.]+$/.test(x)) return `عدد ${q}`;
+      if (/^\w+$/.test(x)) return x === "True" ? "درست (True)" : x === "False" ? "نادرست (False)" : `<code>${q}</code>`;
+      let m;
+      if (x === "[]") return "یک لیست خالی";
+      if (x === "{}") return "یک دیکشنری خالی";
+      if (/^\[.* for .* in .*\]$/.test(x)) return `لیستی که با حلقه‌ی یک‌خطی ساخته می‌شود: <code>${q}</code>`;
+      if (/^\[.*\]$/.test(x)) return `لیست <code>${q}</code>`;
+      if (/^\{.*:.*\}$/.test(x)) return `دیکشنری <code>${q}</code>`;
+      if (m = /^len\((\w+)\)$/.exec(x)) return `تعداد اعضای <code>${m[1]}</code>`;
+      if (m = /^sum\((\w+)\)$/.exec(x)) return `جمع اعضای <code>${m[1]}</code>`;
+      if (m = /^(max|min)\((\w+)\)$/.exec(x)) return `${m[1] === "max" ? "بزرگ‌ترین" : "کوچک‌ترین"} عضو <code>${m[2]}</code>`;
+      if (m = /^(\w+)\[(-?\d+)\]$/.exec(x)) return m[2] === "-1" ? `آخرین خانه‌ی <code>${m[1]}</code>` : `خانه‌ی شماره‌ی ${m[2]} از <code>${m[1]}</code>`;
+      if (m = /^input\((.*)\)$/.exec(x)) return "چیزی که کاربر تایپ می‌کند";
+      return `حاصل <code>${q}</code>`;
+    };
+    const faCond = (x) => {
+      const m = /^(\w[\w.\[\]]*|\w+\([^()]*\))\s*(==|!=|>=|<=|>|<)\s*([^<>=!]+)$/.exec(x.trim());
+      if (m && !/ (and|or) /.test(x)) return `${faEx(m[1])} ${PW1[m[2]]} ${faEx(m[3])}`;
+      const i = /^(.+?) (not )?in (\w+)$/.exec(x.trim());
+      if (i && !/ (and|or) /.test(x)) return `${faEx(i[1])} داخل ${faEx(i[3])} ${i[2] ? "نباشد" : "باشد"}`;
+      return `<code>${esc(x.trim())}</code> درست باشد`;
+    };
+    const faLine = (l) => {
+      let c = "";
+      const h = /^((?:[^"'#]|"[^"]*"|'[^']*')*)#(.*)$/.exec(l);
+      if (h) {
+        l = h[1];
+        c = h[2].trim();
+      }
+      const t = l.trim();
+      let m;
+      if (!t) return c ? `یادداشت برای آدم‌ها؛ پایتون آن را نمی‌خواند.` : "";
+      const o = (m = /^print\((.*)\)$/.exec(t)) ? m[1] ? `نشان بده: <code>${esc(m[1])}</code>` : "یک خط خالی نشان بده" : (m = /^(from .+ )?import (.+)$/.exec(t)) ? `ابزار آماده‌ی <code>${esc(m[1] ? t.replace(/^from /, "").replace(" import ", "، بخش ") : m[2])}</code> را بیاور` : (m = /^def (\w+)\((.*?)\).*:$/.exec(t)) ? `یک تابع (ماشین) به اسم <code>${m[1]}</code> بساز${m[2] ? ` که <code>${esc(m[2])}</code> را می‌گیرد` : ""}. تا صدایش نزنی کاری نمی‌کند` : (m = /^class (\w+).*:$/.exec(t)) ? `نقشه‌ی یک نوع شیء به اسم <code>${m[1]}</code>` : (m = /^return\b(.*)$/.exec(t)) ? m[1].trim() ? `این را پس بده: ${faEx(m[1])}. تابع همین‌جا تمام می‌شود` : "از تابع بیرون برو" : (m = /^for (.+?) in range\((.+)\):$/.exec(t)) ? /^\w+$/.test(m[2]) || /^\d+$/.test(m[2]) ? `${faEx(m[2])} بار تکرار کن؛ هر بار شماره‌ی دور (از صفر) در <code>${m[1]}</code> است` : `برای عددهای <code>range(${esc(m[2])})</code> تکرار کن؛ هر بار عدد در <code>${m[1]}</code> است` : (m = /^for (.+?) in (.+):$/.exec(t)) ? `برای هر عضو ${faEx(m[2]).replace(/^حاصل /, "")}، آن را <code>${esc(m[1])}</code> بنام و کارهای تورفته را انجام بده` : (m = /^while (.+):$/.exec(t)) ? `تا وقتی که ${faCond(m[1])}، تکرار کن` : (m = /^if ([^:]+): (.+)$/.exec(t)) ? `اگر ${faCond(m[1])}، آن‌وقت: ${faLine(m[2])}` : (m = /^if (.+):$/.exec(t)) ? `اگر ${faCond(m[1])}، آن‌وقت` : (m = /^elif (.+):$/.exec(t)) ? `وگرنه اگر ${faCond(m[1])}، آن‌وقت` : t === "else:" ? "وگرنه (در بقیه‌ی حالت‌ها)" : t === "try:" ? "این کار را امتحان کن" : /^except/.test(t) ? "اگر خطا داد، به جای توقف این کار را بکن" : t === "pass" ? "فعلاً هیچ کاری نکن (جای خالی برای کد تو)" : t === "break" ? "از حلقه بیرون بپر" : t === "continue" ? "بقیه‌ی این دور را رها کن و برو دور بعد" : (m = /^assert (.+)$/.exec(t)) ? `مطمئن شو که ${faCond(m[1])}؛ وگرنه با خطا بایست` : (m = /^with open\((.*)\) as (\w+):$/.exec(t)) ? `فایل را باز کن و <code>${m[2]}</code> بنام؛ آخر کار خودش بسته می‌شود` : (m = /^(\w+(?:\[.+?\])?)\.append\((.+)\)$/.exec(t)) ? `${faEx(m[2])} را به آخر لیست <code>${m[1]}</code> اضافه کن` : (m = /^(\w+)\.sort\(.*\)$/.exec(t)) ? `لیست <code>${m[1]}</code> را مرتب کن` : (m = /^([\w.\[\]"']+)\s*([+\-*/])=\s*(.+)$/.exec(t)) ? { "+": `${faEx(m[3])} را به <code>${esc(m[1])}</code> اضافه کن`, "-": `${faEx(m[3])} را از <code>${esc(m[1])}</code> کم کن`, "*": `<code>${esc(m[1])}</code> را در ${faEx(m[3])} ضرب کن`, "/": `<code>${esc(m[1])}</code> را بر ${faEx(m[3])} تقسیم کن` }[m[2]] : (m = /^([\w.]+(?:\[[^\]]+\])?(?:\s*,\s*\w+)*)\s*=\s*([^=].*)$/.exec(t)) ? `${faEx(m[2])} را بگذار داخل <code>${esc(m[1])}</code>` : (m = /^([\w.]+)\((.*)\)$/.exec(t)) ? `<code>${esc(m[1])}</code> را صدا بزن${m[2] ? ` و این را به آن بده: <code>${esc(m[2])}</code>` : ""}` : "ادامه‌ی دستور خط قبل، یا یک دستور دیگر";
+      return o + (c ? `<small>یادداشت: ${esc(c)}</small>` : "");
+    };
+    const faCode = () => {
+      const b = $("fac");
+      if (!b.hidden) {
+        b.hidden = true;
+        return;
+      }
+      let pend = 0, tq2 = 0;
+      b.innerHTML = `<h3>این کد، به زبان خودمان</h3><p class="small">پله‌های تورفته یعنی کارهایی که زیر خط بالایی انجام می‌شوند. این ترجمه خودکار است.</p>` + $("code").value.replace(/\n+$/, "").split("\n").map((l) => {
+        const q3 = (l.match(/"""/g) || []).length, was = tq2;
+        tq2 = (tq2 + q3) % 2;
+        const t = was ? "ادامه‌ی همان نوشته‌ی چندخطی" : pend > 0 ? "ادامه‌ی خط قبل" : tq2 ? "از این‌جا یک نوشته‌ی چندخطی شروع می‌شود" : faLine(l);
+        if (was || tq2) return `<div class="fl"><pre>${esc(l)}</pre><span>${t}</span></div>`;
+        const z = l.replace(/"[^"]*"|'[^']*'/g, "").replace(/#.*/, "");
+        pend = Math.max(0, pend + (z.match(/[(\[{]/g) || []).length - (z.match(/[)\]}]/g) || []).length);
+        return t ? `<div class="fl" style="--i:${/^ */.exec(l)[0].length / 4}"><pre>${esc(l.trim())}</pre><span>${t}</span></div>` : "";
+      }).join("");
+      b.hidden = false;
+      b.scrollIntoView({ block: "nearest", behavior: RM ? "auto" : "smooth" });
+    };
+    $("fab").onclick = faCode;
     const view = (w, n) => {
+      VOA.stop();
       camOff();
       pbKill();
       if (NT) NT.run = false;
-      ({ pro: () => n && PR[n - 1] ? lesV(n) : proV(), net: netV, trip: tripV, cam: camV, big: () => bigV(BP[n - 1] ? n : 0), folio: folioV, family: familyV, library: libV })[w]();
+      ({ pro: () => n && PR[n - 1] ? lesV(n) : proV(), net: netV, trip: tripV, cam: camV, big: () => bigV(BP[n - 1] ? n : 0), folio: folioV, family: familyV, library: libV, see: () => seeV(n) })[w]();
     };
     const stage = (w, n) => {
       if (w === "net") net3();
       else if (w === "trip") anim("t" + tpi, $("tan"));
+      else if (w === "see" && MV[n - 1]) seeA();
       else if (w === "pro" && PR[n - 1]) anim("p" + (n - 1), $("an2"));
     };
-    const xp = () => cnt(S.pro) * 15 + BP.reduce((t, _, i) => t + bigN(i) * 12, 0) + bit(S.net) * 10 + bit(S.trip) * 10 + (S.cam ? 20 : 0) + Object.values(S.fam).reduce((t, f) => t + (f.sc || 0) / 5, 0);
-    return { view, stage, xp, off: () => {
+    const xp = () => cnt(S.mv) * 8 + cnt(S.pro) * 15 + BP.reduce((t, _, i) => t + bigN(i) * 12, 0) + bit(S.net) * 10 + bit(S.trip) * 10 + (S.cam ? 20 : 0) + Object.values(S.fam).reduce((t, f) => t + (f.sc || 0) / 5, 0);
+    return { view, stage, xp, mvLink, MV, off: () => {
+      VOA.stop();
       camOff();
       pbKill();
       if (NT) NT.run = false;
-    }, PR, bigN, bit, V: ["pro", "net", "trip", "cam", "big", "folio", "family", "library"] };
+    }, PR, bigN, bit, V: ["pro", "net", "trip", "cam", "big", "folio", "family", "library", "see"] };
   })();
   let PW = ["pro", 0];
   const route = () => {
@@ -8357,7 +9662,7 @@ ${famCode(w, sc, me())}`);
       drawN();
     }
     document.querySelectorAll("[data-v]").forEach((e) => e.hidden = e.dataset.v !== v);
-    const tab = v === "pv" ? "pro" : v === "santur" || v === "me" ? v : step || v === "home" || v === "cert" ? "home" : "practice";
+    const tab = v === "pv" ? w === "see" ? "home" : "pro" : v === "santur" || v === "me" ? v : step || v === "home" || v === "cert" ? "home" : "practice";
     document.querySelectorAll("nav a").forEach((a) => a.hash === "#" + tab ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
     for (const k of ["python", "prompt", "lab"]) {
       const e = document.querySelector(`[data-v=${k}] .blue`), a = e.children[0], b = e.children[1];
@@ -8383,8 +9688,8 @@ ${famCode(w, sc, me())}`);
   $("ver").textContent = "نسخه‌ی " + fa(document.querySelector("[name=app-version]").content);
   window.newVersion = () => $("newv").hidden = false;
   $("newb").onclick = () => {
-    var _a2, _b2;
-    return (_b2 = (_a2 = window.Phone) == null ? void 0 : _a2.reload) == null ? void 0 : _b2.call(_a2);
+    var _a2;
+    return window.Phone ? (_a2 = Phone.reload) == null ? void 0 : _a2.call(Phone) : location.reload();
   };
   (_d = (_c = window.Phone) == null ? void 0 : _c.ok) == null ? void 0 : _d.call(_c);
 }

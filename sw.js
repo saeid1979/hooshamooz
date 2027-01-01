@@ -3,6 +3,6 @@ const C='hooshamooz-1',CORE=["./", "manifest.webmanifest", "icon-192.png", "f/la
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('hooshamooz-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()));caches.open(C).then(async c=>{for(const p of PY)if(!await c.match(p))await c.add(p).catch(()=>{})})});
 const save=(q,r)=>{if(r.ok){const k=r.clone();caches.open(C).then(c=>c.put(q,k))}return r};
-self.addEventListener('fetch',e=>{const q=e.request;if(q.method!=='GET'||new URL(q.url).origin!==location.origin)return;
+self.addEventListener('fetch',e=>{const q=e.request;if(q.method!=='GET'||new URL(q.url).origin!==location.origin||q.url.includes('version.txt'))return;
  if(q.mode==='navigate'){e.respondWith(new Promise(ok=>{let d=0;const old=()=>caches.match('./').then(r=>{if(r&&!d){d=1;ok(r)}return r});const t=setTimeout(old,6000);fetch(q,{cache:'no-cache'}).then(r=>{clearTimeout(t);save('./',r);if(!d){d=1;ok(r)}}).catch(()=>{clearTimeout(t);old().then(r=>{if(!r&&!d)ok(Response.error())})})}));return}
  e.respondWith(caches.match(q).then(r=>r||fetch(q).then(x=>save(q,x))))});
